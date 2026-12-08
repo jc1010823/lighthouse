@@ -194,13 +194,20 @@
                 </div>
 
                 <!-- 右側日系極簡選單與私密會員膠囊 -->
-                <nav class="flex items-center space-x-3 sm:space-x-7">
+                <nav class="flex items-center space-x-3 sm:space-x-6">
                     <button id="nav-explore" onclick="switchView('explore')" class="py-1.5 font-serif text-xs sm:text-sm font-semibold text-navy-900 border-b-2 border-navy-900 transition flex items-center gap-1.5 tracking-[0.14em]">
                         <span>思緒探索</span>
+                    </button>
+                    <button id="nav-notebook" onclick="switchView('notebook')" class="py-1.5 font-serif text-xs sm:text-sm font-semibold text-navy-500 hover:text-navy-900 border-b-2 border-transparent transition flex items-center gap-1.5 tracking-[0.14em] relative">
+                        <span>專屬筆記本</span>
+                        <span id="notebook-badge" class="hidden bg-navy-900 text-caramel-400 text-[10px] font-bold px-1.5 py-0.2 rounded-full">0</span>
                     </button>
                     <button id="nav-history" onclick="switchView('history')" class="py-1.5 font-serif text-xs sm:text-sm font-semibold text-navy-500 hover:text-navy-900 border-b-2 border-transparent transition flex items-center gap-1.5 tracking-[0.14em] relative">
                         <span>轉彎軌跡</span>
                         <span id="history-badge" class="hidden bg-caramel-500 text-white text-[10px] font-bold px-1.5 py-0.2 rounded-full">0</span>
+                    </button>
+                    <button id="nav-admin" onclick="switchView('admin')" class="hidden py-1.5 font-serif text-xs sm:text-sm font-semibold text-caramel-600 hover:text-navy-900 border-b-2 border-transparent transition flex items-center gap-1.5 tracking-[0.14em]">
+                        <span>管理後台</span>
                     </button>
 
                     <!-- 私密會員空間狀態按鈕 -->
@@ -235,13 +242,13 @@
                     <span class="eq-bar"></span>
                 </div>
             </div>
-            <span id="music-status-text" class="font-serif text-[11px] text-cream-100 tracking-wider">點擊聆聽靜謐環境音</span>
+            <span id="music-status-text" class="font-serif text-[11px] text-cream-100 tracking-wider">點擊聆聽毛氈鋼琴獨奏</span>
         </div>
 
         <!-- 音量微調控制 (桌機顯示) -->
         <div class="hidden sm:flex items-center gap-1.5 border-l border-cream-100/15 pl-3 pr-1">
             <i data-lucide="volume-2" class="w-3.5 h-3.5 text-cream-200/70"></i>
-            <input type="range" id="music-volume" min="-30" max="-4" value="-14" class="w-14 h-1 cursor-pointer" oninput="updateAmbientVolume(this.value)" title="調整環境音音量">
+            <input type="range" id="music-volume" min="-28" max="-2" value="-10" class="w-14 h-1 cursor-pointer" oninput="updateAmbientVolume(this.value)" title="調整環境音音量">
         </div>
     </div>
 
@@ -560,20 +567,169 @@
             <!-- 歷史清單容器 -->
             <div id="history-list" class="space-y-4"></div>
 
-            <!-- 無紀錄時的空狀態提示 -->
-            <div id="history-empty" class="editorial-card rounded-3xl p-12 text-center space-y-4">
-                <div class="w-12 h-12 rounded-full bg-cream-200 text-caramel-600 flex items-center justify-center mx-auto">
-                    <i data-lucide="compass" class="w-6 h-6"></i>
+        <!-- 視圖 3：使用者專屬筆記本紀錄 (自動將每一次詢問與分析編纂成冊，並保留書寫留白空間) -->
+        <section id="view-notebook" class="hidden space-y-8 fade-in">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-navy-900/15 pb-6">
+                <div class="space-y-2">
+                    <span class="font-editorial text-[10px] tracking-[0.26em] uppercase text-caramel-600 font-semibold block">BOUND REFLECTION JOURNAL</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy-900 tracking-[0.14em]">
+                        <span id="notebook-owner-title">專屬心靈筆記本</span>
+                    </h2>
+                    <p class="text-xs sm:text-sm text-navy-500 font-light">你的每一次提問與 AI 視角解析都會自動裝訂成冊，並為你保留專屬的書寫留白。</p>
                 </div>
-                <h3 class="font-serif text-lg font-bold text-navy-900 tracking-wider">目前還沒有留下轉彎軌跡</h3>
-                <p class="text-xs sm:text-sm text-navy-500 font-light max-w-md mx-auto leading-relaxed">
-                    當你完成第一次思緒探索後，系統會自動為你安全保存每一份視角分析與微行動紀錄。
-                </p>
-                <div class="pt-2">
-                    <button type="button" onclick="switchView('explore')" class="px-6 py-2.5 rounded-full border border-navy-900 text-navy-900 hover:bg-navy-900 hover:text-cream-100 text-xs font-medium tracking-widest transition">
-                        前往進行第一次探索
+                <div class="flex items-center gap-2.5 self-start sm:self-auto">
+                    <button type="button" onclick="toggleStandaloneNoteForm()" class="px-4 py-2 rounded-full border border-navy-900/25 bg-cream-50 hover:bg-navy-900 hover:text-cream-100 text-navy-900 text-xs font-medium tracking-wider transition flex items-center gap-1.5">
+                        <i data-lucide="feather" class="w-3.5 h-3.5 text-caramel-600"></i>
+                        <span>新增空白隨筆頁</span>
                     </button>
                 </div>
+            </div>
+
+            <!-- 選用：新增純空白自由隨筆頁 (預設收合，保持成冊閱讀純淨感) -->
+            <div id="standalone-note-editor" class="hidden editorial-card rounded-3xl p-6 sm:p-8 space-y-5 border-l-4 border-l-caramel-500 fade-in">
+                <div class="flex items-center justify-between border-b border-cream-300 pb-3">
+                    <span class="font-serif text-base font-bold text-navy-900 tracking-wider flex items-center gap-2">
+                        <i data-lucide="pen-line" class="w-4 h-4 text-caramel-600"></i>
+                        <span>插入一頁自由隨筆</span>
+                    </span>
+                    <div class="flex items-center gap-2">
+                        <select id="note-mood" class="rounded-full border border-cream-300 bg-cream-50 px-3.5 py-1.5 text-xs text-navy-800 focus:outline-none focus:border-navy-900">
+                            <option value="靜心隨筆">頁籤：靜心隨筆</option>
+                            <option value="轉彎靈感">頁籤：轉彎靈感</option>
+                            <option value="行動復盤">頁籤：行動復盤</option>
+                            <option value="感恩練習">頁籤：感恩練習</option>
+                        </select>
+                        <button type="button" onclick="toggleStandaloneNoteForm()" class="p-1 text-navy-400 hover:text-navy-900">
+                            <i data-lucide="x" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="space-y-3.5">
+                    <input type="text" id="note-title" placeholder="為這一頁下一個標題（例如：給三個月後的自己）" class="w-full rounded-xl border border-cream-300 bg-cream-50/80 px-4 py-3 font-serif text-sm font-semibold text-navy-900 placeholder-navy-300 focus:outline-none focus:border-navy-900 focus:bg-white transition">
+                    <textarea id="note-content" rows="4" placeholder="在這裡自由書寫你的感受、觀察或對未來的期許..." class="w-full rounded-2xl border border-cream-300 bg-cream-50/80 px-4 py-3.5 text-sm text-navy-900 placeholder-navy-300 focus:outline-none focus:border-navy-900 focus:bg-white transition leading-relaxed"></textarea>
+                </div>
+
+                <div class="flex justify-end gap-2">
+                    <button type="button" onclick="toggleStandaloneNoteForm()" class="px-4 py-2.5 rounded-xl border border-cream-300 text-navy-600 hover:bg-cream-200 text-xs font-medium tracking-wider transition">
+                        取消
+                    </button>
+                    <button type="button" onclick="saveUserNote()" class="px-6 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-cream-100 font-serif text-xs font-bold tracking-[0.18em] transition shadow-md flex items-center gap-2">
+                        <i data-lucide="bookmark-plus" class="w-4 h-4 text-caramel-400"></i>
+                        <span>裝訂至筆記本</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 成冊筆記本頁面列表 (整合每次詢問成冊篇章 + 留白書寫區 + 自由隨筆) -->
+            <div id="notebook-list" class="space-y-6"></div>
+
+            <!-- 無筆記空狀態 -->
+            <div id="notebook-empty" class="editorial-card rounded-3xl p-12 text-center space-y-4">
+                <div class="w-12 h-12 rounded-full bg-cream-200 text-caramel-600 flex items-center justify-center mx-auto">
+                    <i data-lucide="book-open" class="w-6 h-6"></i>
+                </div>
+                <h3 class="font-serif text-lg font-bold text-navy-900 tracking-wider">這本專屬筆記本正等待你的第一個篇章</h3>
+                <p class="text-xs sm:text-sm text-navy-500 font-light max-w-md mx-auto leading-relaxed">
+                    當你在「思緒探索」送出任何提問，系統都會自動為你記錄成冊，並留下一片專屬空白讓你隨時寫下真實心聲。
+                </p>
+                <div class="pt-2 flex justify-center gap-3">
+                    <button type="button" onclick="switchView('explore')" class="px-5 py-2.5 rounded-full bg-navy-900 text-cream-100 hover:bg-navy-800 text-xs font-medium tracking-widest transition">
+                        前往進行第一次提問
+                    </button>
+                    <button type="button" onclick="toggleStandaloneNoteForm()" class="px-5 py-2.5 rounded-full border border-navy-900/25 text-navy-900 hover:bg-cream-200 text-xs font-medium tracking-widest transition">
+                        先寫一頁自由隨筆
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 視圖 4：系統管理後台 (僅限 jc1010823@gmail.com 存取) -->
+        <section id="view-admin" class="hidden space-y-8 fade-in">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-navy-900/15 pb-6">
+                <div class="space-y-2">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-navy-900 text-caramel-400 font-editorial text-[10px] tracking-[0.24em] uppercase">
+                        <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                        <span>SYSTEM ADMINISTRATION</span>
+                    </div>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy-900 tracking-[0.14em]">《人生急轉彎》系統管理後台</h2>
+                    <p class="text-xs sm:text-sm text-navy-500 font-light">管理者專區（jc1010823@gmail.com）· 即時掌握會員概況、探索趨勢與筆記活躍度。</p>
+                </div>
+                <button type="button" onclick="refreshAdminDashboard()" class="px-4 py-2.5 rounded-full border border-navy-900 bg-cream-50 hover:bg-navy-900 hover:text-cream-100 text-navy-900 text-xs font-medium tracking-wider transition flex items-center gap-2 self-start sm:self-auto">
+                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                    <span>重新整理數據</span>
+                </button>
+            </div>
+
+            <!-- 後台核心指標總覽 -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="editorial-card rounded-2xl p-5 space-y-2 border-l-4 border-l-navy-900">
+                    <span class="font-editorial text-[10px] tracking-[0.2em] text-navy-400 uppercase block">TOTAL MEMBERS</span>
+                    <div class="flex items-baseline justify-between">
+                        <span id="admin-stat-users" class="font-serif text-2xl sm:text-3xl font-bold text-navy-900">0</span>
+                        <span class="text-xs text-navy-500">位註冊會員</span>
+                    </div>
+                </div>
+
+                <div class="editorial-card rounded-2xl p-5 space-y-2 border-l-4 border-l-caramel-500">
+                    <span class="font-editorial text-[10px] tracking-[0.2em] text-caramel-600 uppercase block">EXPLORATIONS</span>
+                    <div class="flex items-baseline justify-between">
+                        <span id="admin-stat-explorations" class="font-serif text-2xl sm:text-3xl font-bold text-navy-900">0</span>
+                        <span class="text-xs text-navy-500">次思緒探索</span>
+                    </div>
+                </div>
+
+                <div class="editorial-card rounded-2xl p-5 space-y-2 border-l-4 border-l-navy-600">
+                    <span class="font-editorial text-[10px] tracking-[0.2em] text-navy-500 uppercase block">USER NOTEBOOKS</span>
+                    <div class="flex items-baseline justify-between">
+                        <span id="admin-stat-notes" class="font-serif text-2xl sm:text-3xl font-bold text-navy-900">0</span>
+                        <span class="text-xs text-navy-500">則專屬筆記</span>
+                    </div>
+                </div>
+
+                <div class="editorial-card rounded-2xl p-5 space-y-2 border-l-4 border-l-caramel-600">
+                    <span class="font-editorial text-[10px] tracking-[0.2em] text-caramel-700 uppercase block">AVG ANXIETY</span>
+                    <div class="flex items-baseline justify-between">
+                        <span id="admin-stat-anxiety" class="font-serif text-2xl sm:text-3xl font-bold text-navy-900">-</span>
+                        <span class="text-xs text-navy-500">平均情緒溫度</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 後台管理分頁切換 -->
+            <div class="flex flex-wrap items-center gap-2 border-b border-cream-300 pb-3">
+                <button type="button" id="admin-tab-users" onclick="switchAdminSubTab('users')" class="px-4 py-2 rounded-full bg-navy-900 text-cream-100 font-serif text-xs font-semibold tracking-wider transition">
+                    會員名冊與專屬筆記檢視
+                </button>
+                <button type="button" id="admin-tab-explorations" onclick="switchAdminSubTab('explorations')" class="px-4 py-2 rounded-full bg-cream-200 text-navy-700 hover:bg-cream-300 font-serif text-xs font-semibold tracking-wider transition">
+                    全站思緒探索動態
+                </button>
+            </div>
+
+            <!-- 子分頁 1：會員名冊與每位 User 的專屬筆記/軌跡狀態 -->
+            <div id="admin-panel-users" class="editorial-card rounded-3xl overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-cream-200/80 border-b border-cream-300 font-serif text-xs text-navy-800">
+                                <th class="py-3.5 px-5 font-bold">會員稱呼 / 姓名</th>
+                                <th class="py-3.5 px-4 font-bold">Email 信箱</th>
+                                <th class="py-3.5 px-4 font-bold">性別 / 年齡</th>
+                                <th class="py-3.5 px-4 font-bold">身分角色</th>
+                                <th class="py-3.5 px-4 font-bold">紀錄統計</th>
+                                <th class="py-3.5 px-5 font-bold text-right">管理操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-users-tbody" class="divide-y divide-cream-300 text-xs text-navy-800">
+                            <!-- 動態渲染會員資料 -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 子分頁 2：全站思緒探索動態 -->
+            <div id="admin-panel-explorations" class="hidden space-y-4">
+                <div id="admin-explorations-list" class="space-y-3"></div>
             </div>
         </section>
 
@@ -739,20 +895,40 @@
 
             <!-- 已登入正式會員後的管理與資料檢視區塊 -->
             <div id="logged-in-actions" class="hidden space-y-4 border-t border-cream-300 pt-4">
-                <div id="admin-panel-notice" class="hidden p-3.5 rounded-xl bg-navy-900 text-cream-100 text-xs space-y-1 border border-caramel-500/40">
+                <div id="admin-panel-notice" class="hidden p-3.5 rounded-xl bg-navy-900 text-cream-100 text-xs space-y-2 border border-caramel-500/40">
                     <div class="flex items-center gap-2 text-caramel-400 font-serif font-bold">
                         <i data-lucide="shield-check" class="w-4 h-4"></i>
                         <span>系統管理者權限已啟用 (jc1010823@gmail.com)</span>
                     </div>
                     <p class="text-cream-200/80 font-light leading-relaxed">
-                        您目前以《人生急轉彎》最高管理者身分登入，所有個人探索紀錄與會員設定皆已同步。
+                        您目前以《人生急轉彎》最高管理者身分登入，可隨時進入系統管理後台檢視全站會員名冊與探索數據。
                     </p>
+                    <button type="button" onclick="closeAccountModal(); switchView('admin');" class="w-full py-2 px-3 rounded-lg bg-caramel-500 hover:bg-caramel-400 text-navy-900 font-serif font-bold text-xs tracking-wider transition flex items-center justify-center gap-1.5">
+                        <i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i>
+                        <span>開啟系統管理後台</span>
+                    </button>
                 </div>
 
                 <button type="button" onclick="handleSignOut()" class="w-full py-2.5 px-4 rounded-xl border border-rose-300 text-rose-700 hover:bg-rose-50 text-xs font-medium tracking-wider transition">
                     登出並切換為新訪客空間
                 </button>
             </div>
+        </div>
+    </div>
+
+    <!-- 管理者檢視單一會員專屬筆記本 Modal -->
+    <div id="admin-user-detail-modal" class="hidden fixed inset-0 z-50 bg-navy-900/55 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-cream-50 border border-cream-300 rounded-2xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl space-y-5 fade-in my-auto max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-cream-300 pb-4">
+                <div>
+                    <span class="font-editorial text-[10px] tracking-[0.22em] uppercase text-caramel-600 block">ADMIN USER INSPECTOR</span>
+                    <h3 id="inspector-title" class="font-serif text-lg sm:text-xl font-bold text-navy-900">會員專屬筆記本與軌跡</h3>
+                </div>
+                <button onclick="closeUserInspector()" class="p-1.5 rounded-full text-navy-400 hover:bg-cream-200 hover:text-navy-900 transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div id="inspector-content" class="space-y-4 text-xs sm:text-sm"></div>
         </div>
     </div>
 
@@ -777,9 +953,11 @@
         import { 
             getFirestore, 
             collection, 
+            collectionGroup,
             addDoc, 
             setDoc,
             getDoc,
+            getDocs,
             updateDoc,
             deleteDoc,
             doc, 
@@ -795,19 +973,41 @@
         let currentAnalysisData = null;
         let currentDocId = null;
         let historyRecords = [];
+        let notebookRecords = [];
         let unsubscribeHistory = null;
+        let unsubscribeNotebook = null;
         let cloudSyncEnabled = true;
+
+        // 後台快取資料
+        let adminAllUsers = [];
+        let adminAllExplorations = [];
+        let adminAllNotes = [];
 
         const ADMIN_EMAIL = 'jc1010823@gmail.com';
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'lighthouse-50b95';
         const LOCAL_STORAGE_KEY = 'lighthouse_explorations_backup';
+        const LOCAL_NOTES_KEY = 'lighthouse_notes_backup';
         const LOCAL_USERS_DB_KEY = 'lighthouse_local_users_db';
         const LOCAL_ACTIVE_USER_KEY = 'lighthouse_local_active_user';
 
-        // 本機備援讀取與寫入（當 Firestore 規則尚未開放時自動啟用）
+        // 取得目前有效使用者識別鍵（區分不同登入會員的專屬筆記與紀錄）
+        function getActiveOwnerKey() {
+            if (localAuthSession?.email) return `member_${localAuthSession.email.toLowerCase()}`;
+            if (currentUser && !currentUser.isAnonymous && currentUser.email) {
+                return `member_${currentUser.email.toLowerCase()}`;
+            }
+            return currentUser?.uid ? `uid_${currentUser.uid}` : 'guest_default';
+        }
+
+        // 本機備援讀取與寫入（探索軌跡）
         function getLocalRecords() {
             try {
-                return JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY) || '[]');
+                const ownerKey = getActiveOwnerKey();
+                const allMap = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY + '_map') || '{}');
+                if (allMap[ownerKey]) return allMap[ownerKey];
+                // 相容舊版單一陣列
+                const legacy = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY) || '[]');
+                return legacy;
             } catch (e) {
                 return [];
             }
@@ -815,10 +1015,49 @@
 
         function saveLocalRecords(records) {
             try {
+                const ownerKey = getActiveOwnerKey();
+                const allMap = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY + '_map') || '{}');
+                allMap[ownerKey] = records;
+                localStorage.setItem(LOCAL_STORAGE_KEY + '_map', JSON.stringify(allMap));
                 localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(records));
             } catch (e) {
                 console.warn("本機儲存空間已滿", e);
             }
+        }
+
+        // 本機備援讀取與寫入（專屬筆記本）
+        function getLocalNotes() {
+            try {
+                const ownerKey = getActiveOwnerKey();
+                const allNotesMap = JSON.parse(localStorage.getItem(LOCAL_NOTES_KEY) || '{}');
+                return allNotesMap[ownerKey] || [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveLocalNotes(notes) {
+            try {
+                const ownerKey = getActiveOwnerKey();
+                const allNotesMap = JSON.parse(localStorage.getItem(LOCAL_NOTES_KEY) || '{}');
+                allNotesMap[ownerKey] = notes;
+                localStorage.setItem(LOCAL_NOTES_KEY, JSON.stringify(allNotesMap));
+            } catch (e) {
+                console.warn("本機筆記儲存空間已滿", e);
+            }
+        }
+
+        // 判斷目前是否為系統管理者
+        function isCurrentUserAdmin() {
+            const activeLocal = localAuthSession || JSON.parse(localStorage.getItem(LOCAL_ACTIVE_USER_KEY) || 'null');
+            if (activeLocal && ((activeLocal.email || '').toLowerCase() === ADMIN_EMAIL.toLowerCase() || activeLocal.role === 'admin')) {
+                return true;
+            }
+            if (currentUser && !currentUser.isAnonymous && (currentUser.email || '').toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
+                return true;
+            }
+            if (userProfile?.role === 'admin') return true;
+            return false;
         }
 
         // 切換密碼顯示或隱藏
@@ -900,6 +1139,8 @@
             const dot = document.getElementById('user-status-dot');
             const nameEl = document.getElementById('user-display-name');
             const adminNavBadge = document.getElementById('admin-nav-badge');
+            const navAdminBtn = document.getElementById('nav-admin');
+            const notebookOwnerTitle = document.getElementById('notebook-owner-title');
             const modalType = document.getElementById('modal-auth-type');
             const modalUid = document.getElementById('modal-uid');
             const modalAdminBadge = document.getElementById('modal-admin-badge');
@@ -921,14 +1162,17 @@
 
                 dot.className = isAdmin ? "w-2 h-2 rounded-full bg-caramel-500" : "w-1.5 h-1.5 rounded-full bg-navy-900";
                 nameEl.textContent = displayNick;
+                if (notebookOwnerTitle) notebookOwnerTitle.textContent = `${displayNick} 的專屬心靈筆記本`;
 
                 if (isAdmin) {
                     adminNavBadge.classList.remove('hidden');
+                    if (navAdminBtn) navAdminBtn.classList.remove('hidden');
                     modalAdminBadge.classList.remove('hidden');
                     adminPanelNotice.classList.remove('hidden');
                     modalType.textContent = `系統管理者 (${activeLocal.email})`;
                 } else {
                     adminNavBadge.classList.add('hidden');
+                    if (navAdminBtn) navAdminBtn.classList.add('hidden');
                     modalAdminBadge.classList.add('hidden');
                     adminPanelNotice.classList.add('hidden');
                     modalType.textContent = `專屬會員 (${activeLocal.email})`;
@@ -955,7 +1199,9 @@
             if (user.isAnonymous) {
                 dot.className = "w-1.5 h-1.5 rounded-full bg-caramel-500";
                 nameEl.textContent = "私密訪客";
+                if (notebookOwnerTitle) notebookOwnerTitle.textContent = "私密訪客的專屬心靈筆記本";
                 adminNavBadge.classList.add('hidden');
+                if (navAdminBtn) navAdminBtn.classList.add('hidden');
                 modalAdminBadge.classList.add('hidden');
                 adminPanelNotice.classList.add('hidden');
                 modalProfileSummary.classList.add('hidden');
@@ -968,14 +1214,17 @@
 
                 dot.className = isAdmin ? "w-2 h-2 rounded-full bg-caramel-500" : "w-1.5 h-1.5 rounded-full bg-navy-900";
                 nameEl.textContent = displayNick;
+                if (notebookOwnerTitle) notebookOwnerTitle.textContent = `${displayNick} 的專屬心靈筆記本`;
 
                 if (isAdmin) {
                     adminNavBadge.classList.remove('hidden');
+                    if (navAdminBtn) navAdminBtn.classList.remove('hidden');
                     modalAdminBadge.classList.remove('hidden');
                     adminPanelNotice.classList.remove('hidden');
                     modalType.textContent = `系統管理者 (${user.email})`;
                 } else {
                     adminNavBadge.classList.add('hidden');
+                    if (navAdminBtn) navAdminBtn.classList.add('hidden');
                     modalAdminBadge.classList.add('hidden');
                     adminPanelNotice.classList.add('hidden');
                     modalType.textContent = `專屬會員 (${user.email})`;
@@ -1028,6 +1277,16 @@
                         const profileRef = doc(db, 'artifacts', appId, 'users', user.uid, 'profile', 'info');
                         await setDoc(profileRef, {
                             ...userProfile,
+                            uid: user.uid,
+                            email: user.email,
+                            role: isAdmin ? 'admin' : 'member',
+                            updatedAt: Date.now()
+                        }, { merge: true });
+                        // 同步寫入公共會員索引供後台總覽
+                        const registryRef = doc(db, 'artifacts', appId, 'public', 'data', 'member_registry', user.uid);
+                        await setDoc(registryRef, {
+                            ...userProfile,
+                            uid: user.uid,
                             email: user.email,
                             role: isAdmin ? 'admin' : 'member',
                             updatedAt: Date.now()
@@ -1036,6 +1295,8 @@
                 }
 
                 updateAuthUI(user);
+                listenToUserHistory(user.uid);
+                listenToUserNotebook(user.uid);
                 showToast(
                     isAdmin ? `歡迎回來，管理者 ${userProfile?.nickname || 'Admin'}！` : `已透過 Google 帳號登入，歡迎 ${userProfile?.nickname || ''}！`,
                     "success"
@@ -1087,6 +1348,7 @@
 
             const isAdmin = email.toLowerCase() === ADMIN_EMAIL.toLowerCase();
             const profileData = {
+                uid: auth.currentUser?.uid || ('local_u_' + Date.now()),
                 fullName,
                 nickname,
                 email,
@@ -1110,13 +1372,15 @@
                 const user = userCredential.user;
                 await updateProfile(user, { displayName: nickname });
 
-                const cloudProfile = { ...profileData };
+                const cloudProfile = { ...profileData, uid: user.uid };
                 delete cloudProfile.password;
 
                 if (db) {
                     try {
                         const profileRef = doc(db, 'artifacts', appId, 'users', user.uid, 'profile', 'info');
                         await setDoc(profileRef, cloudProfile, { merge: true });
+                        const registryRef = doc(db, 'artifacts', appId, 'public', 'data', 'member_registry', user.uid);
+                        await setDoc(registryRef, cloudProfile, { merge: true });
                     } catch (e) {
                         localStorage.setItem(`lighthouse_profile_${user.uid}`, JSON.stringify(cloudProfile));
                     }
@@ -1124,11 +1388,13 @@
 
                 userProfile = cloudProfile;
                 updateAuthUI(user);
+                listenToUserHistory(user.uid);
+                listenToUserNotebook(user.uid);
 
                 showToast(
                     isAdmin 
                         ? `歡迎管理者 ${nickname}！您的最高管理權限與專屬空間已啟用。` 
-                        : `註冊成功！歡迎你，${nickname}，您的探索軌跡已完整保存。`,
+                        : `註冊成功！歡迎你，${nickname}，您的專屬筆記本與探索軌跡已完整保存。`,
                     "success"
                 );
                 closeAccountModal();
@@ -1152,10 +1418,12 @@
                     localStorage.setItem(LOCAL_ACTIVE_USER_KEY, JSON.stringify(safeSession));
 
                     updateAuthUI(auth.currentUser);
+                    listenToUserHistory(auth.currentUser?.uid);
+                    listenToUserNotebook(auth.currentUser?.uid);
                     showToast(
                         isAdmin 
                             ? `歡迎管理者 ${nickname}！已啟用專屬管理權限與私密會員空間。` 
-                            : `註冊成功！歡迎你，${nickname}，已為您建立專屬會員空間。`,
+                            : `註冊成功！歡迎你，${nickname}，已為您建立專屬筆記本與會員空間。`,
                         "success"
                     );
                     closeAccountModal();
@@ -1184,10 +1452,12 @@
                 const res = await signInWithEmailAndPassword(auth, email, password);
                 await loadUserProfile(res.user);
                 updateAuthUI(res.user);
+                listenToUserHistory(res.user.uid);
+                listenToUserNotebook(res.user.uid);
                 const isAdmin = email.toLowerCase() === ADMIN_EMAIL.toLowerCase();
                 const greetName = userProfile?.nickname || email.split('@')[0];
                 showToast(
-                    isAdmin ? `歡迎回來，管理者 ${greetName}！` : `歡迎回來，${greetName}！已載入您的專屬轉彎軌跡。`,
+                    isAdmin ? `歡迎回來，管理者 ${greetName}！` : `歡迎回來，${greetName}！已載入您的專屬筆記本與軌跡。`,
                     "success"
                 );
                 closeAccountModal();
@@ -1202,6 +1472,8 @@
                     userProfile = safeSession;
                     localStorage.setItem(LOCAL_ACTIVE_USER_KEY, JSON.stringify(safeSession));
                     updateAuthUI(auth.currentUser);
+                    listenToUserHistory(auth.currentUser?.uid);
+                    listenToUserNotebook(auth.currentUser?.uid);
                     const isAdmin = email.toLowerCase() === ADMIN_EMAIL.toLowerCase();
                     showToast(
                         isAdmin ? `歡迎回來，管理者 ${safeSession.nickname}！` : `歡迎回來，${safeSession.nickname}！`,
@@ -1222,6 +1494,7 @@
                 localStorage.removeItem(LOCAL_ACTIVE_USER_KEY);
                 await signOut(auth);
                 await signInAnonymously(auth);
+                switchView('explore');
                 showToast("已登出並切換為全新的私密訪客空間", "info");
                 closeAccountModal();
             } catch (err) {
@@ -1240,6 +1513,8 @@
             historyRecords = getLocalRecords();
             updateHistoryBadge();
             renderHistoryList();
+            updateNotebookBadge();
+            renderNotebookList();
 
             if (!db || !userId || !cloudSyncEnabled) return;
 
@@ -1255,12 +1530,16 @@
                     saveLocalRecords(cloudItems);
                     updateHistoryBadge();
                     renderHistoryList();
+                    updateNotebookBadge();
+                    renderNotebookList();
                 }, (error) => {
                     console.warn("Firestore 權限尚未開放，自動切換至本機安全儲存模式：", error.message);
                     cloudSyncEnabled = false;
                     historyRecords = getLocalRecords();
                     updateHistoryBadge();
                     renderHistoryList();
+                    updateNotebookBadge();
+                    renderNotebookList();
                 });
             } catch (e) {
                 cloudSyncEnabled = false;
@@ -1356,6 +1635,8 @@
             saveLocalRecords(historyRecords);
             updateHistoryBadge();
             renderHistoryList();
+            updateNotebookBadge();
+            renderNotebookList();
 
             if (db && currentUser && cloudSyncEnabled && !docId.startsWith('local_')) {
                 try {
@@ -1366,7 +1647,521 @@
             showToast("已移除該筆轉彎軌跡", "info");
         };
 
-        // 呼叫 Gemini API 進行結構化多維度分析
+        // ==========================================
+        // 每位 User 專屬筆記本紀錄系統 (將每次詢問記錄成冊 + 留白書寫區)
+        // ==========================================
+        window.toggleStandaloneNoteForm = function() {
+            const editor = document.getElementById('standalone-note-editor');
+            if (!editor) return;
+            editor.classList.toggle('hidden');
+            if (!editor.classList.contains('hidden')) {
+                document.getElementById('note-title')?.focus();
+            }
+        };
+
+        function listenToUserNotebook(userId) {
+            if (unsubscribeNotebook) {
+                unsubscribeNotebook();
+                unsubscribeNotebook = null;
+            }
+
+            notebookRecords = getLocalNotes();
+            updateNotebookBadge();
+            renderNotebookList();
+
+            if (!db || !userId || !cloudSyncEnabled) return;
+
+            try {
+                const notesColRef = collection(db, 'artifacts', appId, 'users', userId, 'notebook');
+                unsubscribeNotebook = onSnapshot(notesColRef, (snapshot) => {
+                    const cloudNotes = [];
+                    snapshot.forEach((docSnap) => {
+                        cloudNotes.push({ id: docSnap.id, ...docSnap.data() });
+                    });
+                    cloudNotes.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                    notebookRecords = cloudNotes;
+                    saveLocalNotes(cloudNotes);
+                    updateNotebookBadge();
+                    renderNotebookList();
+                }, () => {
+                    notebookRecords = getLocalNotes();
+                    updateNotebookBadge();
+                    renderNotebookList();
+                });
+            } catch (e) { /* 略過權限限制 */ }
+        }
+
+        function updateNotebookBadge() {
+            const badge = document.getElementById('notebook-badge');
+            if (!badge) return;
+            const totalChapters = historyRecords.length + notebookRecords.length;
+            if (totalChapters > 0) {
+                badge.textContent = totalChapters;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        // 儲存使用者在「每次詢問成冊篇章」留白處填寫的心得
+        window.saveChapterReflection = async function(expId) {
+            const textarea = document.getElementById(`reflection-input-${expId}`);
+            if (!textarea) return;
+            const reflectionText = textarea.value.trim();
+
+            const localList = getLocalRecords();
+            const targetIdx = localList.findIndex(r => r.id === expId);
+            if (targetIdx !== -1) {
+                localList[targetIdx].userReflection = reflectionText;
+                localList[targetIdx].reflectionUpdatedAt = Date.now();
+                saveLocalRecords(localList);
+                historyRecords = localList;
+            }
+
+            if (db && currentUser && cloudSyncEnabled && !expId.startsWith('local_')) {
+                try {
+                    const docRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'explorations', expId);
+                    await updateDoc(docRef, {
+                        userReflection: reflectionText,
+                        reflectionUpdatedAt: Date.now()
+                    });
+                } catch (e) { /* 略過權限限制 */ }
+            }
+
+            renderNotebookList();
+            showToast(reflectionText ? "已將你的書寫心得珍藏於此篇章！" : "已更新篇章留白內容", "success");
+        };
+
+        window.saveUserNote = async function() {
+            const title = document.getElementById('note-title').value.trim();
+            const content = document.getElementById('note-content').value.trim();
+            const mood = document.getElementById('note-mood').value;
+
+            if (!content) {
+                showToast("請寫下一些筆記內容再裝訂喔！", "error");
+                document.getElementById('note-content').focus();
+                return;
+            }
+
+            const noteData = {
+                title: title || '無題隨筆',
+                content,
+                mood,
+                authorNickname: userProfile?.nickname || '私密訪客',
+                authorEmail: userProfile?.email || currentUser?.email || '匿名訪客',
+                ownerKey: getActiveOwnerKey(),
+                createdAt: Date.now()
+            };
+
+            let savedId = 'note_' + Date.now();
+            if (db && currentUser && cloudSyncEnabled) {
+                try {
+                    const notesColRef = collection(db, 'artifacts', appId, 'users', currentUser.uid, 'notebook');
+                    const docRef = await addDoc(notesColRef, noteData);
+                    savedId = docRef.id;
+                } catch (e) {
+                    const existing = getLocalNotes();
+                    existing.unshift({ id: savedId, ...noteData });
+                    saveLocalNotes(existing);
+                    notebookRecords = existing;
+                    updateNotebookBadge();
+                    renderNotebookList();
+                }
+            } else {
+                const existing = getLocalNotes();
+                existing.unshift({ id: savedId, ...noteData });
+                saveLocalNotes(existing);
+                notebookRecords = existing;
+                updateNotebookBadge();
+                renderNotebookList();
+            }
+
+            document.getElementById('note-title').value = '';
+            document.getElementById('note-content').value = '';
+            document.getElementById('standalone-note-editor')?.classList.add('hidden');
+            showToast("已將這頁隨筆裝訂進你的專屬筆記本！", "success");
+        };
+
+        window.deleteUserNote = async function(noteId) {
+            notebookRecords = notebookRecords.filter(n => n.id !== noteId);
+            saveLocalNotes(notebookRecords);
+            updateNotebookBadge();
+            renderNotebookList();
+
+            if (db && currentUser && cloudSyncEnabled && !noteId.startsWith('note_')) {
+                try {
+                    const noteRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'notebook', noteId);
+                    await deleteDoc(noteRef);
+                } catch (e) { /* 略過權限限制 */ }
+            }
+            showToast("已移除該頁隨筆", "info");
+        };
+
+        function renderNotebookList() {
+            const listEl = document.getElementById('notebook-list');
+            const emptyEl = document.getElementById('notebook-empty');
+            if (!listEl || !emptyEl) return;
+
+            // 將「每次詢問記錄」與「自由隨筆」合併依時間倒序排列成冊
+            const compiledPages = [
+                ...historyRecords.map(h => ({ type: 'inquiry', createdAt: h.createdAt || 0, data: h })),
+                ...notebookRecords.map(n => ({ type: 'standalone', createdAt: n.createdAt || 0, data: n }))
+            ].sort((a, b) => b.createdAt - a.createdAt);
+
+            if (compiledPages.length === 0) {
+                listEl.innerHTML = '';
+                emptyEl.classList.remove('hidden');
+                return;
+            }
+
+            emptyEl.classList.add('hidden');
+            const totalCount = compiledPages.length;
+
+            listEl.innerHTML = compiledPages.map((page, index) => {
+                const chapterNum = String(totalCount - index).padStart(2, '0');
+                const dateStr = page.createdAt
+                    ? new Date(page.createdAt).toLocaleDateString('zh-TW', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })
+                    : '近期篇章';
+
+                if (page.type === 'inquiry') {
+                    const item = page.data;
+                    const hasReflection = !!(item.userReflection && item.userReflection.trim());
+                    const actions = item.actions || [];
+                    const doneCount = actions.filter(a => a.completed).length;
+
+                    return `
+                        <article class="editorial-card rounded-3xl overflow-hidden border border-cream-300 shadow-sm hover:border-navy-400 transition">
+                            <!-- 冊頁頁首：章節編號與領域 -->
+                            <div class="bg-cream-200/75 px-6 sm:px-8 py-4 border-b border-cream-300 flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex items-center gap-3">
+                                    <span class="font-editorial text-xs font-bold tracking-[0.22em] text-caramel-700">CHAPTER ${chapterNum}</span>
+                                    <span class="text-navy-300">|</span>
+                                    <span class="px-2.5 py-0.5 rounded-full bg-navy-900 text-cream-100 font-serif text-[11px] font-semibold">${escapeHTML(item.category || '思緒詢問')}</span>
+                                    <span class="text-[11px] text-navy-500">情緒溫度 ${item.anxietyLevel || 5}/10</span>
+                                </div>
+                                <span class="text-[11px] text-navy-400 font-light">${dateStr}</span>
+                            </div>
+
+                            <!-- 冊頁內容：左右雙欄 / 上下分層（上半部：詢問與AI精要；下半部：留白填寫區） -->
+                            <div class="p-6 sm:p-8 space-y-6">
+                                <!-- 1. 當時的詢問紀錄 -->
+                                <div class="space-y-2.5">
+                                    <div class="flex items-center gap-2 text-[11px] font-editorial tracking-[0.2em] text-navy-400 uppercase">
+                                        <i data-lucide="help-circle" class="w-3.5 h-3.5 text-caramel-600"></i>
+                                        <span>YOUR INQUIRY · 當時的提問與困惑</span>
+                                    </div>
+                                    <p class="font-serif text-base sm:text-lg font-bold text-navy-900 leading-relaxed">
+                                        「${escapeHTML(item.situation || '')}」
+                                    </p>
+                                    ${(item.fear || item.desire) ? `
+                                        <div class="flex flex-wrap gap-x-6 gap-y-1 text-xs text-navy-500 font-light pt-1">
+                                            ${item.fear ? `<span><strong class="font-medium text-navy-700">內心擔憂：</strong>${escapeHTML(item.fear)}</span>` : ''}
+                                            ${item.desire ? `<span><strong class="font-medium text-navy-700">真正渴望：</strong>${escapeHTML(item.desire)}</span>` : ''}
+                                        </div>
+                                    ` : ''}
+                                </div>
+
+                                <!-- 2. AI 暖心回響與視角摘錄 -->
+                                <div class="rounded-2xl bg-cream-100/90 border border-cream-300/80 p-4 sm:p-5 space-y-3">
+                                    <div class="flex items-center justify-between">
+                                        <span class="font-editorial text-[10px] tracking-[0.22em] text-caramel-700 uppercase font-semibold">AI PERSPECTIVE DIGEST · 回響摘要</span>
+                                        <button type="button" onclick="viewHistoryDetail('${item.id}')" class="text-[11px] text-navy-600 hover:text-navy-900 underline underline-offset-4">
+                                            展開完整三維度視角 (${doneCount}/${actions.length} 微行動)
+                                        </button>
+                                    </div>
+                                    <p class="text-xs sm:text-sm text-navy-700 font-light leading-relaxed">
+                                        ${escapeHTML(item.empathy || '')}
+                                    </p>
+                                </div>
+
+                                <!-- 3. 專屬留白書寫區 (Fill It Space) -->
+                                <div class="pt-2 border-t border-dashed border-caramel-500/40 space-y-3">
+                                    <div class="flex items-center justify-between">
+                                        <label for="reflection-input-${item.id}" class="font-serif text-xs sm:text-sm font-bold text-navy-900 flex items-center gap-2">
+                                            <i data-lucide="pen-tool" class="w-3.5 h-3.5 text-caramel-600"></i>
+                                            <span>留白筆記｜寫下你此刻的想法、決定或後續變化</span>
+                                        </label>
+                                        ${hasReflection ? '<span class="text-[10px] text-caramel-700 bg-cream-200 px-2 py-0.5 rounded-full">已填寫心得</span>' : '<span class="text-[10px] text-navy-400">可隨時填寫補充</span>'}
+                                    </div>
+                                    <textarea id="reflection-input-${item.id}" rows="3" placeholder="在這裡填寫你的專屬筆記：讀完這些視角後，你心裡有什麼鬆動？你決定先嘗試哪一步？..." class="w-full rounded-2xl border border-cream-300 bg-white/90 px-4 py-3 text-xs sm:text-sm text-navy-900 placeholder-navy-300 focus:outline-none focus:border-navy-900 transition leading-relaxed" style="background-image: linear-gradient(transparent 95%, rgba(229, 218, 200, 0.55) 95%); background-size: 100% 1.85rem; line-height: 1.85rem;">${escapeHTML(item.userReflection || '')}</textarea>
+                                    <div class="flex justify-end">
+                                        <button type="button" onclick="saveChapterReflection('${item.id}')" class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-cream-100 font-serif text-xs font-semibold tracking-wider transition flex items-center gap-1.5 shadow-sm">
+                                            <i data-lucide="check" class="w-3.5 h-3.5 text-caramel-400"></i>
+                                            <span>保存這段手寫紀錄</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                    `;
+                } else {
+                    const note = page.data;
+                    return `
+                        <article class="editorial-card rounded-3xl overflow-hidden border border-cream-300 shadow-sm hover:border-caramel-500 transition">
+                            <div class="bg-cream-200/50 px-6 sm:px-8 py-3.5 border-b border-cream-300 flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <span class="font-editorial text-xs font-bold tracking-[0.22em] text-navy-500">NOTE ${chapterNum}</span>
+                                    <span class="px-2.5 py-0.5 rounded-full bg-cream-200 text-caramel-700 font-serif text-[11px] font-semibold">${escapeHTML(note.mood || '靜心隨筆')}</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <span class="text-[11px] text-navy-400 font-light">${dateStr}</span>
+                                    <button type="button" onclick="deleteUserNote('${note.id}')" class="text-navy-300 hover:text-rose-600 transition p-1" title="刪除此頁隨筆">
+                                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="p-6 sm:p-8 space-y-2.5">
+                                <h4 class="font-serif text-base sm:text-lg font-bold text-navy-900 tracking-wide">${escapeHTML(note.title || '無題隨筆')}</h4>
+                                <p class="text-xs sm:text-sm text-navy-700 font-light leading-relaxed whitespace-pre-line">${escapeHTML(note.content || '')}</p>
+                            </div>
+                        </article>
+                    `;
+                }
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // ==========================================
+        // 系統管理後台邏輯 (僅限 jc1010823@gmail.com)
+        // ==========================================
+        window.switchAdminSubTab = function(tab) {
+            const tabUsers = document.getElementById('admin-tab-users');
+            const tabExp = document.getElementById('admin-tab-explorations');
+            const panelUsers = document.getElementById('admin-panel-users');
+            const panelExp = document.getElementById('admin-panel-explorations');
+
+            if (tab === 'users') {
+                tabUsers.className = "px-4 py-2 rounded-full bg-navy-900 text-cream-100 font-serif text-xs font-semibold tracking-wider transition";
+                tabExp.className = "px-4 py-2 rounded-full bg-cream-200 text-navy-700 hover:bg-cream-300 font-serif text-xs font-semibold tracking-wider transition";
+                panelUsers.classList.remove('hidden');
+                panelExp.classList.add('hidden');
+            } else {
+                tabExp.className = "px-4 py-2 rounded-full bg-navy-900 text-cream-100 font-serif text-xs font-semibold tracking-wider transition";
+                tabUsers.className = "px-4 py-2 rounded-full bg-cream-200 text-navy-700 hover:bg-cream-300 font-serif text-xs font-semibold tracking-wider transition";
+                panelExp.classList.remove('hidden');
+                panelUsers.classList.add('hidden');
+            }
+        };
+
+        window.refreshAdminDashboard = async function() {
+            if (!isCurrentUserAdmin()) {
+                showToast("僅限系統管理者 (jc1010823@gmail.com) 存取後台", "error");
+                switchView('explore');
+                return;
+            }
+
+            // 1. 彙整會員名冊（結合 Firestore 與本機會員庫）
+            const usersMap = new Map();
+
+            // 確保管理者自己一定在列表中
+            usersMap.set(ADMIN_EMAIL.toLowerCase(), {
+                uid: currentUser?.uid || 'admin_jc',
+                fullName: userProfile?.fullName || 'Jessie 談 (管理者)',
+                nickname: userProfile?.nickname || 'Admin',
+                email: ADMIN_EMAIL,
+                gender: userProfile?.gender || '-',
+                ageRange: userProfile?.ageRange || '-',
+                role: 'admin',
+                ownerKey: `member_${ADMIN_EMAIL.toLowerCase()}`
+            });
+
+            // 讀取本機註冊會員
+            try {
+                const localUsers = JSON.parse(localStorage.getItem(LOCAL_USERS_DB_KEY) || '{}');
+                Object.values(localUsers).forEach(u => {
+                    if (u.email) {
+                        const key = u.email.toLowerCase();
+                        usersMap.set(key, {
+                            uid: u.uid || key,
+                            fullName: u.fullName || '-',
+                            nickname: u.nickname || u.email.split('@')[0],
+                            email: u.email,
+                            gender: u.gender || '-',
+                            ageRange: u.ageRange || '-',
+                            role: key === ADMIN_EMAIL.toLowerCase() ? 'admin' : (u.role || 'member'),
+                            ownerKey: `member_${key}`
+                        });
+                    }
+                });
+            } catch (e) { /* 略過 */ }
+
+            // 嘗試從 Firestore 讀取公共會員索引
+            if (db && cloudSyncEnabled) {
+                try {
+                    const regSnap = await getDocs(collection(db, 'artifacts', appId, 'public', 'data', 'member_registry'));
+                    regSnap.forEach(d => {
+                        const u = d.data();
+                        if (u.email) {
+                            const key = u.email.toLowerCase();
+                            usersMap.set(key, {
+                                uid: d.id,
+                                fullName: u.fullName || '-',
+                                nickname: u.nickname || u.email.split('@')[0],
+                                email: u.email,
+                                gender: u.gender || '-',
+                                ageRange: u.ageRange || '-',
+                                role: key === ADMIN_EMAIL.toLowerCase() ? 'admin' : (u.role || 'member'),
+                                ownerKey: `member_${key}`
+                            });
+                        }
+                    });
+                } catch (e) { /* 若規則未開放則使用本機與當前資料 */ }
+            }
+
+            adminAllUsers = Array.from(usersMap.values());
+
+            // 2. 彙整全站探索紀錄與筆記本數量
+            const allNotesMap = JSON.parse(localStorage.getItem(LOCAL_NOTES_KEY) || '{}');
+            const allExpMap = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY + '_map') || '{}');
+
+            let totalNotesList = [];
+            Object.entries(allNotesMap).forEach(([oKey, list]) => {
+                (list || []).forEach(n => totalNotesList.push({ ...n, ownerKey: oKey }));
+            });
+
+            let totalExpList = [];
+            Object.entries(allExpMap).forEach(([oKey, list]) => {
+                (list || []).forEach(exp => totalExpList.push({ ...exp, ownerKey: oKey }));
+            });
+            if (totalExpList.length === 0 && historyRecords.length > 0) {
+                totalExpList = [...historyRecords];
+            }
+
+            adminAllNotes = totalNotesList;
+            adminAllExplorations = totalExpList.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+            // 更新統計卡片
+            document.getElementById('admin-stat-users').textContent = adminAllUsers.length;
+            document.getElementById('admin-stat-explorations').textContent = adminAllExplorations.length;
+            document.getElementById('admin-stat-notes').textContent = adminAllNotes.length;
+
+            if (adminAllExplorations.length > 0) {
+                const sumAnx = adminAllExplorations.reduce((acc, cur) => acc + (Number(cur.anxietyLevel) || 5), 0);
+                document.getElementById('admin-stat-anxiety').textContent = (sumAnx / adminAllExplorations.length).toFixed(1);
+            } else {
+                document.getElementById('admin-stat-anxiety').textContent = '-';
+            }
+
+            // 渲染會員表格
+            const tbody = document.getElementById('admin-users-tbody');
+            tbody.innerHTML = adminAllUsers.map((u) => {
+                const uNotesCount = (allNotesMap[u.ownerKey] || []).length;
+                const uExpList = (allExpMap[u.ownerKey] || []);
+                const uExpCount = uExpList.length;
+                const uFilledReflections = uExpList.filter(e => e.userReflection && e.userReflection.trim()).length;
+                const isAdm = u.role === 'admin';
+                return `
+                    <tr class="hover:bg-cream-100/80 transition">
+                        <td class="py-3.5 px-5">
+                            <div class="font-serif font-bold text-navy-900">${escapeHTML(u.nickname)}</div>
+                            <div class="text-[11px] text-navy-400">${escapeHTML(u.fullName)}</div>
+                        </td>
+                        <td class="py-3.5 px-4 font-mono text-[11px] text-navy-700">${escapeHTML(u.email)}</td>
+                        <td class="py-3.5 px-4 text-navy-600">${escapeHTML(u.gender)} · ${escapeHTML(u.ageRange)}</td>
+                        <td class="py-3.5 px-4">
+                            ${isAdm 
+                                ? '<span class="px-2 py-0.5 rounded bg-navy-900 text-caramel-400 font-editorial text-[10px] font-bold">ADMIN 管理者</span>' 
+                                : '<span class="px-2 py-0.5 rounded bg-cream-200 text-navy-700 text-[11px]">一般會員</span>'}
+                        </td>
+                        <td class="py-3.5 px-4 text-navy-600">
+                            成冊 <strong>${uExpCount + uNotesCount}</strong> 頁（手寫留白 <strong>${uFilledReflections}</strong> 則）
+                        </td>
+                        <td class="py-3.5 px-5 text-right">
+                            <button type="button" onclick="inspectUserNotebook('${escapeHTML(u.ownerKey)}', '${escapeHTML(u.nickname)}')" class="px-3 py-1.5 rounded-full border border-navy-900/25 hover:bg-navy-900 hover:text-cream-100 text-navy-900 text-[11px] font-medium transition">
+                                檢視專屬筆記本
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            // 渲染全站思緒探索動態
+            const expContainer = document.getElementById('admin-explorations-list');
+            if (adminAllExplorations.length === 0) {
+                expContainer.innerHTML = `<div class="editorial-card rounded-2xl p-8 text-center text-xs text-navy-400">目前尚無思緒探索紀錄</div>`;
+            } else {
+                expContainer.innerHTML = adminAllExplorations.map(item => {
+                    const dateStr = item.createdAt ? new Date(item.createdAt).toLocaleString('zh-TW') : '';
+                    return `
+                        <div class="editorial-card rounded-2xl p-5 space-y-2">
+                            <div class="flex items-center justify-between text-xs">
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2.5 py-0.5 rounded-full bg-navy-900 text-cream-100 font-serif">${escapeHTML(item.category || '')}</span>
+                                    <span class="text-caramel-700">情緒溫度 ${item.anxietyLevel || 5}/10</span>
+                                </div>
+                                <span class="text-navy-400 text-[11px]">${dateStr}</span>
+                            </div>
+                            <p class="font-serif font-bold text-sm text-navy-900">${escapeHTML(item.situation || '')}</p>
+                            <p class="text-xs text-navy-600 font-light">${escapeHTML(item.empathy || '')}</p>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            lucide.createIcons();
+        };
+
+        window.inspectUserNotebook = function(ownerKey, nickname) {
+            const allNotesMap = JSON.parse(localStorage.getItem(LOCAL_NOTES_KEY) || '{}');
+            const allExpMap = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY + '_map') || '{}');
+            const userNotes = allNotesMap[ownerKey] || [];
+            const userExps = allExpMap[ownerKey] || [];
+
+            const compiled = [
+                ...userExps.map(e => ({ type: 'inquiry', createdAt: e.createdAt || 0, data: e })),
+                ...userNotes.map(n => ({ type: 'standalone', createdAt: n.createdAt || 0, data: n }))
+            ].sort((a, b) => b.createdAt - a.createdAt);
+
+            document.getElementById('inspector-title').textContent = `${nickname} 的專屬成冊筆記本（共 ${compiled.length} 頁）`;
+
+            const contentEl = document.getElementById('inspector-content');
+            if (compiled.length === 0) {
+                contentEl.innerHTML = `<p class="text-navy-400 text-center py-8">此會員目前尚未建立筆記本內容。</p>`;
+            } else {
+                contentEl.innerHTML = compiled.map((entry, idx) => {
+                    const chNum = String(compiled.length - idx).padStart(2, '0');
+                    if (entry.type === 'inquiry') {
+                        const e = entry.data;
+                        return `
+                            <div class="p-4 rounded-xl bg-cream-100 border border-cream-300 space-y-2">
+                                <div class="flex items-center justify-between text-[11px] text-navy-500">
+                                    <span class="font-editorial font-bold text-caramel-700">CHAPTER ${chNum} · ${escapeHTML(e.category || '思緒詢問')}</span>
+                                    <span>${e.createdAt ? new Date(e.createdAt).toLocaleString('zh-TW') : ''}</span>
+                                </div>
+                                <div class="font-serif font-bold text-navy-900">提問：「${escapeHTML(e.situation || '')}」</div>
+                                <p class="text-navy-600 font-light text-xs">AI 回響：${escapeHTML(e.empathy || '')}</p>
+                                <div class="pt-2 border-t border-dashed border-caramel-500/40">
+                                    <span class="text-[11px] font-semibold text-navy-800 block mb-1">會員留白手寫紀錄：</span>
+                                    <p class="text-navy-800 font-normal whitespace-pre-line bg-white/80 p-2.5 rounded-lg border border-cream-300">${e.userReflection ? escapeHTML(e.userReflection) : '<span class="text-navy-400 italic">（尚未填寫留白心得）</span>'}</p>
+                                </div>
+                            </div>
+                        `;
+                    } else {
+                        const n = entry.data;
+                        return `
+                            <div class="p-4 rounded-xl bg-cream-100 border border-cream-300 space-y-1.5">
+                                <div class="flex items-center justify-between text-[11px] text-navy-500">
+                                    <span class="font-semibold text-caramel-700">NOTE ${chNum} · ${escapeHTML(n.mood || '靜心隨筆')}</span>
+                                    <span>${n.createdAt ? new Date(n.createdAt).toLocaleString('zh-TW') : ''}</span>
+                                </div>
+                                <div class="font-serif font-bold text-navy-900">${escapeHTML(n.title || '無題隨筆')}</div>
+                                <p class="text-navy-700 font-light whitespace-pre-line">${escapeHTML(n.content || '')}</p>
+                            </div>
+                        `;
+                    }
+                }).join('');
+            }
+
+            document.getElementById('admin-user-detail-modal').classList.remove('hidden');
+            lucide.createIcons();
+        };
+
+        window.closeUserInspector = function() {
+            document.getElementById('admin-user-detail-modal').classList.add('hidden');
+        };
+
+        // 呼叫 Gemini API 進行多維度視角分析（含指數退避重試機制）
         async function fetchGeminiWithRetry(promptText) {
             const apiKey = "";
             const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
@@ -1663,18 +2458,60 @@ ${actionsText}
                         await loadUserProfile(user);
                         updateAuthUI(user);
                         listenToUserHistory(user.uid);
+                        listenToUserNotebook(user.uid);
                     }
                 });
 
                 if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
                     await signInWithCustomToken(auth, __initial_auth_token);
-                } else if (!auth.currentUser) {
+                } else {
                     await signInAnonymously(auth);
                 }
             } catch (err) {
-                console.error("Firebase 初始化異常：", err);
+                console.warn("Firebase 初始化回退至本機安全模式：", err);
+                historyRecords = getLocalRecords();
+                notebookRecords = getLocalNotes();
+                updateHistoryBadge();
+                updateNotebookBadge();
+                renderHistoryList();
+                renderNotebookList();
             }
         }
+
+        // 暴露給全域 HTML onclick 呼叫
+        window.switchView = function(viewName) {
+            const exploreView = document.getElementById('view-explore');
+            const notebookView = document.getElementById('view-notebook');
+            const historyView = document.getElementById('view-history');
+            const adminView = document.getElementById('view-admin');
+
+            const navExplore = document.getElementById('nav-explore');
+            const navNotebook = document.getElementById('nav-notebook');
+            const navHistory = document.getElementById('nav-history');
+            const navAdmin = document.getElementById('nav-admin');
+
+            const activeClass = "py-1.5 font-serif text-xs sm:text-sm font-semibold text-navy-900 border-b-2 border-navy-900 transition flex items-center gap-1.5 tracking-[0.14em] relative";
+            const inactiveClass = "py-1.5 font-serif text-xs sm:text-sm font-semibold text-navy-500 hover:text-navy-900 border-b-2 border-transparent transition flex items-center gap-1.5 tracking-[0.14em] relative";
+
+            [exploreView, notebookView, historyView, adminView].forEach(el => el && el.classList.add('hidden'));
+            [navExplore, navNotebook, navHistory].forEach(el => el && (el.className = inactiveClass));
+            if (navAdmin) navAdmin.className = "py-1.5 font-serif text-xs sm:text-sm font-semibold text-caramel-600 hover:text-navy-900 border-b-2 border-transparent transition flex items-center gap-1.5 tracking-[0.14em]";
+
+            if (viewName === 'explore') {
+                exploreView.classList.remove('hidden');
+                navExplore.className = activeClass;
+            } else if (viewName === 'notebook') {
+                notebookView.classList.remove('hidden');
+                navNotebook.className = activeClass;
+            } else if (viewName === 'history') {
+                historyView.classList.remove('hidden');
+                navHistory.className = activeClass;
+            } else if (viewName === 'admin') {
+                adminView.classList.remove('hidden');
+                if (navAdmin) navAdmin.className = "py-1.5 font-serif text-xs sm:text-sm font-semibold text-navy-900 border-b-2 border-caramel-500 transition flex items-center gap-1.5 tracking-[0.14em]";
+                if (window.refreshAdminDashboard) window.refreshAdminDashboard();
+            }
+        };
 
         // 啟動應用程式
         initFirebase();
@@ -1721,26 +2558,6 @@ ${actionsText}
                 toast.style.transition = 'all 0.3s ease';
                 setTimeout(() => toast.remove(), 300);
             }, 3500);
-        }
-
-        // 切換主視圖（思緒探索 / 轉彎軌跡）
-        function switchView(viewName) {
-            const exploreView = document.getElementById('view-explore');
-            const historyView = document.getElementById('view-history');
-            const navExplore = document.getElementById('nav-explore');
-            const navHistory = document.getElementById('nav-history');
-
-            if (viewName === 'explore') {
-                exploreView.classList.remove('hidden');
-                historyView.classList.add('hidden');
-                navExplore.className = "py-1.5 font-serif text-xs sm:text-sm font-semibold text-navy-900 border-b-2 border-navy-900 transition flex items-center gap-1.5 tracking-[0.14em]";
-                navHistory.className = "py-1.5 font-serif text-xs sm:text-sm font-semibold text-navy-500 hover:text-navy-900 border-b-2 border-transparent transition flex items-center gap-1.5 tracking-[0.14em] relative";
-            } else {
-                exploreView.classList.add('hidden');
-                historyView.classList.remove('hidden');
-                navHistory.className = "py-1.5 font-serif text-xs sm:text-sm font-semibold text-navy-900 border-b-2 border-navy-900 transition flex items-center gap-1.5 tracking-[0.14em] relative";
-                navExplore.className = "py-1.5 font-serif text-xs sm:text-sm font-semibold text-navy-500 hover:text-navy-900 border-b-2 border-transparent transition flex items-center gap-1.5 tracking-[0.14em]";
-            }
         }
 
         // 選擇迷茫領域卡片
@@ -1812,51 +2629,111 @@ ${actionsText}
         // ==========================================
         // Tone.js 新古典環境音景引擎 (Vellum & Sky 氛圍)
         // ==========================================
+        // Tone.js 坂本龍一《Dream》風格：極簡毛氈鋼琴獨奏引擎
+        // ==========================================
         let isMusicPlaying = false;
         let ambientInitialized = false;
-        let padSynth, celestaSynth, ambientLoop, masterReverb;
+        let pianoSynth, warmPadSynth, pianoFilter, masterReverb, ambientPart;
+        let currentMasterDb = -10;
 
         async function initAmbientEngine() {
             if (ambientInitialized) return;
             await Tone.start();
 
-            masterReverb = new Tone.Reverb({ decay: 8, wet: 0.65 }).toDestination();
+            // 音樂廳級自然空間殘響（模擬鋼琴共鳴箱與空氣感）
+            masterReverb = new Tone.Reverb({
+                decay: 6.5,
+                preDelay: 0.08,
+                wet: 0.48
+            }).toDestination();
             await masterReverb.generate();
 
-            padSynth = new Tone.PolySynth(Tone.Synth, {
-                oscillator: { type: "sine" },
-                envelope: { attack: 3.5, decay: 2, sustain: 0.7, release: 5 }
+            // 低通濾波器：削去電子尖銳感，模擬琴槌包覆「毛氈 (Felt)」的溫潤木質觸鍵
+            pianoFilter = new Tone.Filter({
+                type: "lowpass",
+                frequency: 1150,
+                rolloff: -12,
+                Q: 0.7
             }).connect(masterReverb);
-            padSynth.volume.value = -14;
 
-            celestaSynth = new Tone.PolySynth(Tone.AMSynth, {
-                harmonicity: 2,
+            // 主奏：極簡毛氈鋼琴 (Felt Piano)
+            pianoSynth = new Tone.PolySynth(Tone.Synth, {
+                oscillator: {
+                    type: "fatsine",
+                    count: 3,
+                    spread: 8
+                },
+                envelope: {
+                    attack: 0.025,   // 柔和觸鍵
+                    decay: 2.6,      // 自然琴弦衰減
+                    sustain: 0.12,   // 延音踏板微留
+                    release: 4.2     // 悠長木質尾韻
+                }
+            }).connect(pianoFilter);
+            pianoSynth.volume.value = currentMasterDb;
+
+            // 襯底：極微弱的低頻大提琴/弦樂呼吸鋪墊（托住鋼琴孤寂感）
+            warmPadSynth = new Tone.PolySynth(Tone.Synth, {
                 oscillator: { type: "sine" },
-                envelope: { attack: 0.08, decay: 1.8, sustain: 0.1, release: 3.5 }
+                envelope: {
+                    attack: 4.0,
+                    decay: 2.0,
+                    sustain: 0.6,
+                    release: 5.5
+                }
             }).connect(masterReverb);
-            celestaSynth.volume.value = -18;
+            warmPadSynth.volume.value = currentMasterDb - 14;
 
-            const chords = [
-                ["F3", "C4", "A4", "E5"],
-                ["D3", "A3", "F4", "C5"],
-                ["Bb2", "F3", "D4", "A4"],
-                ["C3", "G3", "E4", "B4"]
+            // 坂本龍一《Dream》風格樂句編排（極簡留白、九度與七度和聲、緩慢呼吸感）
+            // 每個事件包含時間點(小節:拍:十六分音符)、音符、時值、力度(velocity 模擬真人指尖輕重)
+            const scoreEvents = [
+                // 第一樂句：Fmaj9 靜謐開場，單音如水滴落下
+                { time: "0:0:0",  notes: ["F2", "C3"], dur: "1m",  vel: 0.38 },
+                { time: "0:0:2",  notes: ["A4"],       dur: "2n",  vel: 0.52 },
+                { time: "0:2:0",  notes: ["E5"],       dur: "2n.", vel: 0.62 },
+                { time: "1:0:0",  notes: ["G4"],       dur: "2n",  vel: 0.45 },
+                { time: "1:2:0",  notes: ["C5"],       dur: "2n.", vel: 0.55 },
+
+                // 第二樂句：Em7 / Am9 轉折，帶著淡淡鄉愁與希望
+                { time: "2:0:0",  notes: ["E2", "B2"], dur: "1m",  vel: 0.35 },
+                { time: "2:0:2",  notes: ["G4"],       dur: "2n",  vel: 0.48 },
+                { time: "2:2:0",  notes: ["D5"],       dur: "2n.", vel: 0.60 },
+                { time: "3:0:0",  notes: ["B4"],       dur: "2n",  vel: 0.46 },
+                { time: "3:2:0",  notes: ["G4"],       dur: "1n",  vel: 0.40 },
+
+                // 第三樂句：Dm9 深沉內省，空間感拉開
+                { time: "4:0:0",  notes: ["D2", "A2"], dur: "1m",  vel: 0.40 },
+                { time: "4:1:0",  notes: ["F4"],       dur: "2n",  vel: 0.48 },
+                { time: "4:2:2",  notes: ["C5"],       dur: "2n",  vel: 0.58 },
+                { time: "5:0:0",  notes: ["E5"],       dur: "2n.", vel: 0.64 },
+                { time: "5:2:2",  notes: ["D5"],       dur: "2n",  vel: 0.50 },
+
+                // 第四樂句：Cmaj9 / Gsus4 溫柔釋懷，留白等待下一次呼吸
+                { time: "6:0:0",  notes: ["C2", "G2"], dur: "1m",  vel: 0.36 },
+                { time: "6:0:2",  notes: ["E4", "B4"], dur: "1n",  vel: 0.46 },
+                { time: "7:0:0",  notes: ["D5"],       dur: "2n",  vel: 0.52 },
+                { time: "7:2:0",  notes: ["B4"],       dur: "1n",  vel: 0.38 }
             ];
-            const sparkleNotes = ["A5", "G5", "E5", "C5", "D5", "F5"];
-            let step = 0;
 
-            ambientLoop = new Tone.Loop((time) => {
-                const chord = chords[step % chords.length];
-                padSynth.triggerAttackRelease(chord, "4m", time);
+            ambientPart = new Tone.Part((time, event) => {
+                // 模擬真人演奏的細微時間呼吸感 (Humanize ±18ms)
+                const humanOffset = (Math.random() - 0.5) * 0.035;
+                const playTime = Math.max(0, time + humanOffset);
 
-                const note1 = sparkleNotes[(step * 2) % sparkleNotes.length];
-                const note2 = sparkleNotes[(step * 2 + 3) % sparkleNotes.length];
-                celestaSynth.triggerAttackRelease(note1, "2n", time + 1.2);
-                celestaSynth.triggerAttackRelease(note2, "2n", time + 2.8);
-                step++;
-            }, "4m");
+                pianoSynth.triggerAttackRelease(event.notes, event.dur, playTime, event.vel);
 
-            Tone.Transport.bpm.value = 75;
+                // 每兩小節輕輕托起一次低頻弦樂暖墊
+                if (event.time.endsWith(":0:0") && (event.time.startsWith("0") || event.time.startsWith("4"))) {
+                    const padChord = event.time.startsWith("0") ? ["F3", "C4", "E4"] : ["D3", "A3", "C4"];
+                    warmPadSynth.triggerAttackRelease(padChord, "2m", playTime, 0.25);
+                }
+            }, scoreEvents);
+
+            ambientPart.loop = true;
+            ambientPart.loopEnd = "8m";
+
+            // 極緩慢沉思拍速 (54 BPM，如《Dream》的靜謐步調)
+            Tone.Transport.bpm.value = 54;
             ambientInitialized = true;
         }
 
@@ -1873,20 +2750,20 @@ ${actionsText}
 
                 if (!isMusicPlaying) {
                     Tone.Transport.start();
-                    ambientLoop.start(0);
+                    ambientPart.start(0);
                     isMusicPlaying = true;
                     playIcon.classList.add('hidden');
                     pauseIcon.classList.remove('hidden');
                     eq.classList.add('eq-playing');
-                    statusText.textContent = "Vellum & Sky · 靜謐播放中";
+                    statusText.textContent = "Quiet Dream · 毛氈鋼琴獨奏";
                 } else {
-                    ambientLoop.stop();
+                    ambientPart.stop();
                     Tone.Transport.pause();
                     isMusicPlaying = false;
                     playIcon.classList.remove('hidden');
                     pauseIcon.classList.add('hidden');
                     eq.classList.remove('eq-playing');
-                    statusText.textContent = "點擊聆聽靜謐環境音";
+                    statusText.textContent = "點擊聆聽毛氈鋼琴獨奏";
                 }
             } catch (err) {
                 console.warn("音訊啟動需使用者互動：", err);
@@ -1894,18 +2771,20 @@ ${actionsText}
         }
 
         function updateAmbientVolume(dbVal) {
-            const val = parseFloat(dbVal);
-            if (padSynth) padSynth.volume.value = val;
-            if (celestaSynth) celestaSynth.volume.value = val - 4;
+            currentMasterDb = parseFloat(dbVal);
+            if (pianoSynth) pianoSynth.volume.value = currentMasterDb;
+            if (warmPadSynth) warmPadSynth.volume.value = currentMasterDb - 14;
         }
 
+        // 點擊 AI 分析時的過門：輕柔的毛氈鋼琴分散九度和弦
         window.playTransitionChord = function() {
-            if (isMusicPlaying && celestaSynth) {
+            if (isMusicPlaying && pianoSynth) {
                 const now = Tone.now();
-                celestaSynth.triggerAttackRelease("C5", "1n", now);
-                celestaSynth.triggerAttackRelease("E5", "1n", now + 0.25);
-                celestaSynth.triggerAttackRelease("G5", "1n", now + 0.5);
-                celestaSynth.triggerAttackRelease("B5", "1n", now + 0.75);
+                pianoSynth.triggerAttackRelease("F3", "2n", now, 0.35);
+                pianoSynth.triggerAttackRelease("C4", "2n", now + 0.35, 0.42);
+                pianoSynth.triggerAttackRelease("G4", "2n", now + 0.70, 0.48);
+                pianoSynth.triggerAttackRelease("A4", "1n", now + 1.05, 0.52);
+                pianoSynth.triggerAttackRelease("E5", "1n", now + 1.45, 0.45);
             }
         };
     </script>
