@@ -1787,7 +1787,17 @@
                 closeAccountModal();
                 showToast(`已透過 Google 登入，歡迎 ${nickname}！`);
             } catch (err) {
-                showToast('Google 登入視窗已取消或專案尚未開啟 Google 提供者', 'error');
+                console.warn('Google Sign-In error:', err.code, err.message);
+                const host = window.location.hostname || '預覽沙盒環境';
+                if (err.code === 'auth/unauthorized-domain') {
+                    showToast(`目前網址（${host}）尚未加入 Firebase 已授權網域，預覽時請先使用下方 Email 登入！`, 'error');
+                } else if (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment') {
+                    showToast('預覽視窗阻擋了 Google 彈出視窗，請匯出部署後使用，或先用下方 Email 註冊登入！', 'error');
+                } else if (err.code === 'auth/popup-closed-by-user') {
+                    showToast('已取消 Google 登入視窗');
+                } else {
+                    showToast(`Google 登入暫無法於此環境開啟（${err.code || '沙盒限制'}），請先使用下方 Email 登入！`, 'error');
+                }
             }
         };
 
