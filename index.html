@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>人生急轉彎｜人生迷茫時的好幫手</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts: Cinzel + Cormorant Garamond (法式精品襯線) + Shippori Mincho (日系明朝體) + Zen Kaku Gothic New -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@500;600;700&family=Shippori+Mincho:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- 引入 Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- 引入 Tone.js 打造新古典環境背景音景 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Zen Kaku Gothic New"', '"Noto Sans TC"', 'sans-serif'],
+                        serif: ['"Shippori Mincho"', '"Noto Serif TC"', 'serif'],
+                        editorial: ['"Cinzel"', '"Cormorant Garamond"', 'serif'],
+                        italicSerif: ['"Cormorant Garamond"', 'serif'],
+                    },
+                    colors: {
+                        // SOLES GAUFRETTE 靈感色票：深海軍藍 × 暖奶油白 × 焦糖金
+                        navy: {
+                            50: '#F2F5F8',
+                            100: '#E1E8F0',
+                            200: '#C3D1E0',
+                            300: '#96AFC9',
+                            400: '#6485AA',
+                            500: '#42648B',
+                            600: '#314D6F',
+                            700: '#273D58',
+                            800: '#1D2D42',
+                            900: '#162336', // 主色：深邃沉穩的海軍藍
+                        },
+                        cream: {
+                            50: '#FCFBF8',  // 純淨奶油底色
+                            100: '#FAF7F2', // 主背景：溫潤發酵奶油白
+                            200: '#F2ECE1', // 卡片微暖底色
+                            300: '#E5DAC8', // 細緻邊框線
+                            400: '#D4C2A6',
+                        },
+                        caramel: {
+                            400: '#D4A86A',
+                            500: '#C29356', // 點綴色：焦糖金
+                            600: '#A6783E',
+                            700: '#855D2D',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAF7F2;
+            color: #162336;
+            overflow-x: hidden;
+            letter-spacing: 0.03em;
+            font-feature-settings: "palt";
+        }
+        /* SOLES GAUFRETTE 風格：流動的暖奶油與焦糖光暈背景 */
+        .ambient-blob {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(90px);
+            z-index: -1;
+            pointer-events: none;
+            animation: floatSlow 18s ease-in-out infinite alternate;
+        }
+        @keyframes floatSlow {
+            0% { transform: translate(0px, 0px) scale(1); }
+            50% { transform: translate(30px, -25px) scale(1.06); }
+            100% { transform: translate(-20px, 20px) scale(0.96); }
+        }
+        /* 精品紙質感卡片 */
+        .editorial-card {
+            background: rgba(252, 251, 248, 0.88);
+            backdrop-filter: blur(14px);
+            border: 1px solid #E5DAC8;
+            box-shadow: 0 12px 36px -12px rgba(22, 35, 54, 0.06);
+        }
+        /* 自訂滑桿樣式 (海軍藍與焦糖金) */
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #162336;
+            border: 3px solid #FAF7F2;
+            cursor: pointer;
+            margin-top: -8px;
+            box-shadow: 0 2px 8px rgba(22, 35, 54, 0.35);
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.18);
+            background: #C29356;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: #E5DAC8;
+            border-radius: 999px;
+        }
+        .fade-in {
+            animation: fadeIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* 日系極細字距標題 */
+        .tracking-editorial {
+            letter-spacing: 0.24em;
+        }
+        /* 中文防孤字與段落平衡排版 */
+        h1, h2, h3, label {
+            text-wrap: balance;
+        }
+        p {
+            text-wrap: pretty;
+        }
+        /* 背景音樂聲波跳動動畫 */
+        @keyframes eqPulse {
+            0%, 100% { height: 4px; }
+            50% { height: 14px; }
+        }
+        .eq-bar {
+            width: 2px;
+            height: 4px;
+            background-color: #C29356;
+            border-radius: 999px;
+            transition: height 0.2s ease;
+        }
+        .eq-playing .eq-bar:nth-child(1) { animation: eqPulse 1.4s ease-in-out infinite 0.0s; }
+        .eq-playing .eq-bar:nth-child(2) { animation: eqPulse 1.1s ease-in-out infinite 0.3s; }
+        .eq-playing .eq-bar:nth-child(3) { animation: eqPulse 1.6s ease-in-out infinite 0.6s; }
+        .eq-playing .eq-bar:nth-child(4) { animation: eqPulse 1.2s ease-in-out infinite 0.2s; }
+        /* 法式烘焙香氣上升與鐵模微光動畫 */
+        @keyframes steamRise {
+            0% { transform: translateY(8px) scaleY(0.85); opacity: 0; }
+            45% { opacity: 0.85; }
+            100% { transform: translateY(-14px) scaleY(1.12); opacity: 0; }
+        }
+        @keyframes warmGlow {
+            0%, 100% { opacity: 0.35; transform: scale(0.96); }
+            50% { opacity: 0.75; transform: scale(1.04); }
+        }
+        @keyframes slowSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .steam-1 { animation: steamRise 3.2s ease-in-out infinite 0.0s; transform-origin: center; }
+        .steam-2 { animation: steamRise 3.2s ease-in-out infinite 1.0s; transform-origin: center; }
+        .steam-3 { animation: steamRise 3.2s ease-in-out infinite 2.0s; transform-origin: center; }
+        .baking-glow { animation: warmGlow 3.6s ease-in-out infinite; transform-origin: center; }
+        .compass-ring { animation: slowSpin 28s linear infinite; transform-origin: center; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-navy-900 selection:text-cream-100 relative">
+
+    <!-- 流動背景光暈 (模擬發酵奶油與焦糖的柔和質感) -->
+    <div class="ambient-blob w-[420px] h-[420px] bg-[#F2E3C6]/65 top-[-80px] left-[-100px]"></div>
+    <div class="ambient-blob w-[480px] h-[480px] bg-[#DCE4EE]/55 bottom-[-120px] right-[-100px]" style="animation-delay: -6s;"></div>
+
+    <!-- 頂部極簡 1px 導航列 (參考 SOLES GAUFRETTE 標誌性細線分割設計) -->
+    <header class="sticky top-0 z-40 bg-cream-100/85 backdrop-blur-md">
+        <div class="max-w-5xl mx-auto px-4 sm:px-8">
+            <div class="h-20 flex items-center justify-between border-b border-navy-900/15">
+                
+                <!-- 左側品牌識別與羅盤 SVG Logo -->
+                <div class="flex items-center space-x-3.5 cursor-pointer group" onclick="switchView('explore')">
+                    <div class="w-10 h-10 rounded-full border border-navy-900/25 bg-cream-50 text-navy-900 flex items-center justify-center group-hover:bg-navy-900 group-hover:text-cream-100 transition duration-300">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="block font-editorial text-[10px] tracking-editorial uppercase text-caramel-600 font-semibold">THE ESSENCE OF TURNING</span>
+                        <h1 class="font-serif text-lg sm:text-xl font-bold text-navy-900 tracking-[0.12em] leading-tight">人生急轉彎</h1>
+                    </div>
+                </div>
+
+                <!-- 右側日系極簡選單與私密會員膠囊 -->
+                <nav class="flex items-center space-x-3 sm:space-x-7">
+                    <button id="nav-explore" onclick="switchView('explore')" class="py-1.5 font-serif text-xs sm:text-sm font-semibold text-navy-900 border-b-2 border-navy-900 transition flex items-center gap-1.5 tracking-[0.14em]">
+                        <span>思緒探索</span>
+                    </button>
+                    <button id="nav-history" onclick="switchView('history')" class="py-1.5 font-serif text-xs sm:text-sm font-semibold text-navy-500 hover:text-navy-900 border-b-2 border-transparent transition flex items-center gap-1.5 tracking-[0.14em] relative">
+                        <span>轉彎軌跡</span>
+                        <span id="history-badge" class="hidden bg-caramel-500 text-white text-[10px] font-bold px-1.5 py-0.2 rounded-full">0</span>
+                    </button>
+
+                    <!-- 私密會員空間狀態按鈕 -->
+                    <button onclick="openAccountModal()" id="btn-account" class="pl-3.5 pr-4 py-2 rounded-full border border-navy-900/20 bg-cream-50 hover:border-navy-900 text-navy-900 text-xs font-medium tracking-wider transition flex items-center gap-2">
+                        <span id="user-status-dot" class="w-1.5 h-1.5 rounded-full bg-caramel-500"></span>
+                        <span id="user-display-name" class="max-w-[85px] truncate">私密訪客</span>
+                    </button>
+                </nav>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- 全域通知 Toast 容器 -->
+    <div id="toast-container" class="fixed bottom-20 right-5 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+    <!-- 左下角精品膠囊背景音樂播放器 (Tone.js 新古典環境音景) -->
+    <div id="music-player-pill" class="fixed bottom-5 left-5 z-40 bg-navy-900/95 backdrop-blur-md text-cream-100 border border-caramel-500/35 rounded-full px-3.5 py-2 shadow-xl flex items-center gap-3 transition-all duration-300 hover:border-caramel-400">
+        <button id="btn-music-toggle" onclick="toggleAmbientMusic()" class="w-8 h-8 rounded-full bg-caramel-500 hover:bg-caramel-400 text-navy-900 flex items-center justify-center transition shrink-0 shadow-sm" title="開啟 / 暫停靜謐背景音樂">
+            <i id="music-play-icon" data-lucide="play" class="w-3.5 h-3.5 fill-current ml-0.5"></i>
+            <i id="music-pause-icon" data-lucide="pause" class="w-3.5 h-3.5 fill-current hidden"></i>
+        </button>
+
+        <div class="flex flex-col pr-1">
+            <div class="flex items-center gap-2">
+                <span class="font-editorial text-[9px] tracking-[0.22em] uppercase text-caramel-400">AMBIENT SOUND</span>
+                <div id="music-eq" class="flex items-end gap-[2px] h-3.5">
+                    <span class="eq-bar"></span>
+                    <span class="eq-bar"></span>
+                    <span class="eq-bar"></span>
+                    <span class="eq-bar"></span>
+                </div>
+            </div>
+            <span id="music-status-text" class="font-serif text-[11px] text-cream-100 tracking-wider">點擊聆聽靜謐環境音</span>
+        </div>
+
+        <!-- 音量微調控制 (桌機顯示) -->
+        <div class="hidden sm:flex items-center gap-1.5 border-l border-cream-100/15 pl-3 pr-1">
+            <i data-lucide="volume-2" class="w-3.5 h-3.5 text-cream-200/70"></i>
+            <input type="range" id="music-volume" min="-30" max="-4" value="-14" class="w-14 h-1 cursor-pointer" oninput="updateAmbientVolume(this.value)" title="調整環境音音量">
+        </div>
+    </div>
+
+    <!-- 主內容區 -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-4 sm:px-8 py-12 sm:py-16">
+
+        <!-- 視圖 1：結構化自我探索與 AI 分析 -->
+        <section id="view-explore" class="space-y-12 fade-in">
+            
+            <!-- SOLES GAUFRETTE 風格日系雜誌風 Hero 標題區 -->
+            <div class="text-center space-y-5 max-w-2xl mx-auto pt-2">
+                <div class="inline-flex items-center gap-3 text-caramel-600">
+                    <span class="w-8 h-[1px] bg-caramel-500/60"></span>
+                    <span class="font-editorial text-xs tracking-[0.28em] uppercase font-semibold">CLARITY AT EVERY CROSSROAD</span>
+                    <span class="w-8 h-[1px] bg-caramel-500/60"></span>
+                </div>
+                <h2 class="font-serif text-2xl sm:text-4xl font-bold text-navy-900 leading-[1.6] tracking-[0.08em]">
+                    <span class="inline-block">在人生的十字路口，</span><br class="hidden sm:inline">
+                    <span class="inline-block">為混亂思緒騰出呼吸的空間</span>
+                </h2>
+                <p class="font-italicSerif italic text-base sm:text-lg text-caramel-700 tracking-wider">
+                    A quiet sanctuary to untangle your thoughts and take the next gentle step.
+                </p>
+                <p class="text-xs sm:text-sm text-navy-600 leading-[2.1] font-light max-w-lg mx-auto pt-1">
+                    <span class="inline-block">無需急著做決定，這裡是你零門檻、絕對私密的輔助空間。</span><span class="inline-block">寫下眼前的困頓，讓 AI 陪你從多維度拆解盲點，</span><span class="inline-block">將焦慮轉化為溫柔且具體的微行動。</span>
+                </p>
+            </div>
+
+            <!-- 探索表單卡片 -->
+            <div id="explore-form-card" class="editorial-card rounded-2xl p-6 sm:p-11 space-y-10">
+                
+                <!-- 步驟 1：選擇迷茫領域 -->
+                <div class="space-y-4">
+                    <div class="flex items-baseline justify-between gap-2 border-b border-cream-300 pb-3">
+                        <label class="font-serif text-base sm:text-lg font-bold text-navy-900 tracking-[0.05em] flex items-baseline gap-2.5">
+                            <span class="font-italicSerif italic text-xl text-caramel-600 font-semibold shrink-0">01.</span>
+                            <span>此刻，哪個領域讓你感到猶豫或卡關？</span>
+                        </label>
+                        <span class="font-editorial text-[10px] tracking-[0.22em] uppercase text-navy-400 shrink-0">CATEGORY</span>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5" id="category-grid">
+                        <button type="button" onclick="selectCategory('職涯轉換')" data-cat="職涯轉換" class="cat-btn p-4 rounded-xl border border-navy-900 bg-navy-900 text-cream-100 text-left transition duration-300 flex flex-col justify-between gap-3.5 shadow-sm">
+                            <div class="flex items-center justify-between w-full">
+                                <i data-lucide="briefcase" class="w-4 h-4 text-caramel-400"></i>
+                                <span class="font-editorial text-[9px] tracking-[0.22em] opacity-65">CAREER</span>
+                            </div>
+                            <div>
+                                <span class="block font-serif font-bold text-sm sm:text-base tracking-[0.08em]">職涯轉換</span>
+                                <span class="block text-[11px] opacity-75 mt-1 font-light tracking-wider">離職、轉行、瓶頸</span>
+                            </div>
+                        </button>
+
+                        <button type="button" onclick="selectCategory('關係抉擇')" data-cat="關係抉擇" class="cat-btn p-4 rounded-xl border border-cream-300 bg-cream-50/70 hover:border-navy-400 text-navy-800 text-left transition duration-300 flex flex-col justify-between gap-3.5">
+                            <div class="flex items-center justify-between w-full">
+                                <i data-lucide="heart-handshake" class="w-4 h-4 text-caramel-600"></i>
+                                <span class="font-editorial text-[9px] tracking-[0.22em] text-navy-400">RELATION</span>
+                            </div>
+                            <div>
+                                <span class="block font-serif font-bold text-sm sm:text-base tracking-[0.08em]">關係抉擇</span>
+                                <span class="block text-[11px] text-navy-500 mt-1 font-light tracking-wider">感情去留、人際界線</span>
+                            </div>
+                        </button>
+
+                        <button type="button" onclick="selectCategory('人生低潮')" data-cat="人生低潮" class="cat-btn p-4 rounded-xl border border-cream-300 bg-cream-50/70 hover:border-navy-400 text-navy-800 text-left transition duration-300 flex flex-col justify-between gap-3.5">
+                            <div class="flex items-center justify-between w-full">
+                                <i data-lucide="cloud-rain" class="w-4 h-4 text-caramel-600"></i>
+                                <span class="font-editorial text-[9px] tracking-[0.22em] text-navy-400">EBB TIDE</span>
+                            </div>
+                            <div>
+                                <span class="block font-serif font-bold text-sm sm:text-base tracking-[0.08em]">人生低潮</span>
+                                <span class="block text-[11px] text-navy-500 mt-1 font-light tracking-wider">失去動力、倦怠無力</span>
+                            </div>
+                        </button>
+
+                        <button type="button" onclick="selectCategory('自我價值')" data-cat="自我價值" class="cat-btn p-4 rounded-xl border border-cream-300 bg-cream-50/70 hover:border-navy-400 text-navy-800 text-left transition duration-300 flex flex-col justify-between gap-3.5">
+                            <div class="flex items-center justify-between w-full">
+                                <i data-lucide="sparkles" class="w-4 h-4 text-caramel-600"></i>
+                                <span class="font-editorial text-[9px] tracking-[0.22em] text-navy-400">IDENTITY</span>
+                            </div>
+                            <div>
+                                <span class="block font-serif font-bold text-sm sm:text-base tracking-[0.08em]">自我價值</span>
+                                <span class="block text-[11px] text-navy-500 mt-1 font-light tracking-wider">年齡焦慮、尋找熱情</span>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 步驟 2：情緒與焦慮溫度計 -->
+                <div class="space-y-4">
+                    <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-cream-300 pb-3">
+                        <label for="anxiety-slider" class="font-serif text-base sm:text-lg font-bold text-navy-900 tracking-[0.05em] flex items-baseline gap-2.5">
+                            <span class="font-italicSerif italic text-xl text-caramel-600 font-semibold shrink-0">02.</span>
+                            <span>現在內心的焦慮與混亂濃度？</span>
+                        </label>
+                        <span id="anxiety-label" class="text-xs font-medium px-3.5 py-1 rounded-full bg-cream-200 text-navy-900 tracking-wider">
+                            6 / 10 — 有些緊繃，需要理清頭緒
+                        </span>
+                    </div>
+                    <div class="px-1 pt-2">
+                        <input type="range" id="anxiety-slider" min="1" max="10" value="6" class="w-full" oninput="updateAnxietyLabel(this.value)">
+                        <div class="flex justify-between text-[11px] text-navy-400 mt-2 font-light tracking-wider">
+                            <span>01 平靜微思</span>
+                            <span>05 猶豫不決</span>
+                            <span>10 瀕臨淹沒</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 步驟 3：結構化自我提問 -->
+                <div class="space-y-5">
+                    <div class="flex items-baseline justify-between gap-2 border-b border-cream-300 pb-3">
+                        <label class="font-serif text-base sm:text-lg font-bold text-navy-900 tracking-[0.05em] flex items-baseline gap-2.5">
+                            <span class="font-italicSerif italic text-xl text-caramel-600 font-semibold shrink-0">03.</span>
+                            <span>寫下腦海中的聲音（僅限你與 AI 閱覽）</span>
+                        </label>
+                        <span class="font-editorial text-[10px] tracking-[0.22em] uppercase text-navy-400 shrink-0">REFLECTION</span>
+                    </div>
+                    
+                    <div class="space-y-5">
+                        <div>
+                            <label class="block font-serif text-xs sm:text-sm font-semibold text-navy-800 mb-2 tracking-wider">發生了什麼事？<span class="inline-block">你正面臨什麼樣的選擇或困境？</span> <span class="text-caramel-600">*</span></label>
+                            <textarea id="input-situation" rows="3" placeholder="例如：在目前公司待了四年，薪水穩定但每天都覺得在消耗自己，最近收到新創公司的邀約，卻害怕跳出舒適圈會失敗..." class="w-full rounded-xl border border-cream-300 bg-cream-50/90 p-4 text-sm text-navy-900 placeholder-navy-300 focus:outline-none focus:border-navy-900 transition leading-[1.85] font-light"></textarea>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block font-serif text-xs sm:text-sm font-semibold text-navy-800 mb-2 tracking-wider">你最擔心的後果是什麼？（選填）</label>
+                                <input type="text" id="input-fear" placeholder="例如：怕新環境不適應、怕經濟不穩定..." class="w-full rounded-xl border border-cream-300 bg-cream-50/90 px-4 py-3 text-sm text-navy-900 placeholder-navy-300 focus:outline-none focus:border-navy-900 transition font-light">
+                            </div>
+                            <div>
+                                <label class="block font-serif text-xs sm:text-sm font-semibold text-navy-800 mb-2 tracking-wider">內心深處，真正渴望的是什麼？（選填）</label>
+                                <input type="text" id="input-desire" placeholder="例如：想要有成就感、想要拿回生活主導權..." class="w-full rounded-xl border border-cream-300 bg-cream-50/90 px-4 py-3 text-sm text-navy-900 placeholder-navy-300 focus:outline-none focus:border-navy-900 transition font-light">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 送出分析按鈕 (SOLES GAUFRETTE 經典深海軍藍精品按鈕) -->
+                <div class="pt-3">
+                    <button id="btn-analyze" onclick="startAIAnalysis()" class="w-full py-4 px-6 rounded-xl bg-navy-900 hover:bg-navy-800 active:scale-[0.99] text-cream-100 font-serif font-semibold text-sm sm:text-base tracking-[0.2em] shadow-md hover:shadow-lg transition duration-300 flex items-center justify-center gap-3 group">
+                        <span>啟動 AI 多維度視角分析</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 text-caramel-400 group-hover:translate-x-1 transition-transform"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 載入中動畫區塊 (法式手工烘焙與羅盤動態插畫) -->
+            <div id="loading-card" class="hidden editorial-card rounded-2xl p-10 sm:p-14 text-center space-y-6 fade-in relative overflow-hidden">
+                <!-- 精緻法式薄餅鐵模與香氣動態 SVG 插畫 -->
+                <div class="relative w-44 h-44 mx-auto flex items-center justify-center">
+                    <!-- 焦糖金烘焙暖光暈 -->
+                    <div class="baking-glow absolute inset-4 rounded-full bg-gradient-to-tr from-caramel-400/30 via-[#F2E3C6]/60 to-caramel-500/20 blur-md"></div>
+                    
+                    <svg class="w-40 h-40 relative z-10" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- 外圈極細羅盤刻度環 (慢速旋轉) -->
+                        <g class="compass-ring">
+                            <circle cx="90" cy="95" r="68" stroke="#162336" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="2 6"/>
+                            <circle cx="90" cy="27" r="2" fill="#C29356"/>
+                            <circle cx="90" cy="163" r="2" fill="#C29356"/>
+                            <circle cx="22" cy="95" r="2" fill="#162336" fill-opacity="0.4"/>
+                            <circle cx="158" cy="95" r="2" fill="#162336" fill-opacity="0.4"/>
+                        </g>
+
+                        <!-- 嫋嫋上升的三道奶油烘焙香氣 -->
+                        <path class="steam-1" d="M72 52 C68 44, 76 36, 72 28" stroke="#C29356" stroke-width="1.6" stroke-linecap="round"/>
+                        <path class="steam-2" d="M90 48 C86 38, 94 30, 90 20" stroke="#C29356" stroke-width="1.8" stroke-linecap="round"/>
+                        <path class="steam-3" d="M108 52 C104 44, 112 36, 108 28" stroke="#C29356" stroke-width="1.6" stroke-linecap="round"/>
+
+                        <!-- 法式薄餅鐵模把手 (左右對稱) -->
+                        <path d="M36 95 L20 95" stroke="#162336" stroke-width="2.2" stroke-linecap="round"/>
+                        <circle cx="17" cy="95" r="3" fill="#FAF7F2" stroke="#162336" stroke-width="1.6"/>
+                        <path d="M144 95 L160 95" stroke="#162336" stroke-width="2.2" stroke-linecap="round"/>
+                        <circle cx="163" cy="95" r="3" fill="#FAF7F2" stroke="#162336" stroke-width="1.6"/>
+
+                        <!-- 鐵模外框 (深海軍藍金屬質感) -->
+                        <circle cx="90" cy="95" r="52" fill="#FAF7F2" stroke="#162336" stroke-width="2"/>
+                        <circle cx="90" cy="95" r="46" fill="#F2ECE1" stroke="#C29356" stroke-width="1.2"/>
+
+                        <!-- Gaufrette 經典菱格壓花與羅盤星芒 -->
+                        <g stroke="#C29356" stroke-opacity="0.55" stroke-width="1">
+                            <line x1="62" y1="78" x2="118" y2="112"/>
+                            <line x1="62" y1="112" x2="118" y2="78"/>
+                            <line x1="73" y1="62" x2="107" y2="128"/>
+                            <line x1="107" y1="62" x2="73" y2="128"/>
+                            <line x1="54" y1="95" x2="126" y2="95"/>
+                            <line x1="90" y1="59" x2="90" y2="131"/>
+                        </g>
+
+                        <!-- 中央焦糖金四芒星羅盤徽章 -->
+                        <polygon points="90,77 94,91 108,95 94,99 90,113 86,99 72,95 86,91" fill="#162336"/>
+                        <circle cx="90" cy="95" r="3" fill="#C29356"/>
+                    </svg>
+                </div>
+
+                <!-- 三維度烘焙進度小標籤 -->
+                <div class="flex items-center justify-center gap-4 text-[11px] font-serif text-navy-600 tracking-widest">
+                    <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-navy-900 animate-pulse"></span>理性客觀</span>
+                    <span class="text-caramel-400">·</span>
+                    <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-caramel-500 animate-pulse" style="animation-delay: 0.4s;"></span>潛在機會</span>
+                    <span class="text-caramel-400">·</span>
+                    <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-navy-500 animate-pulse" style="animation-delay: 0.8s;"></span>長遠人生</span>
+                </div>
+
+                <div class="space-y-2">
+                    <p class="font-editorial text-xs tracking-[0.25em] uppercase text-caramel-600">BREWING PERSPECTIVES</p>
+                    <h3 class="font-serif text-lg sm:text-xl font-bold text-navy-900 tracking-[0.08em]">正在為你沉澱思緒、慢火烘焙多重視角...</h3>
+                </div>
+                <p id="loading-tip" class="text-xs sm:text-sm text-navy-500 max-w-md mx-auto font-light leading-[1.9]">
+                    <span class="inline-block">像烘焙一枚需要火候的法式薄餅，</span><span class="inline-block">我們正將眼前的迷霧細細轉化為清晰的指引。</span>
+                </p>
+            </div>
+
+            <!-- AI 分析結果卡片 -->
+            <div id="result-section" class="hidden space-y-8 fade-in">
+                
+                <!-- 1. 暖心共感卡片 (深海軍藍精品禮盒質感) -->
+                <div class="rounded-2xl bg-navy-900 text-cream-100 p-7 sm:p-11 shadow-lg relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-40 h-40 bg-caramel-500/10 rounded-full blur-2xl -mr-10 -mt-10 pointer-events-none"></div>
+                    <div class="flex flex-col sm:flex-row items-start gap-5 relative z-10">
+                        <div class="w-11 h-11 rounded-full border border-caramel-400/40 bg-navy-800 text-caramel-400 flex items-center justify-center shrink-0">
+                            <i data-lucide="feather" class="w-5 h-5"></i>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-2.5">
+                                <span class="font-editorial text-[11px] tracking-[0.26em] uppercase text-caramel-400">WARM EMPATHY</span>
+                                <span class="text-cream-100/30">|</span>
+                                <span class="font-serif text-xs text-cream-200/85 tracking-widest">Jessie 談．暖心共感</span>
+                            </div>
+                            <p id="res-empathy" class="font-serif text-cream-50 text-base sm:text-[18px] leading-[2] tracking-[0.06em]"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. 多維度視角拆解 (三欄卡片，參考 SOLES GAUFRETTE 的素材工藝拆解區塊) -->
+                <div class="space-y-4">
+                    <div class="flex items-baseline justify-between px-1">
+                        <h3 class="font-serif text-lg sm:text-xl font-bold text-navy-900 tracking-[0.08em]">AI 多維度視角分析</h3>
+                        <span class="font-editorial text-[11px] tracking-[0.24em] uppercase text-caramel-600">THREE DIMENSIONS</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <!-- 理性客觀面 -->
+                        <div class="editorial-card rounded-2xl p-6 space-y-3 border-t-2 border-t-navy-900">
+                            <div class="space-y-1">
+                                <span class="font-editorial text-[10px] tracking-[0.24em] uppercase text-navy-400 block">01 / RATIONAL</span>
+                                <div class="flex items-center gap-2 text-navy-900 font-serif font-bold text-base tracking-wider">
+                                    <span>理性客觀面</span>
+                                </div>
+                            </div>
+                            <div class="w-8 h-[1px] bg-cream-300"></div>
+                            <p id="res-perspective-rational" class="text-xs sm:text-sm text-navy-700 leading-[1.9] font-light tracking-wide"></p>
+                        </div>
+
+                        <!-- 潛在機會面 -->
+                        <div class="editorial-card rounded-2xl p-6 space-y-3 border-t-2 border-t-caramel-500">
+                            <div class="space-y-1">
+                                <span class="font-editorial text-[10px] tracking-[0.24em] uppercase text-caramel-600 block">02 / OPPORTUNITY</span>
+                                <div class="flex items-center gap-2 text-navy-900 font-serif font-bold text-base tracking-wider">
+                                    <span>潛在機會面</span>
+                                </div>
+                            </div>
+                            <div class="w-8 h-[1px] bg-cream-300"></div>
+                            <p id="res-perspective-opportunity" class="text-xs sm:text-sm text-navy-700 leading-[1.9] font-light tracking-wide"></p>
+                        </div>
+
+                        <!-- 長遠人生面 -->
+                        <div class="editorial-card rounded-2xl p-6 space-y-3 border-t-2 border-t-navy-500">
+                            <div class="space-y-1">
+                                <span class="font-editorial text-[10px] tracking-[0.24em] uppercase text-navy-400 block">03 / LONG-TERM</span>
+                                <div class="flex items-center gap-2 text-navy-900 font-serif font-bold text-base tracking-wider">
+                                    <span>長遠人生面</span>
+                                </div>
+                            </div>
+                            <div class="w-8 h-[1px] bg-cream-300"></div>
+                            <p id="res-perspective-longterm" class="text-xs sm:text-sm text-navy-700 leading-[1.9] font-light tracking-wide"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. 轉化焦慮為具體微行動 -->
+                <div class="editorial-card rounded-2xl p-6 sm:p-9 space-y-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-cream-300 pb-4">
+                        <div>
+                            <span class="font-editorial text-[11px] tracking-[0.22em] uppercase text-caramel-600 block">MICRO ACTIONS</span>
+                            <h3 class="font-serif text-lg font-bold text-navy-900 mt-0.5 tracking-wider">轉化焦慮的「今日微行動」</h3>
+                            <p class="text-xs text-navy-500 mt-1 font-light">不需要一次解決整個人生，只需要完成眼前最小的一步。</p>
+                        </div>
+                        <span id="save-status-badge" class="inline-flex items-center gap-1.5 text-xs font-medium text-navy-800 bg-cream-200 px-3 py-1.5 rounded-full self-start sm:self-center">
+                            <i data-lucide="bookmark-check" class="w-3.5 h-3.5 text-caramel-600"></i> 已私密收錄至轉彎軌跡
+                        </span>
+                    </div>
+
+                    <div id="res-actions-list" class="space-y-3">
+                        <!-- 動態生成微行動 Checkboxes -->
+                    </div>
+                </div>
+
+                <!-- 底部操作列 -->
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                    <button onclick="resetForm()" class="px-5 py-3 rounded-xl border border-navy-900/25 bg-cream-50 text-navy-800 hover:border-navy-900 text-xs sm:text-sm font-medium tracking-wider transition flex items-center gap-2">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                        <span>探索另一個問題</span>
+                    </button>
+                    <button onclick="copyResultSummary()" class="px-6 py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-cream-100 text-xs sm:text-sm font-medium tracking-wider transition flex items-center gap-2 shadow-sm">
+                        <i data-lucide="copy" class="w-4 h-4 text-caramel-400"></i>
+                        <span>複製這份思緒卡片</span>
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- 視圖 2：個人私密轉彎軌跡 (Firestore 歷史紀錄) -->
+        <section id="view-history" class="hidden space-y-8 fade-in">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-navy-900/15 pb-6">
+                <div class="space-y-1.5">
+                    <span class="font-editorial text-xs tracking-[0.25em] uppercase text-caramel-600 font-semibold">ARCHIVE OF GROWTH</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy-900 tracking-wide">我的私密轉彎軌跡</h2>
+                    <p class="text-xs sm:text-sm text-navy-500 font-light">所有紀錄皆加密儲存於你的專屬空間，見證每一次迷茫後的沉澱與蛻變。</p>
+                </div>
+                <button onclick="switchView('explore')" class="px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-cream-100 text-xs font-medium tracking-wider transition flex items-center gap-2 self-start">
+                    <i data-lucide="plus" class="w-4 h-4 text-caramel-400"></i>
+                    <span>新增思緒探索</span>
+                </button>
+            </div>
+
+            <!-- 歷史紀錄列表容器 -->
+            <div id="history-list" class="space-y-4">
+                <!-- 動態載入卡片 -->
+            </div>
+
+            <!-- 空狀態提示 -->
+            <div id="history-empty" class="hidden editorial-card rounded-2xl p-14 text-center space-y-4">
+                <div class="w-12 h-12 mx-auto rounded-full border border-navy-900/20 bg-cream-50 text-navy-700 flex items-center justify-center">
+                    <i data-lucide="book-open" class="w-5 h-5 text-caramel-600"></i>
+                </div>
+                <h3 class="font-serif text-lg font-bold text-navy-900">尚未收錄任何轉彎紀錄</h3>
+                <p class="text-xs sm:text-sm text-navy-500 max-w-md mx-auto font-light leading-relaxed">
+                    當你感到迷茫時，隨時回來這裡寫下你的處境，AI 會為你保留每一份釐清後的洞見。
+                </p>
+                <div class="pt-2">
+                    <button onclick="switchView('explore')" class="px-6 py-2.5 rounded-xl bg-navy-900 text-cream-100 text-xs font-medium tracking-wider hover:bg-navy-800 transition">
+                        開始第一次探索
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 頁尾版權聲明 (SOLES GAUFRETTE 風格極簡 1px 上框線與雙欄對齊) -->
+    <footer class="mt-16 pb-10">
+        <div class="max-w-5xl mx-auto px-4 sm:px-8">
+            <div class="border-t border-navy-900/15 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-navy-500">
+                <div class="flex items-center gap-2.5 font-serif text-navy-800">
+                    <span class="font-bold">人生急轉彎，人生迷茫時的好幫手</span>
+                    <span class="text-navy-300">|</span>
+                    <span>創作者：Jessie 談</span>
+                </div>
+                <div class="font-editorial tracking-wider text-navy-400">
+                    © 2026 JESSITANStudio . All rights reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 會員與隱私空間設定 Modal -->
+    <div id="account-modal" class="hidden fixed inset-0 z-50 bg-navy-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-cream-50 border border-cream-300 rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl space-y-6 fade-in">
+            <div class="flex items-center justify-between border-b border-cream-300 pb-4">
+                <div>
+                    <span class="font-editorial text-[10px] tracking-[0.22em] uppercase text-caramel-600 block">PRIVATE SANCTUARY</span>
+                    <h3 class="font-serif text-lg font-bold text-navy-900">私密會員空間設定</h3>
+                </div>
+                <button onclick="closeAccountModal()" class="p-1.5 rounded-full text-navy-400 hover:bg-cream-200 hover:text-navy-900 transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-4 rounded-xl bg-cream-100 border border-cream-300 space-y-2.5 text-xs">
+                <div class="flex justify-between">
+                    <span class="text-navy-500">目前登入身分：</span>
+                    <span id="modal-auth-type" class="font-bold text-navy-900">零門檻私密訪客</span>
+                </div>
+                <div class="space-y-1">
+                    <span class="text-navy-500 block">專屬加密識別碼 (UID)：</span>
+                    <code id="modal-uid" class="block bg-cream-50 p-2 rounded-lg border border-cream-300 text-[11px] text-navy-700 break-all select-all">載入中...</code>
+                </div>
+                <p class="text-[11px] text-navy-500 pt-1 font-light leading-relaxed">
+                    * 系統已為您自動建立專屬加密路徑，您的所有探索紀錄僅限此帳號讀取。
+                </p>
+            </div>
+
+            <!-- 綁定 Email / 密碼帳號區塊（跨裝置保存） -->
+            <div id="upgrade-account-box" class="space-y-3 border-t border-cream-300 pt-4">
+                <h4 class="font-serif text-sm font-bold text-navy-900">綁定專屬帳號（跨裝置同步軌跡）</h4>
+                <p class="text-xs text-navy-500 font-light">若希望在手機與電腦間同步您的「轉彎軌跡」，可綁定 Email 與密碼。</p>
+                <div class="space-y-2.5">
+                    <input type="email" id="auth-email" placeholder="輸入你的 Email" class="w-full rounded-xl border border-cream-300 bg-white px-3.5 py-2.5 text-sm text-navy-900 focus:outline-none focus:border-navy-900">
+                    <input type="password" id="auth-password" placeholder="設定密碼（至少 6 位數）" class="w-full rounded-xl border border-cream-300 bg-white px-3.5 py-2.5 text-sm text-navy-900 focus:outline-none focus:border-navy-900">
+                    <div class="grid grid-cols-2 gap-2.5 pt-1">
+                        <button onclick="handleLinkEmailAccount()" class="py-2.5 px-4 rounded-xl bg-navy-900 hover:bg-navy-800 text-cream-100 text-xs font-medium tracking-wider transition">
+                            綁定並保存紀錄
+                        </button>
+                        <button onclick="handleSignInEmail()" class="py-2.5 px-4 rounded-xl border border-navy-900/25 hover:border-navy-900 text-navy-800 text-xs font-medium tracking-wider transition">
+                            登入既有帳號
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="logged-in-actions" class="hidden border-t border-cream-300 pt-4">
+                <button onclick="handleSignOut()" class="w-full py-2.5 px-4 rounded-xl border border-rose-300 text-rose-700 hover:bg-rose-50 text-xs font-medium tracking-wider transition">
+                    登出並切換為新訪客空間
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK 與應用程式核心邏輯 -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { 
+            getAuth, 
+            signInAnonymously, 
+            signInWithCustomToken, 
+            onAuthStateChanged,
+            linkWithCredential,
+            EmailAuthProvider,
+            signInWithEmailAndPassword,
+            signOut
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { 
+            getFirestore, 
+            collection, 
+            addDoc, 
+            updateDoc,
+            deleteDoc,
+            doc, 
+            onSnapshot 
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // 全域狀態管理
+        let app, auth, db;
+        let currentUser = null;
+        let selectedCategory = '職涯轉換';
+        let currentAnalysisData = null;
+        let currentDocId = null;
+        let unsubscribeHistory = null;
+        let historyRecords = [];
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'life-turning-point-app';
+
+        // 初始化 Firebase 與驗證
+        async function initFirebase() {
+            try {
+                if (typeof __firebase_config !== 'undefined') {
+                    const firebaseConfig = JSON.parse(__firebase_config);
+                    app = initializeApp(firebaseConfig);
+                    auth = getAuth(app);
+                    db = getFirestore(app);
+
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+
+                    onAuthStateChanged(auth, (user) => {
+                        currentUser = user;
+                        updateAuthUI(user);
+                        if (user) {
+                            subscribeToUserHistory(user.uid);
+                        } else {
+                            if (unsubscribeHistory) unsubscribeHistory();
+                            historyRecords = [];
+                            renderHistoryList();
+                        }
+                    });
+                } else {
+                    updateAuthUI({ uid: 'local-preview-user', isAnonymous: true });
+                }
+            } catch (error) {
+                console.error("Firebase 初始化狀態:", error);
+                showToast("已切換為單機體驗模式", "info");
+            }
+        }
+
+        // 更新會員狀態 UI
+        function updateAuthUI(user) {
+            const dot = document.getElementById('user-status-dot');
+            const nameEl = document.getElementById('user-display-name');
+            const modalType = document.getElementById('modal-auth-type');
+            const modalUid = document.getElementById('modal-uid');
+            const upgradeBox = document.getElementById('upgrade-account-box');
+            const loggedInActions = document.getElementById('logged-in-actions');
+
+            if (!user) {
+                dot.className = "w-1.5 h-1.5 rounded-full bg-rose-500";
+                nameEl.textContent = "未連線";
+                return;
+            }
+
+            modalUid.textContent = user.uid;
+
+            if (user.isAnonymous) {
+                dot.className = "w-1.5 h-1.5 rounded-full bg-caramel-500";
+                nameEl.textContent = "私密訪客";
+                modalType.textContent = "零門檻私密訪客（本機自動加密）";
+                upgradeBox.classList.remove('hidden');
+                loggedInActions.classList.add('hidden');
+            } else {
+                dot.className = "w-1.5 h-1.5 rounded-full bg-navy-900";
+                nameEl.textContent = user.email ? user.email.split('@')[0] : "專屬會員";
+                modalType.textContent = `已認證會員 (${user.email})`;
+                upgradeBox.classList.add('hidden');
+                loggedInActions.classList.remove('hidden');
+            }
+        }
+
+        // 監聽 Firestore 私有路徑資料
+        function subscribeToUserHistory(userId) {
+            if (!db || !userId) return;
+            if (unsubscribeHistory) unsubscribeHistory();
+
+            const colRef = collection(db, 'artifacts', appId, 'users', userId, 'explorations');
+            unsubscribeHistory = onSnapshot(colRef, (snapshot) => {
+                const items = [];
+                snapshot.forEach((docSnap) => {
+                    items.push({ id: docSnap.id, ...docSnap.data() });
+                });
+                items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                historyRecords = items;
+                renderHistoryList();
+            }, (error) => {
+                console.error("讀取歷史軌跡失敗:", error);
+            });
+        }
+
+        // 綁定 Email 升級正式會員
+        window.handleLinkEmailAccount = async function() {
+            const email = document.getElementById('auth-email').value.trim();
+            const password = document.getElementById('auth-password').value;
+            if (!email || password.length < 6) {
+                showToast("請輸入有效的 Email 與至少 6 位數密碼", "error");
+                return;
+            }
+            if (!auth || !auth.currentUser) return;
+
+            try {
+                const credential = EmailAuthProvider.credential(email, password);
+                await linkWithCredential(auth.currentUser, credential);
+                showToast("帳號綁定成功！您之前的探索紀錄已完整保留。", "success");
+                closeAccountModal();
+            } catch (err) {
+                showToast("綁定失敗：" + (err.message || "此信箱可能已被使用"), "error");
+            }
+        };
+
+        // 登入既有 Email 帳號
+        window.handleSignInEmail = async function() {
+            const email = document.getElementById('auth-email').value.trim();
+            const password = document.getElementById('auth-password').value;
+            if (!email || !password) {
+                showToast("請輸入 Email 與密碼", "error");
+                return;
+            }
+            try {
+                await signInWithEmailAndPassword(auth, email, password);
+                showToast("歡迎回來！已載入您的專屬轉彎軌跡。", "success");
+                closeAccountModal();
+            } catch (err) {
+                showToast("登入失敗，請確認帳號密碼是否正確", "error");
+            }
+        };
+
+        // 登出並切回匿名模式
+        window.handleSignOut = async function() {
+            try {
+                await signOut(auth);
+                await signInAnonymously(auth);
+                showToast("已登出並切換為全新的私密訪客空間", "info");
+                closeAccountModal();
+            } catch (err) {
+                showToast("登出時發生錯誤", "error");
+            }
+        };
+
+        // 呼叫 Gemini API 進行結構化多維度分析
+        window.startAIAnalysis = async function() {
+            const situation = document.getElementById('input-situation').value.trim();
+            const fear = document.getElementById('input-fear').value.trim();
+            const desire = document.getElementById('input-desire').value.trim();
+            const anxietyLevel = parseInt(document.getElementById('anxiety-slider').value, 10);
+
+            if (!situation) {
+                showToast("請先簡單寫下你目前面臨的處境或迷茫喔！", "error");
+                document.getElementById('input-situation').focus();
+                return;
+            }
+
+            document.getElementById('explore-form-card').classList.add('hidden');
+            document.getElementById('result-section').classList.add('hidden');
+            document.getElementById('loading-card').classList.remove('hidden');
+
+            // 若背景音樂正在播放，觸發溫暖共鳴和弦過門陪伴思緒沉澱
+            if (isMusicPlaying && window.triggerContemplationChord) {
+                window.triggerContemplationChord();
+            }
+
+            const systemPrompt = `你是「人生急轉彎，人生迷茫時的好幫手」（由 Jessie 談 打造的心靈與職涯轉彎引導師）。
+你的任務是傾聽正面臨職涯轉換、關係抉擇或人生低潮的使用者，用溫暖、優雅、不說教、客觀且具啟發性的繁體中文，幫助他們打破認知盲區，並將焦慮轉化為具體可執行的「微行動」。
+請嚴格依照指定的 JSON Schema 回覆，確保語氣真誠有溫度，分析切中要害。`;
+
+            const userQuery = `
+【迷茫領域】：${selectedCategory}
+【目前焦慮指數】：${anxietyLevel} / 10
+【處境與困境描述】：${situation}
+【最擔心的事】：${fear || "未填寫"}
+【內心真正的渴望】：${desire || "未填寫"}
+
+請為我進行多維度視角分析，並提供 3 個今天就能執行的微行動。`;
+
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+                generationConfig: {
+                    responseMimeType: "application/json",
+                    responseSchema: {
+                        type: "OBJECT",
+                        properties: {
+                            empathyMessage: {
+                                type: "STRING",
+                                description: "約 60-90 字的暖心共感回應，先接住對方的情緒，肯定他願意面對迷茫的勇氣。"
+                            },
+                            rationalPerspective: {
+                                type: "STRING",
+                                description: "【理性客觀面】約 70-100 字，抽離情緒，客觀拆解目前手上的籌碼、現實條件與真正的核心問題。"
+                            },
+                            opportunityPerspective: {
+                                type: "STRING",
+                                description: "【潛在機會面】約 70-100 字，點出這個困境背後隱藏的轉機、能力累積或新的可能性。"
+                            },
+                            longTermPerspective: {
+                                type: "STRING",
+                                description: "【長遠人生面】約 70-100 字，從 3 到 5 年後的人生高度回看現在，什麼才是真正重要的？"
+                            },
+                            microActions: {
+                                type: "ARRAY",
+                                description: "3 個具體、低門檻、不需要花大錢或立刻做重大決定，今天就能花 10-15 分鐘完成的微行動。",
+                                items: {
+                                    type: "OBJECT",
+                                    properties: {
+                                        title: { type: "STRING", description: "微行動標題（簡短有力）" },
+                                        detail: { type: "STRING", description: "具體執行方式說明（一句話）" }
+                                    },
+                                    required: ["title", "detail"]
+                                }
+                            }
+                        },
+                        required: ["empathyMessage", "rationalPerspective", "opportunityPerspective", "longTermPerspective", "microActions"]
+                    }
+                }
+            };
+
+            try {
+                const aiResult = await fetchGeminiWithRetry(payload);
+                
+                const formattedActions = (aiResult.microActions || []).map(act => ({
+                    title: act.title,
+                    detail: act.detail,
+                    completed: false
+                }));
+
+                const recordPayload = {
+                    category: selectedCategory,
+                    anxietyLevel,
+                    situation,
+                    fear,
+                    desire,
+                    empathyMessage: aiResult.empathyMessage,
+                    rationalPerspective: aiResult.rationalPerspective,
+                    opportunityPerspective: aiResult.opportunityPerspective,
+                    longTermPerspective: aiResult.longTermPerspective,
+                    microActions: formattedActions,
+                    createdAt: Date.now()
+                };
+
+                currentAnalysisData = recordPayload;
+                currentDocId = null;
+
+                if (db && currentUser) {
+                    const colRef = collection(db, 'artifacts', appId, 'users', currentUser.uid, 'explorations');
+                    const docRef = await addDoc(colRef, recordPayload);
+                    currentDocId = docRef.id;
+                    document.getElementById('save-status-badge').classList.remove('hidden');
+                } else {
+                    document.getElementById('save-status-badge').classList.add('hidden');
+                }
+
+                renderResultSection(recordPayload);
+                document.getElementById('loading-card').classList.add('hidden');
+                document.getElementById('result-section').classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            } catch (error) {
+                console.error("AI 分析失敗:", error);
+                document.getElementById('loading-card').classList.add('hidden');
+                document.getElementById('explore-form-card').classList.remove('hidden');
+                showToast("思緒連線稍微塞車了，請再點擊一次試試看！", "error");
+            }
+        };
+
+        // Gemini API 呼叫（含指數退避重試機制）
+        async function fetchGeminiWithRetry(payload, maxRetries = 3) {
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+            
+            for (let attempt = 0; attempt < maxRetries; attempt++) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+
+                    const data = await response.json();
+                    const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (!text) throw new Error("Empty response from Gemini");
+                    return JSON.parse(text);
+                } catch (err) {
+                    if (attempt === maxRetries - 1) throw err;
+                    const delay = Math.pow(2, attempt) * 1000;
+                    await new Promise(res => setTimeout(res, delay));
+                }
+            }
+        }
+
+        // 渲染分析結果畫面
+        function renderResultSection(data) {
+            document.getElementById('res-empathy').textContent = data.empathyMessage;
+            document.getElementById('res-perspective-rational').textContent = data.rationalPerspective;
+            document.getElementById('res-perspective-opportunity').textContent = data.opportunityPerspective;
+            document.getElementById('res-perspective-longterm').textContent = data.longTermPerspective;
+
+            const actionsContainer = document.getElementById('res-actions-list');
+            actionsContainer.innerHTML = '';
+
+            data.microActions.forEach((action, index) => {
+                const itemEl = document.createElement('div');
+                itemEl.className = `p-4 rounded-xl border transition duration-300 cursor-pointer flex items-start gap-4 ${
+                    action.completed 
+                        ? 'bg-cream-200/60 border-cream-300 text-navy-400' 
+                        : 'bg-cream-50/90 border-cream-300 hover:border-navy-900 text-navy-900'
+                }`;
+                itemEl.onclick = () => toggleMicroAction(index);
+
+                itemEl.innerHTML = `
+                    <div class="mt-0.5 w-5 h-5 rounded-full border flex items-center justify-center shrink-0 transition ${
+                        action.completed 
+                            ? 'bg-navy-900 border-navy-900 text-caramel-400' 
+                            : 'border-navy-400 bg-white'
+                    }">
+                        ${action.completed ? '<i data-lucide="check" class="w-3 h-3"></i>' : ''}
+                    </div>
+                    <div class="space-y-1">
+                        <div class="font-serif font-bold text-sm tracking-wide ${action.completed ? 'line-through text-navy-400' : 'text-navy-900'}">
+                            ${escapeHTML(action.title)}
+                        </div>
+                        <div class="text-xs font-light leading-relaxed ${action.completed ? 'text-navy-400' : 'text-navy-600'}">
+                            ${escapeHTML(action.detail)}
+                        </div>
+                    </div>
+                `;
+                actionsContainer.appendChild(itemEl);
+            });
+
+            lucide.createIcons();
+        }
+
+        // 切換微行動完成狀態並同步雲端
+        async function toggleMicroAction(index) {
+            if (!currentAnalysisData) return;
+            currentAnalysisData.microActions[index].completed = !currentAnalysisData.microActions[index].completed;
+            renderResultSection(currentAnalysisData);
+
+            if (currentAnalysisData.microActions[index].completed) {
+                showToast("太棒了！你已經跨出轉彎的第一小步", "success");
+            }
+
+            if (db && currentUser && currentDocId) {
+                try {
+                    const docRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'explorations', currentDocId);
+                    await updateDoc(docRef, {
+                        microActions: currentAnalysisData.microActions
+                    });
+                } catch (err) {
+                    console.error("更新微行動狀態失敗:", err);
+                }
+            }
+        }
+
+        // 渲染歷史紀錄列表
+        function renderHistoryList() {
+            const listEl = document.getElementById('history-list');
+            const emptyEl = document.getElementById('history-empty');
+            const badgeEl = document.getElementById('history-badge');
+
+            if (historyRecords.length > 0) {
+                badgeEl.textContent = historyRecords.length;
+                badgeEl.classList.remove('hidden');
+            } else {
+                badgeEl.classList.add('hidden');
+            }
+
+            if (historyRecords.length === 0) {
+                listEl.innerHTML = '';
+                emptyEl.classList.remove('hidden');
+                return;
+            }
+
+            emptyEl.classList.add('hidden');
+            listEl.innerHTML = '';
+
+            historyRecords.forEach((item) => {
+                const dateStr = item.createdAt 
+                    ? new Date(item.createdAt).toLocaleDateString('zh-TW', { year: 'numeric', month: '2-digit', day: '2-digit' }).replace(/\//g, '.')
+                    : 'RECENT';
+                
+                const completedCount = (item.microActions || []).filter(a => a.completed).length;
+                const totalCount = (item.microActions || []).length;
+
+                const card = document.createElement('div');
+                card.className = "editorial-card rounded-2xl p-6 hover:border-navy-900/40 transition duration-300 flex flex-col sm:flex-row sm:items-center justify-between gap-4";
+                card.innerHTML = `
+                    <div class="space-y-2 flex-grow cursor-pointer" onclick="loadHistoryRecord('${item.id}')">
+                        <div class="flex items-center gap-3 flex-wrap">
+                            <span class="font-editorial text-xs tracking-widest text-caramel-600 font-semibold">${dateStr}</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-navy-900 text-cream-100 text-[11px] font-medium tracking-wider">${escapeHTML(item.category)}</span>
+                            <span class="text-xs px-2.5 py-0.5 rounded-full bg-cream-200 text-navy-800 font-medium">
+                                微行動 ${completedCount}/${totalCount}
+                            </span>
+                        </div>
+                        <p class="font-serif text-sm sm:text-base font-bold text-navy-900 line-clamp-1">${escapeHTML(item.situation)}</p>
+                        <p class="text-xs text-navy-500 line-clamp-1 font-light">「${escapeHTML(item.empathyMessage)}」</p>
+                    </div>
+                    <div class="flex items-center gap-2 self-end sm:self-center shrink-0">
+                        <button onclick="loadHistoryRecord('${item.id}')" class="px-4 py-2 rounded-xl border border-navy-900/20 bg-cream-50 hover:bg-navy-900 hover:text-cream-100 text-navy-900 text-xs font-medium tracking-wider transition">
+                            展開檢視
+                        </button>
+                        <button onclick="deleteHistoryRecord('${item.id}')" title="刪除此紀錄" class="p-2 rounded-xl text-navy-400 hover:bg-rose-50 hover:text-rose-600 transition">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                `;
+                listEl.appendChild(card);
+            });
+
+            lucide.createIcons();
+        }
+
+        // 點擊歷史紀錄載入檢視
+        window.loadHistoryRecord = function(docId) {
+            const record = historyRecords.find(r => r.id === docId);
+            if (!record) return;
+
+            currentAnalysisData = JSON.parse(JSON.stringify(record));
+            currentDocId = docId;
+
+            switchView('explore');
+            document.getElementById('explore-form-card').classList.add('hidden');
+            document.getElementById('loading-card').classList.add('hidden');
+            document.getElementById('result-section').classList.remove('hidden');
+            renderResultSection(currentAnalysisData);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        // 刪除歷史紀錄
+        window.deleteHistoryRecord = async function(docId) {
+            if (!db || !currentUser || !docId) return;
+            try {
+                const docRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'explorations', docId);
+                await deleteDoc(docRef);
+                showToast("已刪除該筆紀錄", "info");
+            } catch (err) {
+                showToast("刪除失敗，請稍後再試", "error");
+            }
+        };
+
+        // UI 互動輔助函式（套用深海軍藍與奶油白切換樣式）
+        const categoryEngMap = {
+            '職涯轉換': 'CAREER',
+            '關係抉擇': 'RELATION',
+            '人生低潮': 'EBB TIDE',
+            '自我價值': 'IDENTITY'
+        };
+        const categoryDescMap = {
+            '職涯轉換': '離職、轉行、瓶頸',
+            '關係抉擇': '感情去留、人際界線',
+            '人生低潮': '失去動力、倦怠無力',
+            '自我價值': '年齡焦慮、尋找熱情'
+        };
+        const categoryIconMap = {
+            '職涯轉換': 'briefcase',
+            '關係抉擇': 'heart-handshake',
+            '人生低潮': 'cloud-rain',
+            '自我價值': 'sparkles'
+        };
+
+        window.selectCategory = function(category) {
+            selectedCategory = category;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                const cat = btn.dataset.cat;
+                const isSelected = cat === category;
+                btn.className = isSelected
+                    ? "cat-btn p-4 rounded-xl border border-navy-900 bg-navy-900 text-cream-100 text-left transition duration-300 flex flex-col justify-between gap-3.5 shadow-sm"
+                    : "cat-btn p-4 rounded-xl border border-cream-300 bg-cream-50/70 hover:border-navy-400 text-navy-800 text-left transition duration-300 flex flex-col justify-between gap-3.5";
+                
+                btn.innerHTML = `
+                    <div class="flex items-center justify-between w-full">
+                        <i data-lucide="${categoryIconMap[cat]}" class="w-4 h-4 ${isSelected ? 'text-caramel-400' : 'text-caramel-600'}"></i>
+                        <span class="font-editorial text-[9px] tracking-[0.22em] ${isSelected ? 'opacity-65' : 'text-navy-400'}">${categoryEngMap[cat]}</span>
+                    </div>
+                    <div>
+                        <span class="block font-serif font-bold text-sm sm:text-base tracking-[0.08em]">${cat}</span>
+                        <span class="block text-[11px] ${isSelected ? 'opacity-75' : 'text-navy-500'} mt-1 font-light tracking-wider">${categoryDescMap[cat]}</span>
+                    </div>
+                `;
+            });
+            lucide.createIcons();
+        };
+
+        window.updateAnxietyLabel = function(val) {
+            const label = document.getElementById('anxiety-label');
+            const v = parseInt(val, 10);
+            let desc = "";
+            if (v <= 3) desc = "微幅波動，想找人聊聊";
+            else if (v <= 6) desc = "有些緊繃，需要理清頭緒";
+            else if (v <= 8) desc = "高度焦慮，感到卡關無力";
+            else desc = "情緒快要淹沒，急需出口";
+            label.textContent = `${v} / 10 — ${desc}`;
+        };
+
+        window.switchView = function(viewName) {
+            const exploreView = document.getElementById('view-explore');
+            const historyView = document.getElementById('view-history');
+            const navExplore = document.getElementById('nav-explore');
+            const navHistory = document.getElementById('nav-history');
+
+            if (viewName === 'explore') {
+                exploreView.classList.remove('hidden');
+                historyView.classList.add('hidden');
+                navExplore.className = "py-1.5 font-serif text-xs sm:text-sm font-semibold text-navy-900 border-b-2 border-navy-900 transition flex items-center gap-1.5 tracking-[0.14em]";
+                navHistory.className = "py-1.5 font-serif text-xs sm:text-sm font-semibold text-navy-500 hover:text-navy-900 border-b-2 border-transparent transition flex items-center gap-1.5 tracking-[0.14em] relative";
+            } else {
+                exploreView.classList.add('hidden');
+                historyView.classList.remove('hidden');
+                navHistory.className = "py-1.5 font-serif text-xs sm:text-sm font-semibold text-navy-900 border-b-2 border-navy-900 transition flex items-center gap-1.5 tracking-[0.14em] relative";
+                navExplore.className = "py-1.5 font-serif text-xs sm:text-sm font-semibold text-navy-500 hover:text-navy-900 border-b-2 border-transparent transition flex items-center gap-1.5 tracking-[0.14em]";
+            }
+        };
+
+        window.resetForm = function() {
+            document.getElementById('input-situation').value = '';
+            document.getElementById('input-fear').value = '';
+            document.getElementById('input-desire').value = '';
+            document.getElementById('result-section').classList.add('hidden');
+            document.getElementById('explore-form-card').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        window.copyResultSummary = function() {
+            if (!currentAnalysisData) return;
+            const actionsText = currentAnalysisData.microActions
+                .map((a, i) => `${i + 1}. [${a.completed ? '✓' : ' '}] ${a.title}：${a.detail}`)
+                .join('\n');
+
+            const textToCopy = `【人生急轉彎．思緒釐清卡片】
+領域：${currentAnalysisData.category}
+
+◆ 暖心共感：
+${currentAnalysisData.empathyMessage}
+
+◆ 多維度視角：
+• 理性客觀面：${currentAnalysisData.rationalPerspective}
+• 潛在機會面：${currentAnalysisData.opportunityPerspective}
+• 長遠人生面：${currentAnalysisData.longTermPerspective}
+
+◆ 今日微行動：
+${actionsText}
+
+— 人生急轉彎，人生迷茫時的好幫手 (Jessie 談)`;
+
+            const textarea = document.createElement('textarea');
+            textarea.value = textToCopy;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            showToast("思緒釐清卡片已複製到剪貼簿", "success");
+        };
+
+        window.openAccountModal = function() {
+            document.getElementById('account-modal').classList.remove('hidden');
+        };
+
+        window.closeAccountModal = function() {
+            document.getElementById('account-modal').classList.add('hidden');
+        };
+
+        // 自訂 Toast 提示元件
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            let bgClass = "bg-navy-900 text-cream-100 border border-navy-700";
+            if (type === 'success') bgClass = "bg-navy-900 text-cream-100 border border-caramel-500/50";
+            if (type === 'error') bgClass = "bg-rose-900 text-cream-50 border border-rose-700";
+
+            toast.className = `${bgClass} px-5 py-3.5 rounded-xl shadow-xl text-xs sm:text-sm font-light tracking-wide flex items-center gap-2.5 fade-in pointer-events-auto`;
+            toast.textContent = message;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.35s ease';
+                setTimeout(() => toast.remove(), 350);
+            }, 3200);
+        }
+
+        function escapeHTML(str) {
+            if (!str) return '';
+            return str.replace(/[&<>'"]/g, tag => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                "'": '&#39;',
+                '"': '&quot;'
+            }[tag] || tag));
+        }
+
+        // ==========================================
+        // 新古典環境音景引擎 (Tone.js - Vellum & Sky 氛圍)
+        // ==========================================
+        let isMusicPlaying = false;
+        let isAudioInitialized = false;
+        let padSynth, celestaSynth, subBassSynth, masterGain, ambientLoop, sparkleLoop;
+
+        function initAmbientAudioEngine() {
+            if (isAudioInitialized || typeof Tone === 'undefined') return;
+
+            masterGain = new Tone.Volume(-14).toDestination();
+
+            // 寬廣的教堂空間殘響與柔和延遲，營造藝文沙龍包覆感
+            const hallReverb = new Tone.Reverb({ decay: 8.5, wet: 0.65 }).connect(masterGain);
+            const stereoDelay = new Tone.PingPongDelay({ delayTime: "4n.", feedback: 0.32, wet: 0.28 }).connect(hallReverb);
+            const warmFilter = new Tone.Filter({ frequency: 1100, type: "lowpass", rolloff: -24 }).connect(hallReverb);
+
+            // 1. 溫暖鋪墊和弦 (Analog-style Warm Pad)
+            padSynth = new Tone.PolySynth(Tone.Synth, {
+                oscillator: { type: "sine" },
+                envelope: { attack: 3.2, decay: 2.0, sustain: 0.85, release: 4.5 }
+            }).connect(warmFilter);
+            padSynth.volume.value = -10;
+
+            // 2. 深沉低頻共鳴 (Grounding Sub-bass)
+            subBassSynth = new Tone.Synth({
+                oscillator: { type: "triangle" },
+                envelope: { attack: 2.5, decay: 1.5, sustain: 0.8, release: 4.0 }
+            }).connect(warmFilter);
+            subBassSynth.volume.value = -12;
+
+            // 3. 晶瑩稀疏的電鋼琴/鐘琴泛音 (Crystalline Celesta Notes)
+            celestaSynth = new Tone.PolySynth(Tone.AMSynth, {
+                harmonicity: 2,
+                oscillator: { type: "sine" },
+                envelope: { attack: 0.08, decay: 1.8, sustain: 0.1, release: 3.5 },
+                modulation: { type: "sine" },
+                modulationEnvelope: { attack: 0.5, decay: 1.0, sustain: 0.2, release: 2.0 }
+            }).connect(stereoDelay);
+            celestaSynth.volume.value = -15;
+
+            Tone.Transport.bpm.value = 75;
+
+            // 新古典循環和弦進行 (Fmaj9 -> Em7 -> Dm9 -> Cmaj9)
+            const chords = [
+                { pad: ["F3", "A3", "C4", "E4", "G4"], bass: "F2" },
+                { pad: ["E3", "G3", "B3", "D4", "G4"], bass: "E2" },
+                { pad: ["D3", "F3", "A3", "C4", "E4"], bass: "D2" },
+                { pad: ["C3", "E3", "G3", "B3", "D4"], bass: "C2" }
+            ];
+            let chordStep = 0;
+
+            ambientLoop = new Tone.Loop((time) => {
+                const current = chords[chordStep % chords.length];
+                padSynth.triggerAttackRelease(current.pad, "2m", time);
+                subBassSynth.triggerAttackRelease(current.bass, "2m", time);
+                chordStep++;
+            }, "2m");
+
+            // 稀疏如水波反光的鐘琴音符
+            const notes = ["E5", "G5", "B5", "C6", "D6", "A5", "G5"];
+            let noteIdx = 0;
+            sparkleLoop = new Tone.Loop((time) => {
+                if (Math.random() > 0.35) {
+                    const note = notes[noteIdx % notes.length];
+                    celestaSynth.triggerAttackRelease(note, "2n", time);
+                    noteIdx += Math.floor(Math.random() * 2) + 1;
+                }
+            }, "2n");
+
+            isAudioInitialized = true;
+        }
+
+        window.toggleAmbientMusic = async function() {
+            if (typeof Tone === 'undefined') {
+                showToast("音效模組載入中，請稍候再試", "info");
+                return;
+            }
+
+            if (!isMusicPlaying) {
+                await Tone.start();
+                initAmbientAudioEngine();
+                Tone.Transport.start();
+                ambientLoop.start(0);
+                sparkleLoop.start("1n");
+                isMusicPlaying = true;
+                updateMusicPlayerUI(true);
+            } else {
+                Tone.Transport.pause();
+                if (padSynth) padSynth.releaseAll();
+                if (celestaSynth) celestaSynth.releaseAll();
+                isMusicPlaying = false;
+                updateMusicPlayerUI(false);
+            }
+        };
+
+        window.updateAmbientVolume = function(dbVal) {
+            if (masterGain) {
+                masterGain.volume.rampTo(parseFloat(dbVal), 0.1);
+            }
+        };
+
+        // AI 分析時的溫暖共鳴過門和弦
+        window.triggerContemplationChord = function() {
+            if (!isAudioInitialized || !celestaSynth) return;
+            const now = Tone.now();
+            celestaSynth.triggerAttackRelease("C5", "2n", now);
+            celestaSynth.triggerAttackRelease("G5", "2n", now + 0.35);
+            celestaSynth.triggerAttackRelease("B5", "1n", now + 0.7);
+        };
+
+        function updateMusicPlayerUI(playing) {
+            const playIcon = document.getElementById('music-play-icon');
+            const pauseIcon = document.getElementById('music-pause-icon');
+            const eq = document.getElementById('music-eq');
+            const statusText = document.getElementById('music-status-text');
+
+            if (playing) {
+                playIcon.classList.add('hidden');
+                pauseIcon.classList.remove('hidden');
+                eq.classList.add('eq-playing');
+                statusText.textContent = "Vellum & Sky · 靜謐播放中";
+            } else {
+                playIcon.classList.remove('hidden');
+                pauseIcon.classList.add('hidden');
+                eq.classList.remove('eq-playing');
+                statusText.textContent = "點擊聆聽靜謐環境音";
+            }
+        }
+
+        // 啟動應用程式
+        window.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            initFirebase();
+        });
+    </script>
+</body>
+</html>
