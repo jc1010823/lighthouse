@@ -809,6 +809,7 @@
                     </div>
                     <p id="profile-email-display" class="text-xs text-navy-600"></p>
                     <p id="profile-meta-display" class="text-xs text-navy-500"></p>
+                    <p id="profile-login-time-display" class="text-[11px] text-caramel-700 pt-0.5"></p>
                 </div>
                 <div class="flex flex-col gap-2.5">
                     <button id="btn-modal-open-admin" type="button" onclick="closeAccountModal(); switchView('admin');" class="hidden w-full py-2.5 rounded-full bg-caramel-500 text-cream-50 text-sm font-medium tracking-wider hover:bg-caramel-600 transition-colors">
@@ -1459,6 +1460,73 @@
             return email === ADMIN_EMAIL;
         }
 
+        // 格式化精準登入時間（YYYY/MM/DD HH:mm）
+        function formatLoginDateTime(timestamp = Date.now()) {
+            const d = new Date(timestamp);
+            const yyyy = d.getFullYear();
+            const mm = String(d.getMonth() + 1).padStart(2, '0');
+            const dd = String(d.getDate()).padStart(2, '0');
+            const hh = String(d.getHours()).padStart(2, '0');
+            const min = String(d.getMinutes()).padStart(2, '0');
+            return `${yyyy}/${mm}/${dd} ${hh}:${min}`;
+        }
+
+        // 記錄每次造訪／登入的精準時間（同步寫入 Firestore 與目錄）
+        async function recordUserLoginTimestamp(customProfile = null) {
+            const now = Date.now();
+            const formattedTime = formatLoginDateTime(now);
+            const prof = customProfile || currentProfile || localVaultSession;
+
+            if (prof) {
+                prof.lastLoginAt = now;
+                prof.lastLoginFormatted = formattedTime;
+            }
+
+            const ownerKey = getStorageOwnerKey();
+            const isRegistered = Boolean(localVaultSession || (currentUser && !currentUser.isAnonymous));
+            const nickname = prof?.nickname || currentUser?.displayName || '私密訪客';
+
+            registerUserToDirectory({
+                ownerKey,
+                nickname,
+                fullName: prof?.fullName || nickname,
+                email: prof?.email || currentUser?.email || '匿名訪客',
+                gender: prof?.gender || '未設定',
+                ageRange: prof?.ageRange || '未設定',
+                role: isCurrentUserAdmin() ? 'admin' : 'member',
+                lastLoginAt: now,
+                lastLoginFormatted: formattedTime,
+                updatedAt: now
+            });
+
+            if (db && currentUser) {
+                try {
+                    const loginPayload = {
+                        lastLoginAt: now,
+                        lastLoginFormatted: formattedTime,
+                        loginType: isRegistered ? 'member' : 'anonymous',
+                        updatedAt: now
+                    };
+                    if (prof) {
+                        Object.assign(loginPayload, {
+                            nickname: prof.nickname || nickname,
+                            email: prof.email || currentUser.email || ''
+                        });
+                    }
+                    // 更新個人 profile 中的最後登入時間
+                    await setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'profile', 'info'), loginPayload, { merge: true });
+                    // 額外保留一筆登入時間軌跡（含幾點幾分），方便在 Firestore Console 查閱
+                    await setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'loginLogs', `login_${now}`), {
+                        timestamp: now,
+                        formattedTime,
+                        userAgent: navigator.userAgent.slice(0, 120)
+                    });
+                } catch (err) {
+                    console.warn('Login timestamp sync skipped:', err.message);
+                }
+            }
+        }
+
         function registerUserToDirectory(userInfo) {
             const dirKey = `ltc_directory_${appId}`;
             const dir = readLocalStore(dirKey, []);
@@ -1521,6 +1589,9 @@
                 const gender = currentProfile?.gender || localVaultSession?.gender || '未設定';
                 const age = currentProfile?.ageRange || localVaultSession?.ageRange || '未設定';
                 document.getElementById('profile-meta-display').textContent = `性別：${gender} · 年齡區間：${age}`;
+                const lastLoginStr = currentProfile?.lastLoginFormatted || localVaultSession?.lastLoginFormatted || formatLoginDateTime();
+                const loginTimeEl = document.getElementById('profile-login-time-display');
+                if (loginTimeEl) loginTimeEl.textContent = `本次登入時間：${lastLoginStr}`;
                 const roleBadge = document.getElementById('profile-role-badge');
                 if (roleBadge) roleBadge.classList.toggle('hidden', !isAdmin);
             } else {
@@ -1840,7 +1911,7 @@
                 currentProfile = profileData;
             }
 
-            registerUserToDirectory({ ...profileData, ownerKey: getStorageOwnerKey() });
+            await recordUserLoginTimestamp(profileData);
             updateAuthUI();
             await loadUserData();
             closeAccountModal();
@@ -1869,7 +1940,7 @@
                     };
                 }
                 localVaultSession = currentProfile;
-                registerUserToDirectory({ ...currentProfile, ownerKey: getStorageOwnerKey() });
+                await recordUserLoginTimestamp(currentProfile);
                 updateAuthUI();
                 await loadUserData();
                 closeAccountModal();
@@ -1879,7 +1950,7 @@
                 if (vaults[email] && vaults[email].password === password) {
                     localVaultSession = vaults[email];
                     currentProfile = vaults[email];
-                    registerUserToDirectory({ ...currentProfile, ownerKey: getStorageOwnerKey() });
+                    await recordUserLoginTimestamp(currentProfile);
                     updateAuthUI();
                     await loadUserData();
                     closeAccountModal();
@@ -1922,7 +1993,7 @@
                 if (db) {
                     await setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'profile', 'info'), currentProfile, { merge: true });
                 }
-                registerUserToDirectory({ ...currentProfile, ownerKey: getStorageOwnerKey() });
+                await recordUserLoginTimestamp(currentProfile);
                 updateAuthUI();
                 await loadUserData();
                 closeAccountModal();
@@ -2437,7 +2508,9 @@
 
             const listEl = document.getElementById('admin-users-list');
             if (listEl) {
-                listEl.innerHTML = enrichedUsers.map(u => `
+                listEl.innerHTML = enrichedUsers.map(u => {
+                    const loginDisplay = u.lastLoginFormatted || (u.updatedAt ? formatLoginDateTime(u.updatedAt) : '尚未記錄');
+                    return `
                     <div class="p-4 rounded-2xl border border-navy-900/12 bg-cream-100/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div class="space-y-1">
                             <div class="flex items-center gap-2">
@@ -2445,13 +2518,18 @@
                                 ${u.role === 'admin' ? '<span class="text-[9px] px-1.5 py-0.5 rounded bg-caramel-500 text-cream-50 font-editorial">ADMIN</span>' : ''}
                             </div>
                             <div class="text-xs text-navy-600">${escapeHTML(u.gender || '未設定')} · ${escapeHTML(u.ageRange || '未設定')}</div>
+                            <div class="text-[11px] text-caramel-700 font-medium flex items-center gap-1 pt-0.5">
+                                <i data-lucide="clock" class="w-3 h-3"></i>
+                                <span>最後登入時間：${escapeHTML(loginDisplay)}</span>
+                            </div>
                         </div>
                         <div class="flex items-center gap-2 text-xs text-navy-500">
                             <i data-lucide="lock" class="w-3.5 h-3.5 text-caramel-600"></i>
                             <span>私人筆記內容已加密保護（探索 ${u.expCount} 次 · 筆記 ${u.noteCount} 章）</span>
                         </div>
                     </div>
-                `).join('');
+                `;
+                }).join('');
             }
             window.safeCreateIcons();
         };
@@ -2484,6 +2562,7 @@
                             }
                         } catch {}
                     }
+                    await recordUserLoginTimestamp();
                     updateAuthUI();
                     await loadUserData();
                 });
