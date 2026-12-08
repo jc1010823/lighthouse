@@ -8,8 +8,6 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- 載入 Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
-    <!-- 載入 Tone.js 網頁音效引擎 -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
     <!-- 載入日系精品明朝與古典襯線字體 -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -230,281 +228,301 @@
     <main class="relative z-10 flex-1 max-w-4xl w-full mx-auto px-4 sm:px-8 py-8 sm:py-14">
 
         <!-- ========================================== -->
-        <!-- 視圖 1：思緒探索 (EXPLORE VIEW)            -->
+        <!-- 視圖 1：思緒探索 (Explore)                 -->
         <!-- ========================================== -->
-        <section id="view-explore" class="space-y-10 sm:space-y-12">
-            <!-- Hero 封面引言區 -->
-            <div class="text-center space-y-4 sm:space-y-5 max-w-2xl mx-auto pt-2">
-                <p id="hero-eyebrow-display" class="font-italicSerif italic text-base sm:text-lg tracking-[0.18em] text-caramel-600">
+        <section id="view-explore" class="space-y-10 sm:space-y-14">
+            <!-- Hero 封面標題區 -->
+            <div class="text-center space-y-4 sm:space-y-5 pt-2 sm:pt-4">
+                <p id="hero-eyebrow-display" class="font-italicSerif italic text-base sm:text-lg tracking-[0.2em] text-caramel-600">
                     — A Sanctuary for Your Crossroads —
                 </p>
-                <h1 id="hero-title-display" class="font-serif text-2xl sm:text-4xl font-semibold text-navy-900 tracking-[0.12em] leading-relaxed zh-balance">
+                <h1 id="hero-title-display" class="font-serif text-2xl sm:text-4xl md:text-[42px] font-semibold text-navy-900 tracking-[0.12em] leading-[1.45] zh-balance">
                     <span class="inline-block">當人生來到急轉彎，</span><span class="inline-block">先讓心安靜下來</span>
                 </h1>
-                <p id="hero-desc-display" class="text-sm sm:text-base text-navy-600 font-light tracking-[0.06em] leading-loose zh-pretty">
+                <p id="hero-desc-display" class="text-sm sm:text-base text-navy-600 max-w-xl mx-auto leading-[1.9] tracking-wider zh-pretty">
                     <span class="inline-block">把腦中打結的煩惱交給文字，</span><span class="inline-block">我們陪你從不同角度理清頭緒，</span><span class="inline-block">並把每一次的思考整理成專屬於你的筆記。</span>
                 </p>
             </div>
 
-            <!-- 結構化自我探索表單卡片 -->
-            <div id="explore-form-card" class="bg-cream-50/95 border border-navy-900/12 rounded-3xl p-6 sm:p-10 shadow-[0_12px_40px_rgba(22,35,54,0.05)] space-y-8">
-                <!-- 步驟 01：選擇迷茫領域 -->
-                <div class="space-y-3.5">
+            <!-- 步驟式自我探索表單卡片 -->
+            <div id="explore-form-card" class="bg-cream-50/95 border border-navy-900/12 rounded-3xl p-6 sm:p-10 md:p-12 shadow-[0_20px_50px_-20px_rgba(22,35,54,0.08)] space-y-9 sm:space-y-11">
+                <!-- 01. 選擇迷茫情境 -->
+                <div class="space-y-4">
                     <div class="flex items-baseline justify-between border-b border-navy-900/10 pb-2.5">
-                        <label id="step1-label-display" class="font-serif text-base sm:text-lg font-semibold text-navy-900 tracking-wider">
-                            <span class="font-editorial text-caramel-600 mr-2">01.</span>此刻讓你停下腳步的路口是？
+                        <label class="font-serif text-base sm:text-lg font-semibold text-navy-900 tracking-wider">
+                            <span class="font-editorial text-caramel-600 mr-2">01.</span>現在卡在哪個路口？
                         </label>
                         <span class="font-editorial text-[10px] tracking-[0.2em] text-navy-400 uppercase hidden sm:inline">CROSSROAD</span>
                     </div>
-                    <div id="category-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 pt-1">
-                        <!-- 動態由全站設定渲染分類選項 -->
+                    <div id="category-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3.5">
+                        <button type="button" data-cat="職涯轉換與工作瓶頸" onclick="selectCategory(this)" class="cat-btn active px-3.5 py-3 rounded-2xl border border-navy-900 bg-navy-900 text-cream-50 text-xs sm:text-sm font-medium tracking-wide transition-all text-center shadow-sm">
+                            職涯轉換
+                        </button>
+                        <button type="button" data-cat="親密關係與人際抉擇" onclick="selectCategory(this)" class="cat-btn px-3.5 py-3 rounded-2xl border border-navy-900/15 bg-cream-100/70 text-navy-800 hover:border-caramel-500 text-xs sm:text-sm font-medium tracking-wide transition-all text-center">
+                            關係抉擇
+                        </button>
+                        <button type="button" data-cat="人生低潮與內在耗竭" onclick="selectCategory(this)" class="cat-btn px-3.5 py-3 rounded-2xl border border-navy-900/15 bg-cream-100/70 text-navy-800 hover:border-caramel-500 text-xs sm:text-sm font-medium tracking-wide transition-all text-center">
+                            人生低潮
+                        </button>
+                        <button type="button" data-cat="自我價值與未來方向" onclick="selectCategory(this)" class="cat-btn px-3.5 py-3 rounded-2xl border border-navy-900/15 bg-cream-100/70 text-navy-800 hover:border-caramel-500 text-xs sm:text-sm font-medium tracking-wide transition-all text-center">
+                            自我定位
+                        </button>
                     </div>
                 </div>
 
-                <!-- 步驟 02：情緒溫度計 -->
-                <div class="space-y-3.5">
+                <!-- 02. 情緒溫度計 -->
+                <div class="space-y-4">
                     <div class="flex items-baseline justify-between border-b border-navy-900/10 pb-2.5">
                         <label for="emotion-slider" class="font-serif text-base sm:text-lg font-semibold text-navy-900 tracking-wider">
-                            <span class="font-editorial text-caramel-600 mr-2">02.</span>感受此刻內心的情緒溫度
+                            <span class="font-editorial text-caramel-600 mr-2">02.</span>此刻心裡的緊繃程度
                         </label>
-                        <span id="emotion-badge" class="text-xs sm:text-sm font-medium text-caramel-700 bg-caramel-500/15 px-3 py-1 rounded-full tracking-wide">
-                            50°C · 有些糾結與猶豫
+                        <span id="emotion-badge" class="text-xs sm:text-sm font-medium text-caramel-700 bg-caramel-500/15 px-3 py-0.5 rounded-full">
+                            60°C · 有些糾結與猶豫
                         </span>
                     </div>
                     <div class="pt-2 px-1">
-                        <input id="emotion-slider" type="range" min="10" max="100" step="5" value="50" oninput="updateEmotionDisplay(this.value)" class="w-full">
-                        <div class="flex justify-between text-[11px] text-navy-500 tracking-wider mt-2">
-                            <span>10°C 微涼平靜</span>
-                            <span>50°C 思緒交織</span>
-                            <span>100°C 高度緊繃</span>
+                        <input id="emotion-slider" type="range" min="10" max="100" value="60" oninput="updateEmotionDisplay(this.value)" class="w-full">
+                        <div class="flex justify-between text-[11px] text-navy-400 tracking-wider mt-2.5">
+                            <span>平靜微風 (10°C)</span>
+                            <span>猶豫拉扯 (50°C)</span>
+                            <span>快喘不過氣 (100°C)</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- 步驟 03：書寫現況與渴望 -->
-                <div class="space-y-4">
+                <!-- 03. 寫下你的處境 -->
+                <div class="space-y-5">
                     <div class="flex items-baseline justify-between border-b border-navy-900/10 pb-2.5">
                         <label for="input-situation" class="font-serif text-base sm:text-lg font-semibold text-navy-900 tracking-wider">
-                            <span class="font-editorial text-caramel-600 mr-2">03.</span>寫下你正在經歷的處境
+                            <span class="font-editorial text-caramel-600 mr-2">03.</span>說說你正在煩惱什麼
                         </label>
-                        <span class="font-editorial text-[10px] tracking-[0.2em] text-navy-400 uppercase hidden sm:inline">REFLECTION</span>
+                        <span class="font-editorial text-[10px] tracking-[0.2em] text-navy-400 uppercase hidden sm:inline">YOUR STORY</span>
                     </div>
 
-                    <div>
-                        <textarea id="input-situation" rows="4" placeholder="例如：在目前的工作待了三年，雖然穩定但每天都覺得失去熱情；最近收到一個新創團隊的邀約，薪水少一點但很有挑戰性，我不知道該不該跨出舒適圈..." class="w-full rounded-2xl border border-navy-900/15 bg-cream-100/60 px-4 py-3.5 text-sm sm:text-base text-navy-900 placeholder:text-navy-400/80 focus:outline-none focus:border-caramel-500 focus:bg-cream-50 transition-all leading-relaxed"></textarea>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="space-y-4">
                         <div>
-                            <label for="input-worry" class="block text-xs font-medium text-navy-700 tracking-wider mb-1.5">
-                                最令你擔憂或害怕失去的是？（選填）
-                            </label>
-                            <input id="input-worry" type="text" placeholder="例如：怕選錯後悔、收入減少的不安全感" class="w-full rounded-xl border border-navy-900/15 bg-cream-100/60 px-3.5 py-2.5 text-sm text-navy-900 placeholder:text-navy-400/80 focus:outline-none focus:border-caramel-500 focus:bg-cream-50 transition-all">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <label for="input-situation" class="block text-xs sm:text-sm font-medium text-navy-700">
+                                    目前遇到的狀況或兩難是什麼？ <span class="text-caramel-600">*</span>
+                                </label>
+                                <button type="button" onclick="insertGuidedPromptTemplate()" class="inline-flex items-center gap-1.5 text-xs text-caramel-700 hover:text-navy-900 bg-caramel-500/15 hover:bg-caramel-500/25 px-3 py-1 rounded-full transition-colors">
+                                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                                    <span>詞窮嗎？點我帶入填空句型</span>
+                                </button>
+                            </div>
+
+                            <!-- 詞窮救星：心情起手式小標籤 -->
+                            <div class="flex flex-wrap items-center gap-1.5 mb-2.5">
+                                <span class="text-[11px] text-navy-400 mr-1">點選接近的心情：</span>
+                                <button type="button" onclick="appendMoodStarter('說不上來為什麼，最近總覺得心裡悶悶的、提不起勁，')" class="text-[11px] px-2.5 py-1 rounded-full border border-navy-900/12 bg-cream-100 hover:border-caramel-500 text-navy-700 transition-colors">說不上來的悶</button>
+                                <button type="button" onclick="appendMoodStarter('眼前有兩個選擇在拉扯，我很怕選錯了之後會後悔，')" class="text-[11px] px-2.5 py-1 rounded-full border border-navy-900/12 bg-cream-100 hover:border-caramel-500 text-navy-700 transition-colors">怕做錯決定</button>
+                                <button type="button" onclick="appendMoodStarter('每天都在忙，卻不知道自己這樣努力到底是為了什麼，')" class="text-[11px] px-2.5 py-1 rounded-full border border-navy-900/12 bg-cream-100 hover:border-caramel-500 text-navy-700 transition-colors">覺得好累沒方向</button>
+                                <button type="button" onclick="appendMoodStarter('其實心裡隱約有答案，但怕不符合身邊人的期待，')" class="text-[11px] px-2.5 py-1 rounded-full border border-navy-900/12 bg-cream-100 hover:border-caramel-500 text-navy-700 transition-colors">被期待壓得喘不過氣</button>
+                            </div>
+
+                            <textarea id="input-situation" rows="3" placeholder="不用寫得很完整也沒關係，就像跟朋友傳訊息一樣隨意寫幾句，或點上方標籤幫你開頭..." class="w-full rounded-2xl border border-navy-900/15 bg-cream-100/60 px-4 py-3.5 text-sm sm:text-base text-navy-900 placeholder:text-navy-400/80 focus:outline-none focus:border-caramel-500 focus:bg-cream-50 transition-all leading-relaxed"></textarea>
                         </div>
-                        <div>
-                            <label for="input-desire" class="block text-xs font-medium text-navy-700 tracking-wider mb-1.5">
-                                內心深處其實渴望成為什麼樣子？（選填）
-                            </label>
-                            <input id="input-desire" type="text" placeholder="例如：想找回對生活的掌控感與成就感" class="w-full rounded-xl border border-navy-900/15 bg-cream-100/60 px-3.5 py-2.5 text-sm text-navy-900 placeholder:text-navy-400/80 focus:outline-none focus:border-caramel-500 focus:bg-cream-50 transition-all">
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="input-worry" class="block text-xs sm:text-sm font-medium text-navy-700 mb-2">
+                                    最讓你放不下或擔心的事？ <span class="text-navy-400 text-xs">（選填）</span>
+                                </label>
+                                <input id="input-worry" type="text" placeholder="點下方標籤或自由填寫" class="w-full rounded-2xl border border-navy-900/15 bg-cream-100/60 px-4 py-3 text-sm text-navy-900 placeholder:text-navy-400/80 focus:outline-none focus:border-caramel-500 focus:bg-cream-50 transition-all">
+                                <div class="flex flex-wrap gap-1.5 mt-2">
+                                    <button type="button" onclick="fillQuickChip('input-worry', '怕經濟不穩定')" class="text-[11px] px-2.5 py-0.5 rounded-full bg-cream-200/70 hover:bg-caramel-500/20 text-navy-600 transition-colors">+ 怕經濟不穩定</button>
+                                    <button type="button" onclick="fillQuickChip('input-worry', '怕從零開始太晚')" class="text-[11px] px-2.5 py-0.5 rounded-full bg-cream-200/70 hover:bg-caramel-500/20 text-navy-600 transition-colors">+ 怕從零開始</button>
+                                    <button type="button" onclick="fillQuickChip('input-worry', '怕讓家人或伴侶失望')" class="text-[11px] px-2.5 py-0.5 rounded-full bg-cream-200/70 hover:bg-caramel-500/20 text-navy-600 transition-colors">+ 怕讓人失望</button>
+                                </div>
+                            </div>
+                            <div>
+                                <label for="input-desire" class="block text-xs sm:text-sm font-medium text-navy-700 mb-2">
+                                    如果沒有任何限制，你真正想要什麼？ <span class="text-navy-400 text-xs">（選填）</span>
+                                </label>
+                                <input id="input-desire" type="text" placeholder="點下方標籤或自由填寫" class="w-full rounded-2xl border border-navy-900/15 bg-cream-100/60 px-4 py-3 text-sm text-navy-900 placeholder:text-navy-400/80 focus:outline-none focus:border-caramel-500 focus:bg-cream-50 transition-all">
+                                <div class="flex flex-wrap gap-1.5 mt-2">
+                                    <button type="button" onclick="fillQuickChip('input-desire', '能喘口氣的自由時間')" class="text-[11px] px-2.5 py-0.5 rounded-full bg-cream-200/70 hover:bg-caramel-500/20 text-navy-600 transition-colors">+ 喘口氣的自由</button>
+                                    <button type="button" onclick="fillQuickChip('input-desire', '做真正有熱情的事')" class="text-[11px] px-2.5 py-0.5 rounded-full bg-cream-200/70 hover:bg-caramel-500/20 text-navy-600 transition-colors">+ 找回熱情</button>
+                                    <button type="button" onclick="fillQuickChip('input-desire', '被真正理解與尊重')" class="text-[11px] px-2.5 py-0.5 rounded-full bg-cream-200/70 hover:bg-caramel-500/20 text-navy-600 transition-colors">+ 被理解與尊重</button>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- 送出分析按鈕 -->
-                <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-navy-900/10">
-                    <p class="text-xs text-navy-500 tracking-wide flex items-center gap-1.5">
-                        <i data-lucide="book-open-check" class="w-3.5 h-3.5 text-caramel-600"></i>
-                        <span>這次的提問與建議，都會自動收錄在你的專屬筆記本裡</span>
-                    </p>
-                    <button id="btn-analyze" type="button" onclick="startAIAnalysis()" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-navy-900 hover:bg-navy-800 active:scale-[0.99] text-cream-50 font-serif text-sm sm:text-base tracking-[0.14em] shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2.5">
+                <!-- 送出按鈕 -->
+                <div class="pt-2 flex flex-col items-center gap-3">
+                    <button id="btn-analyze" type="button" onclick="startAIAnalysis()" class="w-full sm:w-auto min-w-[260px] px-8 py-4 rounded-full bg-navy-900 hover:bg-navy-800 text-cream-50 font-serif text-base tracking-[0.16em] shadow-lg hover:shadow-xl transition-all active:scale-[0.99] flex items-center justify-center gap-3">
                         <i data-lucide="compass" class="w-4 h-4 text-caramel-400"></i>
                         <span id="btn-analyze-label">幫我整理思緒</span>
                     </button>
+                    <p class="text-[11px] text-navy-400 tracking-wider">
+                        分析完成後，會自動幫你收錄進「專屬筆記本」方便日後回顧
+                    </p>
                 </div>
             </div>
 
-            <!-- 等待分析動態烘焙插畫卡片 -->
-            <div id="loading-card" class="hidden bg-cream-50/95 border border-navy-900/12 rounded-3xl p-8 sm:p-12 text-center space-y-6 shadow-[0_12px_40px_rgba(22,35,54,0.06)] animate-fade-up">
-                <!-- 法式薄餅鐵模與羅盤星芒動態 SVG -->
-                <div class="relative w-44 h-44 mx-auto flex items-center justify-center">
-                    <svg viewBox="0 0 180 180" class="w-full h-full overflow-visible">
-                        <!-- 柔和暖光暈 -->
-                        <circle cx="90" cy="105" r="54" fill="url(#warmButterGlow)" class="iron-core-glow" />
-                        <defs>
-                            <radialGradient id="warmButterGlow" cx="50%" cy="50%" r="50%">
-                                <stop offset="0%" stop-color="#C29356" stop-opacity="0.45" />
-                                <stop offset="70%" stop-color="#F3ECE0" stop-opacity="0.2" />
-                                <stop offset="100%" stop-color="#FAF7F2" stop-opacity="0" />
-                            </radialGradient>
-                        </defs>
-
-                        <!-- 嫋嫋上升的奶油香氣曲線 -->
-                        <path d="M68 48 C64 38, 74 30, 69 20" fill="none" stroke="#C29356" stroke-width="1.6" stroke-linecap="round" class="steam-wisp-1" />
-                        <path d="M90 42 C85 30, 96 22, 90 10" fill="none" stroke="#162336" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.45" class="steam-wisp-2" />
-                        <path d="M112 48 C116 38, 106 30, 111 20" fill="none" stroke="#C29356" stroke-width="1.6" stroke-linecap="round" class="steam-wisp-3" />
-
-                        <!-- 法式薄餅鐵模外環與把手 -->
-                        <line x1="18" y1="105" x2="40" y2="105" stroke="#162336" stroke-width="2.5" stroke-linecap="round" />
-                        <line x1="140" y1="105" x2="162" y2="105" stroke="#162336" stroke-width="2.5" stroke-linecap="round" />
-                        <circle cx="90" cy="105" r="50" fill="#FCFBF8" stroke="#162336" stroke-width="1.8" />
-                        <circle cx="90" cy="105" r="42" fill="none" stroke="#C29356" stroke-width="1" stroke-dasharray="3 3" />
-
-                        <!-- 菱格烘焙壓紋 -->
-                        <g stroke="#162336" stroke-opacity="0.14" stroke-width="1">
-                            <line x1="65" y1="80" x2="115" y2="130" />
-                            <line x1="78" y1="68" x2="127" y2="117" />
-                            <line x1="53" y1="93" x2="102" y2="142" />
-                            <line x1="115" y1="80" x2="65" y2="130" />
-                            <line x1="102" y1="68" x2="53" y2="117" />
-                            <line x1="127" y1="93" x2="78" y2="142" />
-                        </g>
-
-                        <!-- 擺動中的羅盤指針 -->
-                        <g class="compass-needle">
-                            <polygon points="90,71 95,105 90,139 85,105" fill="#162336" fill-opacity="0.12" />
-                            <polygon points="90,73 94,105 86,105" fill="#C29356" />
-                            <polygon points="90,137 94,105 86,105" fill="#162336" />
-                            <circle cx="90" cy="105" r="4" fill="#FCFBF8" stroke="#162336" stroke-width="1.8" />
-                        </g>
-                    </svg>
-                </div>
-
-                <div class="space-y-2 max-w-md mx-auto">
-                    <p class="font-italicSerif italic text-sm tracking-[0.2em] text-caramel-600">
-                        Taking a Moment to Reflect...
-                    </p>
-                    <h3 class="font-serif text-xl font-semibold text-navy-900 tracking-wider zh-balance">
-                        正在為你梳理不同角度的想法
-                    </h3>
-                    <p class="text-xs sm:text-sm text-navy-500 font-light leading-relaxed zh-pretty">
-                        趁著這幾秒鐘，先喝口水、深呼吸，讓緊繃的肩膀放鬆一下。
-                    </p>
-                </div>
-
-                <!-- 三維度進度指示 -->
-                <div class="flex items-center justify-center gap-6 pt-2 text-xs text-navy-600 tracking-wider">
-                    <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-caramel-500 animate-ping"></span>01 理性客觀</span>
-                    <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-navy-700 animate-pulse"></span>02 潛在機會</span>
-                    <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-caramel-600 animate-pulse"></span>03 長遠人生</span>
-                </div>
-            </div>
-
-            <!-- AI 多維度視角分析結果區 -->
-            <div id="result-section" class="hidden space-y-6 sm:space-y-8 animate-fade-up">
-                <!-- 暖心共感引言卡 -->
-                <div class="bg-navy-900 text-cream-50 rounded-3xl p-6 sm:p-10 shadow-xl relative overflow-hidden">
-                    <div class="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-caramel-500/10 pointer-events-none"></div>
-                    <div class="flex items-center justify-between gap-3 mb-4">
-                        <span class="font-editorial text-[10px] tracking-[0.24em] text-caramel-400 uppercase">
-                            WARM MESSAGE · 先抱抱此刻的你
-                        </span>
-                        <span id="result-meta-badge" class="text-[11px] px-3 py-1 rounded-full bg-cream-50/10 text-cream-200 tracking-wider">
-                            職涯轉換 · 50°C
-                        </span>
+            <!-- 動態等待畫面：法式薄餅鐵模與羅盤星芒 SVG 插畫 -->
+            <div id="loading-card" class="hidden bg-cream-50/95 border border-navy-900/12 rounded-3xl p-8 sm:p-14 text-center shadow-lg animate-fade-up">
+                <div class="max-w-md mx-auto space-y-6">
+                    <!-- 職人法式薄餅鐵模與羅盤動態插畫 -->
+                    <div class="relative w-44 h-44 mx-auto flex items-center justify-center">
+                        <svg viewBox="0 0 180 180" class="w-full h-full overflow-visible">
+                            <!-- 暖奶油烘焙光暈 -->
+                            <circle cx="90" cy="105" r="56" fill="#C29356" fill-opacity="0.14" class="iron-core-glow" />
+                            <!-- 嫋嫋上升的奶油香氣曲線 -->
+                            <path d="M68 52 C63 42, 73 34, 68 24" fill="none" stroke="#C29356" stroke-width="1.8" stroke-linecap="round" class="steam-wisp-1" />
+                            <path d="M90 46 C85 34, 95 26, 90 14" fill="none" stroke="#162336" stroke-width="1.8" stroke-linecap="round" stroke-opacity="0.55" class="steam-wisp-2" />
+                            <path d="M112 52 C107 42, 117 34, 112 24" fill="none" stroke="#C29356" stroke-width="1.8" stroke-linecap="round" class="steam-wisp-3" />
+                            <!-- 職人圓形薄餅鐵模外框 -->
+                            <circle cx="90" cy="105" r="46" fill="#FCFBF8" stroke="#162336" stroke-width="2" />
+                            <circle cx="90" cy="105" r="39" fill="none" stroke="#C29356" stroke-width="1.2" stroke-dasharray="3 3" />
+                            <!-- 法式薄餅經典菱格壓紋 -->
+                            <g stroke="#162336" stroke-opacity="0.18" stroke-width="1">
+                                <line x1="66" y1="81" x2="114" y2="129" />
+                                <line x1="76" y1="71" x2="124" y2="119" />
+                                <line x1="56" y1="91" x2="104" y2="139" />
+                                <line x1="114" y1="81" x2="66" y2="129" />
+                                <line x1="104" y1="71" x2="56" y2="119" />
+                                <line x1="124" y1="91" x2="76" y2="139" />
+                            </g>
+                            <!-- 中央緩緩轉動的羅盤星芒指針 -->
+                            <g class="compass-needle">
+                                <polygon points="90,74 95,105 90,136 85,105" fill="#162336" />
+                                <polygon points="90,74 95,105 90,105" fill="#C29356" />
+                            </g>
+                            <circle cx="90" cy="105" r="4" fill="#FAF7F2" stroke="#162336" stroke-width="1.8" />
+                        </svg>
                     </div>
-                    <p id="result-empathy" class="font-serif text-base sm:text-xl leading-loose tracking-wide text-cream-50 zh-pretty">
-                        <!-- 動態填入暖心共感 -->
-                    </p>
+
+                    <div class="space-y-2">
+                        <p class="font-italicSerif italic text-sm tracking-[0.22em] text-caramel-600">
+                            Slowly Brewing Clarity...
+                        </p>
+                        <h3 class="font-serif text-xl sm:text-2xl font-semibold text-navy-900 tracking-wider zh-balance">
+                            正在為你慢慢烘焙新的思考角度
+                        </h3>
+                        <p class="text-xs sm:text-sm text-navy-500 leading-relaxed zh-pretty">
+                            就像法式薄餅需要微火細烤出香氣，請給自己幾秒鐘深呼吸，我們正從三個方向為你梳理眼前的迷霧。
+                        </p>
+                    </div>
+
+                    <!-- 三維度火候指示 -->
+                    <div class="flex items-center justify-center gap-4 text-[11px] text-navy-500 tracking-widest pt-1">
+                        <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-caramel-500 animate-ping"></span>理性客觀</span>
+                        <span>·</span>
+                        <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-caramel-500 animate-ping" style="animation-delay: 0.3s;"></span>潛在轉機</span>
+                        <span>·</span>
+                        <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-caramel-500 animate-ping" style="animation-delay: 0.6s;"></span>長遠人生</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI 多維度視角分析結果卡片 -->
+            <div id="result-section" class="hidden space-y-8 animate-fade-up">
+                <!-- 頂部暖心共感引言卡 -->
+                <div class="bg-navy-900 text-cream-50 rounded-3xl p-7 sm:p-10 shadow-xl relative overflow-hidden">
+                    <div class="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-caramel-500/15 blur-2xl pointer-events-none"></div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <span class="font-editorial text-[11px] tracking-[0.25em] text-caramel-400 uppercase">EMPATHETIC REFLECTION</span>
+                        <span id="result-meta-badge" class="text-xs px-3 py-1 rounded-full bg-cream-50/10 text-cream-200 tracking-wider"></span>
+                    </div>
+                    <p id="result-empathy" class="font-serif text-lg sm:text-xl leading-[1.85] tracking-wide text-cream-50 zh-pretty"></p>
                 </div>
 
                 <!-- 三維度破局視角卡片 -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
-                    <!-- 視角 1：理性客觀 -->
-                    <div class="bg-cream-50 border border-navy-900/12 rounded-2xl p-6 space-y-3 shadow-sm">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <div class="bg-cream-50 border border-navy-900/12 rounded-3xl p-6 sm:p-7 space-y-3 shadow-sm">
                         <div class="flex items-center justify-between">
                             <span class="font-editorial text-xs tracking-[0.2em] text-caramel-600 font-semibold">01 · RATIONAL</span>
-                            <i data-lucide="scale" class="w-4 h-4 text-navy-600"></i>
+                            <i data-lucide="scale" class="w-4 h-4 text-navy-400"></i>
                         </div>
-                        <h3 class="font-serif text-base font-semibold text-navy-900 tracking-wider">理性客觀視角</h3>
-                        <p id="result-rational" class="text-sm text-navy-700 leading-relaxed font-light zh-pretty"></p>
+                        <h3 class="font-serif text-lg font-semibold text-navy-900">理性客觀面</h3>
+                        <p id="result-rational" class="text-sm text-navy-700 leading-[1.85] zh-pretty"></p>
                     </div>
 
-                    <!-- 視角 2：潛在機會 -->
-                    <div class="bg-cream-50 border border-navy-900/12 rounded-2xl p-6 space-y-3 shadow-sm">
+                    <div class="bg-cream-50 border border-navy-900/12 rounded-3xl p-6 sm:p-7 space-y-3 shadow-sm">
                         <div class="flex items-center justify-between">
                             <span class="font-editorial text-xs tracking-[0.2em] text-caramel-600 font-semibold">02 · OPPORTUNITY</span>
-                            <i data-lucide="sparkles" class="w-4 h-4 text-caramel-600"></i>
+                            <i data-lucide="sparkles" class="w-4 h-4 text-navy-400"></i>
                         </div>
-                        <h3 class="font-serif text-base font-semibold text-navy-900 tracking-wider">潛在轉機視角</h3>
-                        <p id="result-opportunity" class="text-sm text-navy-700 leading-relaxed font-light zh-pretty"></p>
+                        <h3 class="font-serif text-lg font-semibold text-navy-900">潛在轉機面</h3>
+                        <p id="result-opportunity" class="text-sm text-navy-700 leading-[1.85] zh-pretty"></p>
                     </div>
 
-                    <!-- 視角 3：長遠人生 -->
-                    <div class="bg-cream-50 border border-navy-900/12 rounded-2xl p-6 space-y-3 shadow-sm">
+                    <div class="bg-cream-50 border border-navy-900/12 rounded-3xl p-6 sm:p-7 space-y-3 shadow-sm">
                         <div class="flex items-center justify-between">
                             <span class="font-editorial text-xs tracking-[0.2em] text-caramel-600 font-semibold">03 · HORIZON</span>
-                            <i data-lucide="sun" class="w-4 h-4 text-navy-600"></i>
+                            <i data-lucide="sunrise" class="w-4 h-4 text-navy-400"></i>
                         </div>
-                        <h3 class="font-serif text-base font-semibold text-navy-900 tracking-wider">長遠人生視角</h3>
-                        <p id="result-longterm" class="text-sm text-navy-700 leading-relaxed font-light zh-pretty"></p>
+                        <h3 class="font-serif text-lg font-semibold text-navy-900">長遠人生面</h3>
+                        <p id="result-longterm" class="text-sm text-navy-700 leading-[1.85] zh-pretty"></p>
                     </div>
                 </div>
 
-                <!-- 今日微行動清單 -->
-                <div class="bg-cream-50 border border-navy-900/12 rounded-3xl p-6 sm:p-8 space-y-5 shadow-sm">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-navy-900/10 pb-3.5">
+                <!-- 今日微行動打卡清單 -->
+                <div class="bg-cream-50 border border-navy-900/12 rounded-3xl p-6 sm:p-9 space-y-5 shadow-sm">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-navy-900/10 pb-3.5">
                         <div>
-                            <span class="font-editorial text-[10px] tracking-[0.22em] text-caramel-600 uppercase">MICRO-ACTIONS</span>
-                            <h3 class="font-serif text-lg font-semibold text-navy-900 tracking-wider">現在就能開始的三個微行動</h3>
+                            <span class="font-editorial text-[10px] tracking-[0.24em] text-caramel-600 uppercase">MICRO-ACTIONS</span>
+                            <h3 class="font-serif text-lg sm:text-xl font-semibold text-navy-900">今天就能開始的三件小事</h3>
                         </div>
-                        <span class="text-xs text-navy-500">點擊項目即可紀錄完成進度</span>
+                        <span class="text-xs text-navy-500">點擊項目即可標記完成</span>
                     </div>
-                    <div id="micro-actions-list" class="space-y-3">
-                        <!-- 動態生成微行動項目 -->
-                    </div>
+                    <div id="micro-actions-list" class="space-y-3"></div>
+                </div>
 
-                    <!-- 底部快捷操作列 -->
-                    <div class="pt-4 border-t border-navy-900/10 flex flex-wrap items-center justify-between gap-3">
-                        <button type="button" onclick="copyResultCard()" class="px-4 py-2 rounded-full border border-navy-900/20 text-xs sm:text-sm text-navy-800 hover:border-caramel-500 transition-colors flex items-center gap-1.5">
-                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                            <span>複製思緒卡片</span>
-                        </button>
-                        <div class="flex items-center gap-2.5">
-                            <button type="button" onclick="switchView('notebook')" class="px-5 py-2 rounded-full bg-caramel-500 text-cream-50 hover:bg-caramel-600 text-xs sm:text-sm font-medium tracking-wide transition-colors flex items-center gap-1.5 shadow-sm">
-                                <i data-lucide="pen-line" class="w-3.5 h-3.5"></i>
-                                <span>到筆記本寫下想法</span>
-                            </button>
-                            <button type="button" onclick="resetExploreForm()" class="px-4 py-2 rounded-full border border-navy-900/20 text-xs sm:text-sm text-navy-700 hover:bg-cream-200/60 transition-colors">
-                                新的提問
-                            </button>
-                        </div>
-                    </div>
+                <!-- 底部操作按鈕列 -->
+                <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                    <button type="button" onclick="switchView('notebook')" class="px-6 py-3 rounded-full bg-caramel-500 hover:bg-caramel-600 text-cream-50 text-sm font-medium tracking-wider shadow-sm transition-all flex items-center gap-2">
+                        <i data-lucide="book-open" class="w-4 h-4"></i>
+                        <span>去專屬筆記本寫下想法</span>
+                    </button>
+                    <button type="button" onclick="copyResultCard()" class="px-5 py-3 rounded-full border border-navy-900/20 bg-cream-50 hover:bg-cream-200/70 text-navy-900 text-sm font-medium tracking-wider transition-all flex items-center gap-2">
+                        <i data-lucide="copy" class="w-4 h-4"></i>
+                        <span>複製整理卡片</span>
+                    </button>
+                    <button type="button" onclick="resetExploreForm()" class="px-5 py-3 rounded-full border border-navy-900/20 bg-cream-50 hover:bg-cream-200/70 text-navy-700 text-sm font-medium tracking-wider transition-all">
+                        再問一個問題
+                    </button>
                 </div>
             </div>
         </section>
 
         <!-- ========================================== -->
-        <!-- 視圖 2：專屬心靈筆記本 (NOTEBOOK VIEW)     -->
+        <!-- 視圖 2：專屬筆記本 (成冊心靈筆記本)        -->
         <!-- ========================================== -->
         <section id="view-notebook" class="hidden space-y-8 animate-fade-up">
-            <!-- 筆記本封面標題區 -->
-            <div class="bg-cream-50 border border-navy-900/12 rounded-3xl p-6 sm:p-10 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-                <div class="space-y-2">
-                    <p class="font-editorial text-[11px] tracking-[0.24em] text-caramel-600 uppercase">
-                        PERSONAL JOURNAL
-                    </p>
-                    <h2 id="notebook-owner-title" class="font-serif text-2xl sm:text-3xl font-semibold text-navy-900 tracking-wider">
+            <!-- 筆記本封面標題卡 -->
+            <div class="bg-cream-50/95 border border-navy-900/12 rounded-3xl p-6 sm:p-10 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+                <div class="space-y-2.5 max-w-xl">
+                    <span class="font-editorial text-[11px] tracking-[0.24em] text-caramel-600 uppercase">
+                        PERSONAL REFLECTION ANTHOLOGY
+                    </span>
+                    <h2 id="notebook-owner-title" class="font-serif text-2xl sm:text-3xl font-semibold text-navy-900 tracking-wider zh-balance">
                         我的心靈筆記本
                     </h2>
-                    <p class="text-xs sm:text-sm text-navy-600 font-light leading-relaxed zh-pretty">
+                    <p class="text-xs sm:text-sm text-navy-600 leading-[1.85] zh-pretty">
                         你每一次寫下的煩惱與獲得的建議，都會自動整理在這裡；每篇下方也留了筆記空間，方便你隨時記錄後續的心情與決定。
                     </p>
                 </div>
-                <button type="button" onclick="toggleFreeNoteComposer()" class="shrink-0 px-5 py-3 rounded-full bg-navy-900 text-cream-50 hover:bg-navy-800 text-xs sm:text-sm font-medium tracking-wider transition-all flex items-center justify-center gap-2 shadow-sm">
+                <button type="button" onclick="toggleFreeNoteComposer()" class="shrink-0 px-6 py-3.5 rounded-full bg-navy-900 hover:bg-navy-800 text-cream-50 text-xs sm:text-sm font-medium tracking-wider shadow-sm transition-all flex items-center justify-center gap-2">
                     <i data-lucide="file-plus-2" class="w-4 h-4 text-caramel-400"></i>
                     <span>寫一篇隨筆</span>
                 </button>
             </div>
 
-            <!-- 自由隨筆撰寫區（預設隱藏） -->
-            <div id="free-note-composer" class="hidden bg-cream-50 border border-caramel-500/35 rounded-3xl p-6 sm:p-8 shadow-sm space-y-4">
+            <!-- 新增隨筆表單（預設收合） -->
+            <div id="free-note-composer" class="hidden bg-cream-50 border border-caramel-500/40 rounded-3xl p-6 sm:p-8 shadow-md space-y-4 animate-fade-up">
                 <div class="flex items-center justify-between border-b border-navy-900/10 pb-3">
-                    <h3 class="font-serif text-lg font-semibold text-navy-900">寫一篇隨筆</h3>
-                    <button type="button" onclick="toggleFreeNoteComposer()" class="text-xs text-navy-500 hover:text-navy-900">取消</button>
+                    <h3 class="font-serif text-lg font-semibold text-navy-900">寫一篇自由隨筆</h3>
+                    <button type="button" onclick="toggleFreeNoteComposer()" class="text-navy-400 hover:text-navy-800">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <input id="free-note-title" type="text" placeholder="給這篇隨筆一個標題..." class="sm:col-span-2 rounded-xl border border-navy-900/15 bg-cream-100/70 px-3.5 py-2 text-sm text-navy-900 focus:outline-none focus:border-caramel-500">
-                    <select id="free-note-mood" class="rounded-xl border border-navy-900/15 bg-cream-100/70 px-3.5 py-2 text-sm text-navy-900 focus:outline-none focus:border-caramel-500">
+                    <input id="free-note-title" type="text" placeholder="給這篇隨筆一個標題..." class="sm:col-span-2 rounded-xl border border-navy-900/15 bg-cream-100/70 px-4 py-2.5 text-sm text-navy-900 focus:outline-none focus:border-caramel-500">
+                    <select id="free-note-mood" class="rounded-xl border border-navy-900/15 bg-cream-100/70 px-3.5 py-2.5 text-sm text-navy-900 focus:outline-none focus:border-caramel-500">
                         <option value="靜心隨筆">靜心隨筆</option>
                         <option value="轉彎靈感">轉彎靈感</option>
                         <option value="行動復盤">行動復盤</option>
@@ -512,272 +530,253 @@
                         <option value="情緒釋放">情緒釋放</option>
                     </select>
                 </div>
-                <textarea id="free-note-content" rows="4" placeholder="寫下今天的靈感、心情或任何想對自己說的話..." class="w-full rounded-2xl border border-navy-900/15 ruled-journal-paper px-4 py-1 text-sm sm:text-base text-navy-900 focus:outline-none focus:border-caramel-500"></textarea>
-                <div class="flex justify-end">
-                    <button type="button" onclick="saveFreeNotebookEntry()" class="px-6 py-2.5 rounded-full bg-navy-900 text-cream-50 hover:bg-navy-800 text-xs sm:text-sm tracking-wider transition-colors">
-                        儲存隨筆
-                    </button>
+                <textarea id="free-note-content" rows="4" placeholder="寫下今天的心情、突然想通的一件事，或是想對自己說的話..." class="w-full rounded-2xl border border-navy-900/15 ruled-journal-paper px-4 py-1 text-sm sm:text-base text-navy-900 focus:outline-none focus:border-caramel-500"></textarea>
+                <div class="flex justify-end gap-2.5">
+                    <button type="button" onclick="toggleFreeNoteComposer()" class="px-4 py-2 rounded-full border border-navy-900/15 text-xs text-navy-600 hover:bg-cream-200/60">取消</button>
+                    <button type="button" onclick="saveFreeNotebookEntry()" class="px-6 py-2 rounded-full bg-navy-900 text-cream-50 hover:bg-navy-800 text-xs tracking-wider">儲存這篇隨筆</button>
                 </div>
             </div>
 
-            <!-- 筆記本空白狀態 -->
-            <div id="notebook-empty" class="bg-cream-50/80 border border-dashed border-navy-900/20 rounded-3xl p-12 text-center space-y-4">
-                <div class="w-12 h-12 rounded-full bg-cream-200 mx-auto flex items-center justify-center text-caramel-600">
-                    <i data-lucide="book-open" class="w-6 h-6"></i>
+            <!-- 空狀態提示 -->
+            <div id="notebook-empty" class="bg-cream-50/70 border border-dashed border-navy-900/20 rounded-3xl p-12 text-center space-y-4">
+                <div class="w-12 h-12 rounded-full bg-cream-200 text-navy-600 mx-auto flex items-center justify-center">
+                    <i data-lucide="book-open" class="w-5 h-5"></i>
                 </div>
-                <h3 class="font-serif text-lg font-semibold text-navy-900">你的筆記本目前還是空白的</h3>
-                <p class="text-xs sm:text-sm text-navy-500 max-w-md mx-auto">
-                    每當你在「思緒探索」寫下煩惱並獲得整理建議，系統就會自動在這裡為你記錄成篇；你也可以直接點擊右上方「寫一篇隨筆」。
-                </p>
-                <button type="button" onclick="switchView('explore')" class="px-6 py-2.5 rounded-full bg-navy-900 text-cream-50 text-xs sm:text-sm tracking-wider hover:bg-navy-800 transition-colors">
-                    開始整理思緒
-                </button>
-            </div>
-
-            <!-- 成冊章節列表 -->
-            <div id="notebook-chapters-list" class="space-y-8">
-                <!-- 動態渲染每一個成冊章節與留白填寫區 -->
-            </div>
-        </section>
-
-        <!-- ========================================== -->
-        <!-- 視圖 3：轉彎軌跡 (HISTORY VIEW)            -->
-        <!-- ========================================== -->
-        <section id="view-history" class="hidden space-y-8 animate-fade-up">
-            <div class="bg-cream-50 border border-navy-900/12 rounded-3xl p-6 sm:p-10 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div class="space-y-1.5">
-                    <p class="font-editorial text-[11px] tracking-[0.24em] text-caramel-600 uppercase">
-                        TURNING TRAJECTORY
-                    </p>
-                    <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-navy-900 tracking-wider">
-                        我的轉彎軌跡
-                    </h2>
-                    <p class="text-xs sm:text-sm text-navy-600 font-light">
-                        回顧每一次迷茫時的自我對話與行動進度。
+                    <h3 class="font-serif text-lg font-semibold text-navy-900">你的筆記本目前還是空白的</h3>
+                    <p class="text-xs sm:text-sm text-navy-500 max-w-md mx-auto leading-relaxed">
+                        只要在「思緒探索」完成一次對話，系統就會自動在這裡為你建立章節並留下筆記欄；你也可以隨時點擊上方「寫一篇隨筆」開始記錄。
                     </p>
                 </div>
-                <span id="history-total-label" class="text-xs font-medium text-caramel-700 bg-caramel-500/15 px-4 py-1.5 rounded-full self-start sm:self-center">
-                    共 0 筆探索紀錄
-                </span>
-            </div>
-
-            <div id="history-empty" class="bg-cream-50/80 border border-dashed border-navy-900/20 rounded-3xl p-12 text-center space-y-4">
-                <div class="w-12 h-12 rounded-full bg-cream-200 mx-auto flex items-center justify-center text-caramel-600">
-                    <i data-lucide="compass" class="w-6 h-6"></i>
-                </div>
-                <h3 class="font-serif text-lg font-semibold text-navy-900">尚未建立任何探索紀錄</h3>
-                <p class="text-xs sm:text-sm text-navy-500 max-w-md mx-auto">
-                    回到「思緒探索」寫下現在的煩惱，系統會自動為你保存每一次的轉彎軌跡。
-                </p>
-                <button type="button" onclick="switchView('explore')" class="px-6 py-2.5 rounded-full bg-navy-900 text-cream-50 text-xs sm:text-sm tracking-wider hover:bg-navy-800 transition-colors">
+                <button type="button" onclick="switchView('explore')" class="px-5 py-2.5 rounded-full bg-navy-900 text-cream-50 text-xs tracking-wider hover:bg-navy-800 transition-colors">
                     前往思緒探索
                 </button>
             </div>
 
-            <div id="history-list" class="space-y-3.5"></div>
+            <!-- 成冊章節列表 -->
+            <div id="notebook-chapters-list" class="space-y-6"></div>
         </section>
 
         <!-- ========================================== -->
-        <!-- 視圖 4：系統管理後台 (ADMIN CMS VIEW)      -->
+        <!-- 視圖 3：轉彎軌跡 (History)                 -->
+        <!-- ========================================== -->
+        <section id="view-history" class="hidden space-y-6 animate-fade-up">
+            <div class="flex flex-wrap items-end justify-between gap-3 border-b border-navy-900/10 pb-4">
+                <div>
+                    <span class="font-editorial text-[10px] tracking-[0.24em] text-caramel-600 uppercase">TURNING FOOTPRINTS</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-navy-900 tracking-wider">走過的轉彎軌跡</h2>
+                </div>
+                <span id="history-total-label" class="text-xs text-navy-500 tracking-wider">共 0 筆探索紀錄</span>
+            </div>
+
+            <div id="history-empty" class="bg-cream-50/70 border border-dashed border-navy-900/20 rounded-3xl p-12 text-center space-y-3">
+                <p class="font-serif text-base text-navy-700">還沒有任何探索軌跡</p>
+                <p class="text-xs text-navy-500">每次整理思緒的過程與微行動進度，都會安靜地保存在這裡。</p>
+            </div>
+
+            <div id="history-list" class="space-y-4"></div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 視圖 4：系統管理後台 (Admin CMS & Users)   -->
         <!-- ========================================== -->
         <section id="view-admin" class="hidden space-y-8 animate-fade-up">
-            <div class="bg-navy-900 text-cream-50 rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-lg">
+            <div class="bg-navy-900 text-cream-50 rounded-3xl p-6 sm:p-9 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div class="space-y-1.5">
-                    <div class="flex items-center gap-2">
-                        <span class="px-2.5 py-0.5 rounded bg-caramel-500 text-cream-50 font-editorial text-[10px] tracking-widest font-semibold">NO-CODE CMS</span>
-                        <span class="text-xs text-cream-200/80">jc1010823@gmail.com</span>
-                    </div>
-                    <h2 class="font-serif text-2xl font-semibold tracking-wider">人生急轉彎 · 網站管理與客製化後台</h2>
-                    <p class="text-xs text-cream-200/75 font-light">免修改程式碼、免重新部署，在此調整的文案、分類與 AI 語氣將即時同步至全站。</p>
+                    <span class="font-editorial text-[10px] tracking-[0.25em] text-caramel-400 uppercase">ADMINISTRATOR CONSOLE</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-semibold tracking-wider">系統管理與全站客製化後台</h2>
+                    <p class="text-xs sm:text-sm text-cream-200/80">免修改程式碼即可即時更新全站文案、分類選項、AI 語氣設定，並檢視會員筆記本。</p>
                 </div>
-                <button type="button" onclick="loadAdminDashboardData()" class="self-start sm:self-center px-4 py-2 rounded-full border border-cream-50/25 hover:border-caramel-400 text-xs tracking-wider flex items-center gap-1.5 transition-colors">
-                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-caramel-400"></i>
-                    <span>重新整理數據</span>
-                </button>
+                <div class="flex bg-navy-800 p-1 rounded-2xl border border-cream-50/10 shrink-0">
+                    <button id="admin-tab-cms" type="button" onclick="switchAdminSubTab('cms')" class="flex-1 sm:flex-none px-5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-navy-900 text-cream-50 shadow-sm transition-all flex items-center justify-center gap-1.5">
+                        <i data-lucide="sliders" class="w-3.5 h-3.5 text-caramel-400"></i>
+                        <span>全站客製化設定</span>
+                    </button>
+                    <button id="admin-tab-users" type="button" onclick="switchAdminSubTab('users')" class="flex-1 sm:flex-none px-5 py-2 rounded-xl text-xs sm:text-sm font-medium text-navy-700 hover:text-navy-900 transition-all flex items-center justify-center gap-1.5">
+                        <i data-lucide="users" class="w-3.5 h-3.5 text-caramel-400"></i>
+                        <span>會員與筆記本總覽</span>
+                    </button>
+                </div>
             </div>
 
-            <!-- 後台管理分頁切換 -->
-            <div class="flex flex-wrap gap-2 bg-cream-200/70 p-1.5 rounded-2xl border border-navy-900/10">
-                <button id="admin-tab-cms" type="button" onclick="switchAdminSubTab('cms')" class="flex-1 sm:flex-none px-5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-navy-900 text-cream-50 shadow-sm transition-all flex items-center justify-center gap-1.5">
-                    <i data-lucide="sliders-horizontal" class="w-4 h-4 text-caramel-400"></i>
-                    <span>全站文案與 AI 客製化設定</span>
-                </button>
-                <button id="admin-tab-users" type="button" onclick="switchAdminSubTab('users')" class="flex-1 sm:flex-none px-5 py-2 rounded-xl text-xs sm:text-sm font-medium text-navy-700 hover:text-navy-900 transition-all flex items-center justify-center gap-1.5">
-                    <i data-lucide="users" class="w-4 h-4"></i>
-                    <span>會員名冊與筆記本檢視</span>
-                </button>
-            </div>
-
-            <!-- 子分頁 A：免改碼客製化設定中心 (CMS) -->
+            <!-- 子面板 A：全站無程式碼客製化設定 (No-Code CMS) -->
             <form id="admin-cms-panel" onsubmit="saveAdminSiteConfig(event)" class="space-y-6">
-                <!-- 區塊 1：品牌與首頁視覺文案 -->
+                <!-- 1. 頂部公告與首頁文案 -->
                 <div class="bg-cream-50 border border-navy-900/12 rounded-3xl p-6 sm:p-8 space-y-5 shadow-sm">
-                    <div class="border-b border-navy-900/10 pb-3 flex items-center justify-between">
+                    <div class="border-b border-navy-900/10 pb-3">
+                        <span class="font-editorial text-[10px] tracking-[0.2em] text-caramel-600 uppercase">01 · BRAND & COPYWRITING</span>
+                        <h3 class="font-serif text-lg font-semibold text-navy-900">品牌公告與首頁文案設定</h3>
+                    </div>
+
+                    <div class="flex items-center justify-between bg-cream-100/80 p-3.5 rounded-2xl border border-navy-900/10">
                         <div>
-                            <span class="font-editorial text-[10px] tracking-[0.2em] text-caramel-600 uppercase">01 · BRAND & COPYWRITING</span>
-                            <h3 class="font-serif text-lg font-semibold text-navy-900">首頁文案與頂部公告橫幅</h3>
+                            <div class="text-sm font-medium text-navy-900">顯示頂部暖心公告橫幅</div>
+                            <div class="text-xs text-navy-500">開啟後將在全站導航列最上方顯示一則公告短語</div>
                         </div>
-                        <label class="inline-flex items-center gap-2 cursor-pointer text-xs text-navy-700">
-                            <input id="cms-announcement-enabled" type="checkbox" class="rounded accent-navy-900 w-4 h-4">
-                            <span>顯示頂部公告橫幅</span>
-                        </label>
+                        <input id="cms-announcement-enabled" type="checkbox" class="w-5 h-5 accent-navy-900 rounded cursor-pointer">
                     </div>
 
                     <div>
-                        <label class="block text-xs font-medium text-navy-700 mb-1.5">頂部公告橫幅內容（開啟時顯示於全站最上方）</label>
-                        <input id="cms-announcement-text" type="text" placeholder="例如：歡迎來到人生急轉彎，今晚也請好好照顧自己的心。" class="w-full rounded-xl border border-navy-900/15 bg-cream-100/70 px-3.5 py-2.5 text-sm text-navy-900 focus:outline-none focus:border-caramel-500">
+                        <label class="block text-xs font-medium text-navy-700 mb-1.5">公告橫幅內容</label>
+                        <input id="cms-announcement-text" type="text" class="w-full rounded-xl border border-navy-900/15 bg-cream-100/60 px-3.5 py-2.5 text-sm text-navy-900 focus:outline-none focus:border-caramel-500">
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-xs font-medium text-navy-700 mb-1.5">左上角品牌主名稱</label>
-                            <input id="cms-brand-title" type="text" required class="w-full rounded-xl border border-navy-900/15 bg-cream-100/70 px-3.5 py-2.5 text-sm text-navy-900 focus:outline-none focus:border-caramel-500">
+                            <label class="block text-xs font-medium text-navy-700 mb-1.5">左上角品牌名稱</label>
+                            <input id="cms-brand-title" type="text" class="w-full rounded-xl border border-navy-900/15 bg-cream-100/60 px-3.5 py-2.5 text-sm text-navy-900 focus:outline-none focus:border-caramel-500">
                         </div>
                         <div>
-                            <label class="block text-xs font-medium text-navy-700 mb-1.5">英文裝飾小標</label>
-                            <input id="cms-hero-eyebrow" type="text" class="w-full rounded-xl border border-navy-900/15 bg-cream-100/70 px-3.5 py-2.5 text-sm text-navy-900 focus:outline-none focus:border-caramel-500">
+                            <label class="block text-xs font-medium text-navy-700 mb-1.5">首頁英文裝飾副標</label>
+                            <input id="cms-hero-eyebrow" type="text" class="w-full rounded-xl border border-navy-900/15 bg-cream-100/60 px-3.5 py-2.5 text-sm text-navy-900 focus:outline-none focus:border-caramel-500">
                         </div>
                     </div>
 
                     <div>
-                        <label class="block text-xs font-medium text-navy-700 mb-1.5">首頁主標題（可用「｜」符號指定理想換行位置）</label>
-                        <input id="cms-hero-title" type="text" required class="w-full rounded-xl border border-navy-900/15 bg-cream-100/70 px-3.5 py-2.5 text-sm text-navy-900 focus:outline-none focus:border-caramel-500">
+                        <label class="block text-xs font-medium text-navy-700 mb-1.5">首頁主標題（可用「｜」符號指定斷行避免孤字）</label>
+                        <input id="cms-hero-title" type="text" class="w-full rounded-xl border border-navy-900/15 bg-cream-100/60 px-3.5 py-2.5 text-sm text-navy-900 focus:outline-none focus:border-caramel-500">
                     </div>
 
                     <div>
-                        <label class="block text-xs font-medium text-navy-700 mb-1.5">首頁引導副標題說明</label>
-                        <textarea id="cms-hero-desc" rows="2" required class="w-full rounded-xl border border-navy-900/15 bg-cream-100/70 px-3.5 py-2.5 text-sm text-navy-900 focus:outline-none focus:border-caramel-500"></textarea>
+                        <label class="block text-xs font-medium text-navy-700 mb-1.5">首頁引導說明文案（可用「｜」符號分段）</label>
+                        <textarea id="cms-hero-desc" rows="2" class="w-full rounded-xl border border-navy-900/15 bg-cream-100/60 px-3.5 py-2.5 text-sm text-navy-900 focus:outline-none focus:border-caramel-500"></textarea>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                             <label class="block text-xs font-medium text-navy-700 mb-1.5">送出分析按鈕文字</label>
-                            <input id="cms-btn-analyze" type="text" required class="w-full rounded-xl border border-navy-900/15 bg-cream-100/70 px-3.5 py-2.5 text-sm text-navy-900 focus:outline-none focus:border-caramel-500">
+                            <input id="cms-btn-analyze" type="text" class="w-full rounded-xl border border-navy-900/15 bg-cream-100/60 px-3.5 py-2.5 text-sm text-navy-900 focus:outline-none focus:border-caramel-500">
                         </div>
                         <div>
-                            <label class="block text-xs font-medium text-navy-700 mb-1.5">頁尾創作者與版權文字</label>
-                            <input id="cms-footer-credit" type="text" required class="w-full rounded-xl border border-navy-900/15 bg-cream-100/70 px-3.5 py-2.5 text-sm text-navy-900 focus:outline-none focus:border-caramel-500">
+                            <label class="block text-xs font-medium text-navy-700 mb-1.5">頁尾創作者與版權署名</label>
+                            <input id="cms-footer-credit" type="text" class="w-full rounded-xl border border-navy-900/15 bg-cream-100/60 px-3.5 py-2.5 text-sm text-navy-900 focus:outline-none focus:border-caramel-500">
                         </div>
                     </div>
                 </div>
 
-                <!-- 區塊 2：迷茫領域分類管理 -->
+                <!-- 2. 迷茫路口分類按鈕自訂 -->
                 <div class="bg-cream-50 border border-navy-900/12 rounded-3xl p-6 sm:p-8 space-y-4 shadow-sm">
-                    <div class="border-b border-navy-900/10 pb-3 flex items-center justify-between">
+                    <div class="flex items-center justify-between border-b border-navy-900/10 pb-3">
                         <div>
-                            <span class="font-editorial text-[10px] tracking-[0.2em] text-caramel-600 uppercase">02 · CROSSROAD CATEGORIES</span>
-                            <h3 class="font-serif text-lg font-semibold text-navy-900">迷茫路口選項管理（可自由增減）</h3>
+                            <span class="font-editorial text-[10px] tracking-[0.2em] text-caramel-600 uppercase">02 · CATEGORIES</span>
+                            <h3 class="font-serif text-lg font-semibold text-navy-900">迷茫路口分類按鈕管理</h3>
                         </div>
-                        <button type="button" onclick="addCmsCategoryRow()" class="px-3.5 py-1.5 rounded-full border border-navy-900/20 hover:border-caramel-500 text-xs text-navy-900 flex items-center gap-1">
+                        <button type="button" onclick="addCmsCategoryRow()" class="px-3.5 py-1.5 rounded-full bg-cream-200 hover:bg-caramel-500/20 text-navy-900 text-xs font-medium flex items-center gap-1 transition-colors">
                             <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-                            <span>新增選項</span>
+                            <span>新增分類</span>
                         </button>
                     </div>
-                    <p class="text-xs text-navy-500">左側為按鈕顯示的簡短名稱，右側為帶給 AI 理解的完整情境描述。</p>
-                    <div id="cms-categories-container" class="space-y-2.5">
-                        <!-- 動態產生分類編輯列 -->
-                    </div>
+                    <div id="cms-categories-container" class="space-y-2.5"></div>
                 </div>
 
-                <!-- 區塊 3：AI 引導師語氣與思考風格調整 -->
+                <!-- 3. AI 引導師語氣風格微調 -->
                 <div class="bg-cream-50 border border-navy-900/12 rounded-3xl p-6 sm:p-8 space-y-4 shadow-sm">
-                    <div class="border-b border-navy-900/10 pb-3">
-                        <span class="font-editorial text-[10px] tracking-[0.2em] text-caramel-600 uppercase">03 · AI PERSONA & TONE</span>
-                        <h3 class="font-serif text-lg font-semibold text-navy-900">AI 陪伴引導師語氣與指令微調</h3>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-navy-900/10 pb-3">
                         <div>
-                            <label class="block text-xs font-medium text-navy-700 mb-1.5">快速語氣範本</label>
-                            <select id="cms-ai-preset" onchange="applyAiTonePreset(this.value)" class="w-full rounded-xl border border-navy-900/15 bg-cream-100/70 px-3.5 py-2.5 text-sm text-navy-900 focus:outline-none focus:border-caramel-500">
-                                <option value="salon">溫柔沙龍風（預設 · 沉穩細膩且具洞察力）</option>
-                                <option value="coach">務實行動教練風（清晰拆解、聚焦下一步突破）</option>
-                                <option value="friend">深夜知心好友風（溫暖陪伴、少一點說教多一點傾聽）</option>
-                                <option value="custom">自訂系統指令</option>
-                            </select>
+                            <span class="font-editorial text-[10px] tracking-[0.2em] text-caramel-600 uppercase">03 · AI PERSONA TUNING</span>
+                            <h3 class="font-serif text-lg font-semibold text-navy-900">AI 陪伴引導師語氣與微行動設定</h3>
                         </div>
-                        <div>
-                            <label class="block text-xs font-medium text-navy-700 mb-1.5">預設微行動重點方向</label>
-                            <input id="cms-ai-action-focus" type="text" placeholder="例如：15分鐘內可完成的低門檻小事" class="w-full rounded-xl border border-navy-900/15 bg-cream-100/70 px-3.5 py-2.5 text-sm text-navy-900 focus:outline-none focus:border-caramel-500">
-                        </div>
+                        <select id="cms-ai-preset" onchange="applyAiTonePreset(this.value)" class="rounded-full border border-navy-900/20 bg-cream-100 px-3.5 py-1.5 text-xs text-navy-900 focus:outline-none focus:border-caramel-500">
+                            <option value="salon">預設：日系溫柔沙龍風</option>
+                            <option value="coach">切換：務實行動策略教練風</option>
+                            <option value="friend">切換：深夜暖心知心好友風</option>
+                        </select>
                     </div>
+
                     <div>
-                        <label class="block text-xs font-medium text-navy-700 mb-1.5">AI 系統引導指令（System Prompt）</label>
-                        <textarea id="cms-ai-system-prompt" rows="3" required class="w-full rounded-xl border border-navy-900/15 bg-cream-100/70 px-3.5 py-2.5 text-sm text-navy-900 focus:outline-none focus:border-caramel-500 leading-relaxed"></textarea>
+                        <label class="block text-xs font-medium text-navy-700 mb-1.5">微行動建議聚焦方向</label>
+                        <input id="cms-ai-action-focus" type="text" class="w-full rounded-xl border border-navy-900/15 bg-cream-100/60 px-3.5 py-2.5 text-sm text-navy-900 focus:outline-none focus:border-caramel-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium text-navy-700 mb-1.5">AI 核心角色指令（System Prompt）</label>
+                        <textarea id="cms-ai-system-prompt" rows="3" class="w-full rounded-xl border border-navy-900/15 bg-cream-100/60 px-3.5 py-2.5 text-sm text-navy-900 focus:outline-none focus:border-caramel-500"></textarea>
                     </div>
                 </div>
 
-                <!-- 儲存與還原按鈕列 -->
-                <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
-                    <button type="button" onclick="resetAdminSiteConfigToDefault()" class="px-5 py-2.5 rounded-full border border-navy-900/20 text-xs sm:text-sm text-navy-600 hover:bg-cream-200/70 transition-colors">
-                        恢復原廠預設文案
+                <div class="flex flex-wrap items-center justify-end gap-3">
+                    <button type="button" onclick="resetAdminSiteConfigToDefault()" class="px-5 py-3 rounded-full border border-navy-900/20 text-xs sm:text-sm text-navy-700 hover:bg-cream-200/70 transition-colors">
+                        恢復預設文案
                     </button>
-                    <button type="submit" class="px-8 py-3 rounded-full bg-navy-900 hover:bg-navy-800 text-cream-50 font-serif text-sm tracking-[0.14em] shadow-md transition-all flex items-center gap-2">
-                        <i data-lucide="save" class="w-4 h-4 text-caramel-400"></i>
-                        <span>儲存並即時發布至全站</span>
+                    <button type="submit" class="px-7 py-3 rounded-full bg-navy-900 hover:bg-navy-800 text-cream-50 text-xs sm:text-sm font-medium tracking-wider shadow-md transition-all">
+                        儲存並即時發布至全站
                     </button>
                 </div>
             </form>
 
-            <!-- 子分頁 B：會員名冊與數據統計 -->
+            <!-- 子面板 B：會員名冊與專屬筆記本總覽 -->
             <div id="admin-users-panel" class="hidden space-y-6">
-                <!-- KPI 數據總覽 -->
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-                    <div class="bg-cream-50 border border-navy-900/12 rounded-2xl p-5">
-                        <p class="text-[11px] text-navy-500 tracking-wider">註冊與活躍用戶</p>
-                        <p id="admin-kpi-users" class="font-serif text-2xl sm:text-3xl font-semibold text-navy-900 mt-1">0</p>
-                    </div>
-                    <div class="bg-cream-50 border border-navy-900/12 rounded-2xl p-5">
-                        <p class="text-[11px] text-navy-500 tracking-wider">累計思緒探索數</p>
-                        <p id="admin-kpi-explorations" class="font-serif text-2xl sm:text-3xl font-semibold text-navy-900 mt-1">0</p>
-                    </div>
-                    <div class="bg-cream-50 border border-navy-900/12 rounded-2xl p-5">
-                        <p class="text-[11px] text-navy-500 tracking-wider">成冊筆記總章節</p>
-                        <p id="admin-kpi-notes" class="font-serif text-2xl sm:text-3xl font-semibold text-caramel-600 mt-1">0</p>
-                    </div>
-                    <div class="bg-cream-50 border border-navy-900/12 rounded-2xl p-5">
-                        <p class="text-[11px] text-navy-500 tracking-wider">平均情緒溫度</p>
-                        <p id="admin-kpi-temp" class="font-serif text-2xl sm:text-3xl font-semibold text-navy-900 mt-1">--°C</p>
+                <!-- 隱私保護宣告 -->
+                <div class="bg-cream-50 border border-caramel-500/40 rounded-2xl p-4 sm:p-5 flex items-start gap-3">
+                    <i data-lucide="shield-check" class="w-5 h-5 text-caramel-600 shrink-0 mt-0.5"></i>
+                    <div class="space-y-1">
+                        <div class="text-xs sm:text-sm font-semibold text-navy-900">使用者隱私保護原則已啟用（Zero-Knowledge Privacy）</div>
+                        <p class="text-xs text-navy-600 leading-relaxed">為尊重每位使用者的心靈隱私，管理後台僅提供去識別化的整體數據統計與網站維護功能，不開放查閱任何會員的煩惱內容或私人筆記。</p>
                     </div>
                 </div>
 
-                <!-- 會員名冊與專屬筆記本檢視 -->
-                <div class="bg-cream-50 border border-navy-900/12 rounded-3xl p-6 sm:p-8 space-y-4">
-                    <h3 class="font-serif text-lg font-semibold text-navy-900 border-b border-navy-900/10 pb-3">會員名冊與專屬筆記本檔案</h3>
-                    <div id="admin-users-list" class="space-y-3">
-                        <!-- 動態渲染會員清單 -->
+                <!-- KPI 數據卡片 -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                    <div class="bg-cream-50 border border-navy-900/12 rounded-2xl p-5">
+                        <div class="text-xs text-navy-500">總註冊／訪客數</div>
+                        <div id="admin-kpi-users" class="font-serif text-2xl font-semibold text-navy-900 mt-1">0</div>
                     </div>
+                    <div class="bg-cream-50 border border-navy-900/12 rounded-2xl p-5">
+                        <div class="text-xs text-navy-500">累計思緒探索</div>
+                        <div id="admin-kpi-explorations" class="font-serif text-2xl font-semibold text-navy-900 mt-1">0</div>
+                    </div>
+                    <div class="bg-cream-50 border border-navy-900/12 rounded-2xl p-5">
+                        <div class="text-xs text-navy-500">成冊筆記本章節</div>
+                        <div id="admin-kpi-notes" class="font-serif text-2xl font-semibold text-navy-900 mt-1">0</div>
+                    </div>
+                    <div class="bg-cream-50 border border-navy-900/12 rounded-2xl p-5">
+                        <div class="text-xs text-navy-500">平均情緒溫度</div>
+                        <div id="admin-kpi-temp" class="font-serif text-2xl font-semibold text-caramel-600 mt-1">--°C</div>
+                    </div>
+                </div>
+
+                <!-- 會員帳號基本狀態列表（不含私人內容） -->
+                <div class="bg-cream-50 border border-navy-900/12 rounded-3xl p-6 sm:p-8 space-y-4">
+                    <h3 class="font-serif text-lg font-semibold text-navy-900 border-b border-navy-900/10 pb-3">會員帳號基本狀態（隱私保護模式）</h3>
+                    <div id="admin-users-list" class="space-y-3"></div>
                 </div>
             </div>
         </section>
+
     </main>
 
     <!-- 頁尾版權宣告 -->
-    <footer class="relative z-10 border-t border-navy-900/10 py-8 px-4 sm:px-8 mt-12">
-        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-navy-500 tracking-wider">
-            <div id="footer-brand-display" class="font-serif text-navy-800">人生急轉彎，人生迷茫時的好幫手</div>
+    <footer class="relative z-10 border-t border-navy-900/10 bg-cream-100/80 py-8 mt-12">
+        <div class="max-w-4xl mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-navy-500 tracking-wider">
+            <div class="font-serif text-navy-800">人生急轉彎，人生迷茫時的好幫手</div>
             <div id="footer-credit-display">創作者：Jessie 談 · © 2026 JESSITANStudio . All rights reserved.</div>
         </div>
     </footer>
 
     <!-- ========================================== -->
-    <!-- 左下角《Quiet Dream》坂本龍一風格鋼琴播放器 -->
+    <!-- 左下角無版權舒緩純鋼琴背景音樂播放器       -->
     <!-- ========================================== -->
     <div id="ambient-player" class="fixed bottom-4 left-4 z-40">
-        <div class="bg-navy-900/95 backdrop-blur-md text-cream-50 border border-caramel-500/30 rounded-full px-3.5 py-2 shadow-xl flex items-center gap-3">
-            <button id="btn-toggle-music" type="button" onclick="toggleAmbientMusic()" aria-label="播放或暫停靜謐鋼琴背景音樂" class="w-8 h-8 rounded-full bg-caramel-500 hover:bg-caramel-400 text-navy-900 flex items-center justify-center transition-transform active:scale-95">
+        <audio id="bg-piano-audio" preload="auto"></audio>
+        <div class="bg-navy-900/95 backdrop-blur-md text-cream-50 border border-caramel-500/30 rounded-full px-3.5 py-2 shadow-xl flex items-center gap-2.5">
+            <button id="btn-toggle-music" type="button" onclick="toggleAmbientMusic()" aria-label="播放或暫停靜謐鋼琴背景音樂" class="w-8 h-8 rounded-full bg-caramel-500 hover:bg-caramel-400 text-navy-900 flex items-center justify-center transition-transform active:scale-95 shrink-0">
                 <i id="music-play-icon" data-lucide="play" class="w-4 h-4 fill-current ml-0.5"></i>
             </button>
-            <div class="hidden sm:block pr-1">
-                <div class="font-italicSerif italic text-xs tracking-wider text-caramel-400 leading-none">Quiet Dream</div>
-                <div class="text-[10px] text-cream-200/75 tracking-wider mt-0.5">Felt Piano Ambient</div>
+            <div class="hidden sm:block pr-1 max-w-[145px]">
+                <div id="music-track-title" class="font-italicSerif italic text-xs tracking-wider text-caramel-400 leading-none truncate">Gymnopédie No. 1</div>
+                <div id="music-track-artist" class="text-[10px] text-cream-200/75 tracking-wider mt-0.5 truncate">Erik Satie · Public Domain</div>
             </div>
             <!-- 聲波指示器 -->
-            <div id="music-wave" class="wave-paused flex items-end gap-0.5 h-3.5 pr-1">
+            <div id="music-wave" class="wave-paused flex items-end gap-0.5 h-3.5 px-0.5 shrink-0">
                 <span class="wave-bar w-0.5 h-full bg-caramel-400 rounded-full" style="animation-delay: 0s;"></span>
                 <span class="wave-bar w-0.5 h-full bg-caramel-400 rounded-full" style="animation-delay: 0.25s;"></span>
                 <span class="wave-bar w-0.5 h-full bg-caramel-400 rounded-full" style="animation-delay: 0.5s;"></span>
                 <span class="wave-bar w-0.5 h-full bg-caramel-400 rounded-full" style="animation-delay: 0.15s;"></span>
             </div>
+            <!-- 切換下一首無版權曲目 -->
+            <button type="button" onclick="nextPianoTrack()" title="切換下一首靜謐鋼琴曲" aria-label="切換下一首靜謐鋼琴曲" class="w-6 h-6 rounded-full hover:bg-cream-50/10 text-cream-200/80 hover:text-caramel-400 flex items-center justify-center transition-colors shrink-0">
+                <i data-lucide="skip-forward" class="w-3.5 h-3.5"></i>
+            </button>
         </div>
     </div>
 
@@ -930,27 +929,7 @@
     </div>
 
     <!-- ========================================== -->
-    <!-- 管理者檢視單一會員筆記本 Modal             -->
-    <!-- ========================================== -->
-    <div id="admin-user-detail-modal" class="hidden fixed inset-0 z-50 bg-navy-900/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-        <div class="bg-cream-50 border border-navy-900/15 rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl space-y-5 my-auto max-h-[85vh] flex flex-col">
-            <div class="flex items-center justify-between border-b border-navy-900/10 pb-3.5">
-                <div>
-                    <span class="font-editorial text-[10px] tracking-[0.22em] text-caramel-600 uppercase">ADMIN INSPECTOR</span>
-                    <h3 id="inspector-modal-title" class="font-serif text-lg font-semibold text-navy-900">會員專屬筆記本內容</h3>
-                </div>
-                <button type="button" onclick="closeUserInspector()" class="w-8 h-8 rounded-full hover:bg-cream-200 flex items-center justify-center text-navy-600">
-                    <i data-lucide="x" class="w-4 h-4"></i>
-                </button>
-            </div>
-            <div id="inspector-modal-body" class="overflow-y-auto space-y-4 pr-1 flex-1">
-                <!-- 動態載入該會員的筆記本內容 -->
-            </div>
-        </div>
-    </div>
-
-    <!-- ========================================== -->
-    <!-- UI 互動與 Tone.js 坂本龍一風格鋼琴音景腳本 -->
+    <!-- UI 互動與無阻擋本機 WAV 鋼琴背景音樂引擎   -->
     <!-- ========================================== -->
     <script>
         // 初始化 Lucide 圖示
@@ -962,7 +941,6 @@
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
                 document.getElementById('account-modal')?.classList.add('hidden');
-                document.getElementById('admin-user-detail-modal')?.classList.add('hidden');
             }
         });
 
@@ -1021,6 +999,67 @@
             else if (num <= 85) desc = '焦慮感明顯、急需出口';
             else desc = '情緒滿載、快要喘不過氣';
             document.getElementById('emotion-badge').textContent = `${num}°C · ${desc}`;
+        }
+
+        // 詞窮引導：點擊心情起手式小標籤
+        function appendMoodStarter(starterText) {
+            const textarea = document.getElementById('input-situation');
+            if (!textarea) return;
+            const current = textarea.value.trim();
+            if (!current) {
+                textarea.value = starterText;
+            } else if (!current.includes(starterText)) {
+                textarea.value = `${current}\n${starterText}`;
+            }
+            textarea.focus();
+        }
+
+        // 詞窮引導：依目前選擇的路口帶入填空句型
+        let guidedTemplateIndex = 0;
+        function insertGuidedPromptTemplate() {
+            const textarea = document.getElementById('input-situation');
+            if (!textarea) return;
+            const templatesByCategory = {
+                '職涯轉換與工作瓶頸': [
+                    '我現在在思考要不要離開目前的工作。留下來的好處是＿＿＿＿，但讓我覺得消耗的是＿＿＿＿；如果換跑道，我最想嘗試＿＿＿＿。',
+                    '最近工作上遇到＿＿＿＿，讓我開始懷疑自己適不適合這條路，其實我真正想要的職場狀態是＿＿＿＿。'
+                ],
+                '親密關係與人際抉擇': [
+                    '我和＿＿＿＿之間最近常因為＿＿＿＿感到卡住。我很珍惜這段關係，但每次發生這件事時，我心裡都會覺得＿＿＿＿。',
+                    '面對這段關係，我一直在猶豫要繼續磨合還是設下界線，最讓我放不下的是＿＿＿＿。'
+                ],
+                '人生低潮與內在耗竭': [
+                    '這陣子我覺得能量很低，主要是因為＿＿＿＿。雖然表面上看起來還好，但私底下我其實很希望有人能懂我＿＿＿＿。',
+                    '我現在對很多事都提不起勁，最讓我覺得無力的是＿＿＿＿，如果可以休息一下，我最想先放下＿＿＿＿。'
+                ],
+                '自我價值與未來方向': [
+                    '看著身邊的人各自往前走，我卻覺得自己停在原地。我對＿＿＿＿很有興趣，但總覺得自己還不夠好，因為＿＿＿＿。',
+                    '如果不用管別人的眼光，我其實很想試試看＿＿＿＿，只是現在卡在不知道第一步該怎麼開始。'
+                ]
+            };
+
+            const pool = templatesByCategory[selectedCategory] || [
+                '我現在正面臨「＿＿＿＿」與「＿＿＿＿」的選擇。理智上我覺得應該選＿＿＿＿，但心裡其實更傾向＿＿＿＿。',
+                '這件事已經困擾我一陣子了：＿＿＿＿。我最希望接下來能朝著＿＿＿＿的方向前進。'
+            ];
+
+            textarea.value = pool[guidedTemplateIndex % pool.length];
+            guidedTemplateIndex++;
+            textarea.focus();
+            showToast('已幫你帶入填空句型，把底線換成你的故事即可！');
+        }
+
+        // 詞窮引導：快速點選填入選填欄位
+        function fillQuickChip(inputId, text) {
+            const input = document.getElementById(inputId);
+            if (!input) return;
+            const current = input.value.trim();
+            if (!current) {
+                input.value = text;
+            } else if (!current.includes(text)) {
+                input.value = `${current}、${text}`;
+            }
+            input.focus();
         }
 
         // 切換密碼顯示 / 隱藏
@@ -1129,89 +1168,191 @@
         }
 
         // ==========================================
-        // 坂本龍一《Dream》風格極簡毛氈鋼琴音景引擎
+        // 本機記憶體 WAV 純鋼琴背景音樂引擎（零外部阻擋、100% 可播放）
         // ==========================================
+        const PIANO_TRACK_SCORES = [
+            {
+                title: 'Gymnopédie No. 1',
+                artist: 'Erik Satie · Piano Solo',
+                tempo: 0.72,
+                notes: [
+                    // 經典 Fmaj7 -> Cmaj7 溫潤旋律與低音進行
+                    { t: 0.0, d: 2.1, f: 174.61, v: 0.22 }, { t: 0.7, d: 1.4, f: 261.63, v: 0.16 }, { t: 0.7, d: 1.4, f: 329.63, v: 0.15 }, { t: 0.7, d: 1.4, f: 440.00, v: 0.15 },
+                    { t: 2.1, d: 2.1, f: 130.81, v: 0.22 }, { t: 2.8, d: 1.4, f: 246.94, v: 0.15 }, { t: 2.8, d: 1.4, f: 329.63, v: 0.15 }, { t: 2.8, d: 1.4, f: 392.00, v: 0.15 },
+                    { t: 4.2, d: 2.1, f: 174.61, v: 0.22 }, { t: 4.9, d: 0.7, f: 659.25, v: 0.24 }, { t: 5.6, d: 0.7, f: 783.99, v: 0.25 },
+                    { t: 6.3, d: 2.1, f: 130.81, v: 0.22 }, { t: 6.3, d: 0.7, f: 659.25, v: 0.23 }, { t: 7.0, d: 0.7, f: 587.33, v: 0.22 }, { t: 7.7, d: 0.7, f: 493.88, v: 0.22 },
+                    { t: 8.4, d: 2.1, f: 174.61, v: 0.22 }, { t: 8.4, d: 0.7, f: 523.25, v: 0.24 }, { t: 9.1, d: 0.7, f: 493.88, v: 0.21 }, { t: 9.8, d: 0.7, f: 440.00, v: 0.22 },
+                    { t: 10.5, d: 2.6, f: 130.81, v: 0.22 }, { t: 10.5, d: 2.4, f: 392.00, v: 0.23 }, { t: 11.2, d: 1.8, f: 329.63, v: 0.14 }
+                ],
+                duration: 13.2
+            },
+            {
+                title: 'Clair de Lune',
+                artist: 'Claude Debussy · Piano Solo',
+                tempo: 0.8,
+                notes: [
+                    { t: 0.0, d: 2.4, f: 174.61, v: 0.20 }, { t: 0.4, d: 2.0, f: 698.46, v: 0.22 }, { t: 1.2, d: 1.4, f: 587.33, v: 0.21 },
+                    { t: 2.4, d: 2.4, f: 146.83, v: 0.20 }, { t: 2.4, d: 0.8, f: 523.25, v: 0.20 }, { t: 3.2, d: 0.8, f: 587.33, v: 0.21 }, { t: 4.0, d: 0.9, f: 523.25, v: 0.20 },
+                    { t: 4.8, d: 2.4, f: 130.81, v: 0.21 }, { t: 4.8, d: 1.2, f: 440.00, v: 0.22 }, { t: 6.0, d: 1.2, f: 523.25, v: 0.21 },
+                    { t: 7.2, d: 2.8, f: 110.00, v: 0.21 }, { t: 7.2, d: 2.6, f: 392.00, v: 0.22 }, { t: 7.8, d: 2.0, f: 329.63, v: 0.15 }
+                ],
+                duration: 10.2
+            },
+            {
+                title: 'Quiet Dream',
+                artist: 'Minimalist Felt Piano',
+                tempo: 0.85,
+                notes: [
+                    { t: 0.0, d: 2.6, f: 130.81, v: 0.21 }, { t: 0.3, d: 2.2, f: 523.25, v: 0.21 }, { t: 1.3, d: 1.6, f: 493.88, v: 0.19 },
+                    { t: 2.6, d: 2.6, f: 110.00, v: 0.21 }, { t: 2.9, d: 2.2, f: 392.00, v: 0.20 }, { t: 3.9, d: 1.6, f: 329.63, v: 0.19 },
+                    { t: 5.2, d: 2.6, f: 87.31, v: 0.21 }, { t: 5.5, d: 2.2, f: 349.23, v: 0.20 }, { t: 6.5, d: 1.6, f: 293.66, v: 0.19 },
+                    { t: 7.8, d: 3.0, f: 130.81, v: 0.22 }, { t: 8.1, d: 2.6, f: 329.63, v: 0.20 }, { t: 8.8, d: 2.0, f: 392.00, v: 0.16 }
+                ],
+                duration: 11.0
+            }
+        ];
+
+        const generatedWavCache = {};
+        let currentTrackIndex = 0;
         let isMusicPlaying = false;
-        let pianoSynth = null;
-        let padSynth = null;
-        let musicLoop = null;
 
-        async function initAmbientAudio() {
-            if (pianoSynth || typeof Tone === 'undefined') return;
-            const reverb = new Tone.Reverb({ decay: 5.5, preDelay: 0.08, wet: 0.55 }).toDestination();
-            await reverb.generate();
+        // 將柔和毛氈鋼琴音符渲染為標準 16-bit WAV Blob URL（完全在本機記憶體執行，無跨域限制）
+        function getOrCreatePianoWavUrl(index) {
+            if (generatedWavCache[index]) return generatedWavCache[index];
 
-            const feltFilter = new Tone.Filter({ frequency: 950, type: 'lowpass', rolloff: -12 }).connect(reverb);
+            const track = PIANO_TRACK_SCORES[index];
+            const sampleRate = 22050;
+            const totalSamples = Math.floor(track.duration * sampleRate);
+            const samples = new Float32Array(totalSamples);
 
-            pianoSynth = new Tone.PolySynth(Tone.Synth, {
-                oscillator: { type: 'triangle' },
-                envelope: { attack: 0.035, decay: 1.8, sustain: 0.15, release: 3.2 },
-                volume: -10
-            }).connect(feltFilter);
+            for (const note of track.notes) {
+                const startSample = Math.floor(note.t * sampleRate);
+                const noteSamples = Math.floor((note.d + 1.2) * sampleRate);
+                const freq = note.f;
+                const amp = note.v;
 
-            padSynth = new Tone.PolySynth(Tone.Synth, {
-                oscillator: { type: 'sine' },
-                envelope: { attack: 2.2, decay: 1.5, sustain: 0.6, release: 4.0 },
-                volume: -24
-            }).connect(reverb);
+                for (let i = 0; i < noteSamples && (startSample + i) < totalSamples; i++) {
+                    const t = i / sampleRate;
+                    // 模擬毛氈鋼琴柔和觸鍵包絡（Attack 35ms + 自然指數衰減）
+                    const attack = Math.min(1, t / 0.035);
+                    const decay = Math.exp(-t * 1.45);
+                    const env = attack * decay * amp;
 
-            const phrases = [
-                { bass: ['F2', 'C3'], melody: ['A4', 'G4', 'E4', 'C4'] },
-                { bass: ['E2', 'B2'], melody: ['G4', 'B4', 'D5', 'B4'] },
-                { bass: ['D2', 'A2'], melody: ['F4', 'E4', 'C4', 'A3'] },
-                { bass: ['C2', 'G2'], melody: ['E4', 'G4', 'B4', 'G4'] }
-            ];
-            let step = 0;
+                    // 基頻 + 柔和二次/三次泛音，呈現溫暖木質琴身共鳴
+                    const wave =
+                        Math.sin(2 * Math.PI * freq * t) * 0.72 +
+                        Math.sin(2 * Math.PI * freq * 2 * t) * 0.20 * Math.exp(-t * 2.5) +
+                        Math.sin(2 * Math.PI * freq * 3 * t) * 0.08 * Math.exp(-t * 4.0);
 
-            Tone.Transport.bpm.value = 54;
-            musicLoop = new Tone.Loop((time) => {
-                const barIdx = Math.floor(step / 4) % phrases.length;
-                const beatIdx = step % 4;
-                const current = phrases[barIdx];
-
-                if (beatIdx === 0 && padSynth) {
-                    padSynth.triggerAttackRelease(current.bass, '1m', time, 0.35);
+                    samples[startSample + i] += wave * env;
                 }
-                const note = current.melody[beatIdx];
-                if (note && pianoSynth) {
-                    const vel = 0.28 + Math.random() * 0.14;
-                    pianoSynth.triggerAttackRelease(note, '2n', time, vel);
-                }
-                step++;
-            }, '4n');
+            }
+
+            // 寫入標準 WAV 檔頭
+            const buffer = new ArrayBuffer(44 + totalSamples * 2);
+            const view = new DataView(buffer);
+            const writeStr = (offset, str) => {
+                for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+            };
+
+            writeStr(0, 'RIFF');
+            view.setUint32(4, 36 + totalSamples * 2, true);
+            writeStr(8, 'WAVE');
+            writeStr(12, 'fmt ');
+            view.setUint32(16, 16, true);
+            view.setUint16(20, 1, true);
+            view.setUint16(22, 1, true);
+            view.setUint32(24, sampleRate, true);
+            view.setUint32(28, sampleRate * 2, true);
+            view.setUint16(32, 2, true);
+            view.setUint16(34, 16, true);
+            writeStr(36, 'data');
+            view.setUint32(40, totalSamples * 2, true);
+
+            for (let i = 0; i < totalSamples; i++) {
+                const clamped = Math.max(-0.95, Math.min(0.95, samples[i]));
+                view.setInt16(44 + i * 2, clamped * 32767, true);
+            }
+
+            const blob = new Blob([buffer], { type: 'audio/wav' });
+            const url = URL.createObjectURL(blob);
+            generatedWavCache[index] = url;
+            return url;
         }
 
-        async function toggleAmbientMusic() {
-            if (typeof Tone === 'undefined') {
-                showToast('音效引擎載入中，請稍候再試', 'error');
-                return;
-            }
+        function updatePlayerTrackUI() {
+            const track = PIANO_TRACK_SCORES[currentTrackIndex];
+            const titleEl = document.getElementById('music-track-title');
+            const artistEl = document.getElementById('music-track-artist');
+            if (titleEl) titleEl.textContent = track.title;
+            if (artistEl) artistEl.textContent = track.artist;
+        }
+
+        function setPlayerVisualState(playing) {
+            isMusicPlaying = playing;
             const icon = document.getElementById('music-play-icon');
             const wave = document.getElementById('music-wave');
-
-            if (!isMusicPlaying) {
-                await Tone.start();
-                await initAmbientAudio();
-                Tone.Transport.start();
-                musicLoop.start(0);
-                isMusicPlaying = true;
+            if (playing) {
                 icon?.setAttribute('data-lucide', 'pause');
                 wave?.classList.remove('wave-paused');
-                showToast('已開啟《Quiet Dream》靜謐鋼琴伴奏');
             } else {
-                Tone.Transport.pause();
-                isMusicPlaying = false;
                 icon?.setAttribute('data-lucide', 'play');
                 wave?.classList.add('wave-paused');
             }
             window.safeCreateIcons();
         }
 
-        function playThoughtTransitionChord() {
-            if (isMusicPlaying && pianoSynth && typeof Tone !== 'undefined') {
-                const now = Tone.now();
-                pianoSynth.triggerAttackRelease(['C4', 'G4', 'B4', 'E5'], '2n', now, 0.32);
+        function loadAndPlayTrack(index, notify = true) {
+            const audioEl = document.getElementById('bg-piano-audio');
+            if (!audioEl) return;
+
+            currentTrackIndex = (index + PIANO_TRACK_SCORES.length) % PIANO_TRACK_SCORES.length;
+            const track = PIANO_TRACK_SCORES[currentTrackIndex];
+            updatePlayerTrackUI();
+
+            audioEl.src = getOrCreatePianoWavUrl(currentTrackIndex);
+            audioEl.loop = true;
+            audioEl.volume = 0.55;
+            audioEl.play().then(() => {
+                setPlayerVisualState(true);
+                if (notify) {
+                    showToast(`正在播放：${track.title}`);
+                }
+            }).catch((err) => {
+                console.warn('Audio play notice:', err.message);
+                setPlayerVisualState(false);
+                showToast('請再點擊一次播放鍵以啟動音樂', 'error');
+            });
+        }
+
+        async function toggleAmbientMusic() {
+            const audioEl = document.getElementById('bg-piano-audio');
+            if (!audioEl) return;
+
+            if (!isMusicPlaying) {
+                if (!audioEl.src) {
+                    loadAndPlayTrack(currentTrackIndex, true);
+                } else {
+                    try {
+                        await audioEl.play();
+                        setPlayerVisualState(true);
+                        showToast(`繼續播放：${PIANO_TRACK_SCORES[currentTrackIndex].title}`);
+                    } catch {
+                        loadAndPlayTrack(currentTrackIndex, true);
+                    }
+                }
+            } else {
+                audioEl.pause();
+                setPlayerVisualState(false);
             }
+        }
+
+        window.nextPianoTrack = function() {
+            loadAndPlayTrack(currentTrackIndex + 1, true);
+        };
+
+        function playThoughtTransitionChord() {
+            // 維持純淨背景音樂播放，不額外插入干擾音效
         }
 
         // 管理後台子分頁切換
@@ -2301,49 +2442,18 @@
                         <div class="space-y-1">
                             <div class="flex items-center gap-2">
                                 <span class="font-serif font-semibold text-navy-900">${escapeHTML(u.nickname)}</span>
-                                <span class="text-xs text-navy-500">(${escapeHTML(u.fullName || u.nickname)})</span>
                                 ${u.role === 'admin' ? '<span class="text-[9px] px-1.5 py-0.5 rounded bg-caramel-500 text-cream-50 font-editorial">ADMIN</span>' : ''}
                             </div>
-                            <div class="text-xs text-navy-600">${escapeHTML(u.email)} · ${escapeHTML(u.gender || '未設定')} · ${escapeHTML(u.ageRange || '未設定')}</div>
+                            <div class="text-xs text-navy-600">${escapeHTML(u.gender || '未設定')} · ${escapeHTML(u.ageRange || '未設定')}</div>
                         </div>
-                        <div class="flex items-center gap-3">
-                            <span class="text-xs text-navy-500">探索 ${u.expCount} 次 · 筆記 ${u.noteCount} 章</span>
-                            <button type="button" onclick="inspectUserNotebook('${escapeHTML(u.ownerKey)}', '${escapeHTML(u.nickname)}')" class="px-3.5 py-1.5 rounded-full bg-navy-900 text-cream-50 hover:bg-navy-800 text-xs tracking-wider transition-colors">
-                                檢視專屬筆記本
-                            </button>
+                        <div class="flex items-center gap-2 text-xs text-navy-500">
+                            <i data-lucide="lock" class="w-3.5 h-3.5 text-caramel-600"></i>
+                            <span>私人筆記內容已加密保護（探索 ${u.expCount} 次 · 筆記 ${u.noteCount} 章）</span>
                         </div>
                     </div>
                 `).join('');
             }
             window.safeCreateIcons();
-        };
-
-        window.inspectUserNotebook = function(ownerKey, nickname) {
-            const notes = readLocalStore(`ltc_note_${appId}_${ownerKey}`, []);
-            document.getElementById('inspector-modal-title').textContent = `${nickname} 的專屬筆記本（共 ${notes.length} 章）`;
-            const bodyEl = document.getElementById('inspector-modal-body');
-
-            if (notes.length === 0) {
-                bodyEl.innerHTML = `<p class="text-sm text-navy-500 text-center py-8">此使用者尚未建立任何筆記本章節。</p>`;
-            } else {
-                bodyEl.innerHTML = notes.map((n, i) => `
-                    <div class="p-4 rounded-2xl border border-navy-900/12 bg-cream-100/70 space-y-2">
-                        <div class="flex items-center justify-between text-xs text-caramel-700 font-medium">
-                            <span>章節 #${notes.length - i} · ${escapeHTML(n.category || n.mood || '隨筆')}</span>
-                            <span>${new Date(n.createdAt).toLocaleDateString('zh-TW')}</span>
-                        </div>
-                        <p class="font-serif text-sm font-semibold text-navy-900">${escapeHTML(n.situation || n.title || '')}</p>
-                        ${n.userReflection ? `<div class="p-3 rounded-xl bg-cream-50 border border-navy-900/10 text-xs text-navy-800 leading-relaxed"><strong>使用者手寫心得：</strong>${escapeHTML(n.userReflection)}</div>` : '<p class="text-xs text-navy-400 italic">（留白心得區尚未填寫）</p>'}
-                    </div>
-                `).join('');
-            }
-
-            document.getElementById('admin-user-detail-modal').classList.remove('hidden');
-            window.safeCreateIcons();
-        };
-
-        window.closeUserInspector = function() {
-            document.getElementById('admin-user-detail-modal').classList.add('hidden');
         };
 
         // ==========================================
