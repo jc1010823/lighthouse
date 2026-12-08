@@ -206,7 +206,8 @@
                     <!-- 私密會員空間狀態按鈕 -->
                     <button onclick="openAccountModal()" id="btn-account" class="pl-3.5 pr-4 py-2 rounded-full border border-navy-900/20 bg-cream-50 hover:border-navy-900 text-navy-900 text-xs font-medium tracking-wider transition flex items-center gap-2">
                         <span id="user-status-dot" class="w-1.5 h-1.5 rounded-full bg-caramel-500"></span>
-                        <span id="user-display-name" class="max-w-[85px] truncate">私密訪客</span>
+                        <span id="user-display-name" class="max-w-[95px] truncate">私密訪客</span>
+                        <span id="admin-nav-badge" class="hidden px-1.5 py-0.5 rounded bg-caramel-500 text-navy-900 font-editorial text-[9px] font-bold tracking-wider">ADMIN</span>
                     </button>
                 </nav>
 
@@ -249,41 +250,39 @@
 
         <!-- 視圖 1：結構化自我探索與 AI 分析 -->
         <section id="view-explore" class="space-y-12 fade-in">
-            
-            <!-- SOLES GAUFRETTE 風格日系雜誌風 Hero 標題區 -->
-            <div class="text-center space-y-5 max-w-2xl mx-auto pt-2">
-                <div class="inline-flex items-center gap-3 text-caramel-600">
-                    <span class="w-8 h-[1px] bg-caramel-500/60"></span>
-                    <span class="font-editorial text-xs tracking-[0.28em] uppercase font-semibold">CLARITY AT EVERY CROSSROAD</span>
-                    <span class="w-8 h-[1px] bg-caramel-500/60"></span>
+
+            <!-- Hero 標題區 (SOLES GAUFRETTE 雜誌封面級留白與防孤字排版) -->
+            <div class="text-center space-y-5 max-w-2xl mx-auto">
+                <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-caramel-500/35 bg-cream-50/80 text-caramel-700">
+                    <span class="w-1.5 h-1.5 rounded-full bg-caramel-500"></span>
+                    <span class="font-editorial text-[10px] tracking-[0.26em] uppercase font-semibold">PRIVATE SANCTUARY · CLARITY IN MOTION</span>
                 </div>
-                <h2 class="font-serif text-2xl sm:text-4xl font-bold text-navy-900 leading-[1.6] tracking-[0.08em]">
-                    <span class="inline-block">在人生的十字路口，</span><br class="hidden sm:inline">
-                    <span class="inline-block">為混亂思緒騰出呼吸的空間</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900 tracking-[0.14em] leading-snug">
+                    <span class="inline-block">在人生十字路口，</span><span class="inline-block">為混亂思緒騰出呼吸空間</span>
                 </h2>
-                <p class="font-italicSerif italic text-base sm:text-lg text-caramel-700 tracking-wider">
-                    A quiet sanctuary to untangle your thoughts and take the next gentle step.
+                <p class="font-italicSerif italic text-lg sm:text-xl text-caramel-600 tracking-wide">
+                    “Every sharp turn is a quiet invitation to rediscover your true north.”
                 </p>
-                <p class="text-xs sm:text-sm text-navy-600 leading-[2.1] font-light max-w-lg mx-auto pt-1">
-                    <span class="inline-block">無需急著做決定，這裡是你零門檻、絕對私密的輔助空間。</span><span class="inline-block">寫下眼前的困頓，讓 AI 陪你從多維度拆解盲點，</span><span class="inline-block">將焦慮轉化為溫柔且具體的微行動。</span>
+                <p class="text-xs sm:text-sm text-navy-600 font-light leading-relaxed max-w-lg mx-auto">
+                    <span class="inline-block">無需急著做出完美決定。</span><span class="inline-block">透過三步驟結構化探索與多維度視角拆解，</span><span class="inline-block">陪你把龐大的焦慮轉化為今天就能踏出的溫柔微行動。</span>
                 </p>
             </div>
 
-            <!-- 探索表單卡片 -->
-            <div id="explore-form-card" class="editorial-card rounded-2xl p-6 sm:p-11 space-y-10">
-                
-                <!-- 步驟 1：選擇迷茫領域 -->
+            <!-- 步驟表單卡片 -->
+            <div id="explore-form-card" class="editorial-card rounded-3xl p-6 sm:p-10 space-y-9">
+
+                <!-- 01. 選擇迷茫領域 -->
                 <div class="space-y-4">
-                    <div class="flex items-baseline justify-between gap-2 border-b border-cream-300 pb-3">
-                        <label class="font-serif text-base sm:text-lg font-bold text-navy-900 tracking-[0.05em] flex items-baseline gap-2.5">
-                            <span class="font-italicSerif italic text-xl text-caramel-600 font-semibold shrink-0">01.</span>
-                            <span>此刻，哪個領域讓你感到猶豫或卡關？</span>
+                    <div class="flex items-baseline justify-between border-b border-cream-300 pb-2.5">
+                        <label class="font-serif text-base sm:text-lg font-bold text-navy-900 tracking-[0.1em] flex items-center gap-2.5">
+                            <span class="font-italicSerif italic text-xl text-caramel-600 font-normal">01.</span>
+                            <span>此刻最讓你感到迷茫的領域</span>
                         </label>
-                        <span class="font-editorial text-[10px] tracking-[0.22em] uppercase text-navy-400 shrink-0">CATEGORY</span>
+                        <span class="font-editorial text-[10px] tracking-[0.22em] text-navy-400 uppercase hidden sm:inline">SELECT DOMAIN</span>
                     </div>
-                    
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5" id="category-grid">
-                        <button type="button" onclick="selectCategory('職涯轉換')" data-cat="職涯轉換" class="cat-btn p-4 rounded-xl border border-navy-900 bg-navy-900 text-cream-100 text-left transition duration-300 flex flex-col justify-between gap-3.5 shadow-sm">
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+                        <button type="button" data-cat="職涯轉換" onclick="selectCategory('職涯轉換')" class="cat-btn p-4 rounded-xl border border-navy-900 bg-navy-900 text-cream-100 text-left transition duration-300 flex flex-col justify-between gap-3.5 shadow-sm">
                             <div class="flex items-center justify-between w-full">
                                 <i data-lucide="briefcase" class="w-4 h-4 text-caramel-400"></i>
                                 <span class="font-editorial text-[9px] tracking-[0.22em] opacity-65">CAREER</span>
@@ -294,7 +293,7 @@
                             </div>
                         </button>
 
-                        <button type="button" onclick="selectCategory('關係抉擇')" data-cat="關係抉擇" class="cat-btn p-4 rounded-xl border border-cream-300 bg-cream-50/70 hover:border-navy-400 text-navy-800 text-left transition duration-300 flex flex-col justify-between gap-3.5">
+                        <button type="button" data-cat="關係抉擇" onclick="selectCategory('關係抉擇')" class="cat-btn p-4 rounded-xl border border-cream-300 bg-cream-50/70 hover:border-navy-400 text-navy-800 text-left transition duration-300 flex flex-col justify-between gap-3.5">
                             <div class="flex items-center justify-between w-full">
                                 <i data-lucide="heart-handshake" class="w-4 h-4 text-caramel-600"></i>
                                 <span class="font-editorial text-[9px] tracking-[0.22em] text-navy-400">RELATION</span>
@@ -305,7 +304,7 @@
                             </div>
                         </button>
 
-                        <button type="button" onclick="selectCategory('人生低潮')" data-cat="人生低潮" class="cat-btn p-4 rounded-xl border border-cream-300 bg-cream-50/70 hover:border-navy-400 text-navy-800 text-left transition duration-300 flex flex-col justify-between gap-3.5">
+                        <button type="button" data-cat="人生低潮" onclick="selectCategory('人生低潮')" class="cat-btn p-4 rounded-xl border border-cream-300 bg-cream-50/70 hover:border-navy-400 text-navy-800 text-left transition duration-300 flex flex-col justify-between gap-3.5">
                             <div class="flex items-center justify-between w-full">
                                 <i data-lucide="cloud-rain" class="w-4 h-4 text-caramel-600"></i>
                                 <span class="font-editorial text-[9px] tracking-[0.22em] text-navy-400">EBB TIDE</span>
@@ -316,7 +315,7 @@
                             </div>
                         </button>
 
-                        <button type="button" onclick="selectCategory('自我價值')" data-cat="自我價值" class="cat-btn p-4 rounded-xl border border-cream-300 bg-cream-50/70 hover:border-navy-400 text-navy-800 text-left transition duration-300 flex flex-col justify-between gap-3.5">
+                        <button type="button" data-cat="自我價值" onclick="selectCategory('自我價值')" class="cat-btn p-4 rounded-xl border border-cream-300 bg-cream-50/70 hover:border-navy-400 text-navy-800 text-left transition duration-300 flex flex-col justify-between gap-3.5">
                             <div class="flex items-center justify-between w-full">
                                 <i data-lucide="sparkles" class="w-4 h-4 text-caramel-600"></i>
                                 <span class="font-editorial text-[9px] tracking-[0.22em] text-navy-400">IDENTITY</span>
@@ -329,261 +328,250 @@
                     </div>
                 </div>
 
-                <!-- 步驟 2：情緒與焦慮溫度計 -->
+                <!-- 02. 情緒溫度計 -->
                 <div class="space-y-4">
-                    <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-cream-300 pb-3">
-                        <label for="anxiety-slider" class="font-serif text-base sm:text-lg font-bold text-navy-900 tracking-[0.05em] flex items-baseline gap-2.5">
-                            <span class="font-italicSerif italic text-xl text-caramel-600 font-semibold shrink-0">02.</span>
-                            <span>現在內心的焦慮與混亂濃度？</span>
+                    <div class="flex items-baseline justify-between border-b border-cream-300 pb-2.5">
+                        <label for="anxiety-slider" class="font-serif text-base sm:text-lg font-bold text-navy-900 tracking-[0.1em] flex items-center gap-2.5">
+                            <span class="font-italicSerif italic text-xl text-caramel-600 font-normal">02.</span>
+                            <span>覺察當下的情緒溫度</span>
                         </label>
-                        <span id="anxiety-label" class="text-xs font-medium px-3.5 py-1 rounded-full bg-cream-200 text-navy-900 tracking-wider">
-                            6 / 10 — 有些緊繃，需要理清頭緒
-                        </span>
+                        <span id="anxiety-label" class="text-xs font-medium text-caramel-700 bg-cream-200 px-3 py-1 rounded-full">6 / 10 — 有些緊繃，需要理清頭緒</span>
                     </div>
                     <div class="px-1 pt-2">
                         <input type="range" id="anxiety-slider" min="1" max="10" value="6" class="w-full" oninput="updateAnxietyLabel(this.value)">
-                        <div class="flex justify-between text-[11px] text-navy-400 mt-2 font-light tracking-wider">
-                            <span>01 平靜微思</span>
-                            <span>05 猶豫不決</span>
-                            <span>10 瀕臨淹沒</span>
+                        <div class="flex justify-between text-[11px] text-navy-400 font-light mt-2">
+                            <span>1 · 平靜微瀾</span>
+                            <span>5 · 思緒打結</span>
+                            <span>10 · 情緒淹沒</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- 步驟 3：結構化自我提問 -->
+                <!-- 03. 具象化內心對話 -->
                 <div class="space-y-5">
-                    <div class="flex items-baseline justify-between gap-2 border-b border-cream-300 pb-3">
-                        <label class="font-serif text-base sm:text-lg font-bold text-navy-900 tracking-[0.05em] flex items-baseline gap-2.5">
-                            <span class="font-italicSerif italic text-xl text-caramel-600 font-semibold shrink-0">03.</span>
-                            <span>寫下腦海中的聲音（僅限你與 AI 閱覽）</span>
+                    <div class="flex items-baseline justify-between border-b border-cream-300 pb-2.5">
+                        <label class="font-serif text-base sm:text-lg font-bold text-navy-900 tracking-[0.1em] flex items-center gap-2.5">
+                            <span class="font-italicSerif italic text-xl text-caramel-600 font-normal">03.</span>
+                            <span>把腦海中的糾結寫下來</span>
                         </label>
-                        <span class="font-editorial text-[10px] tracking-[0.22em] uppercase text-navy-400 shrink-0">REFLECTION</span>
+                        <span class="font-editorial text-[10px] tracking-[0.22em] text-navy-400 uppercase hidden sm:inline">INNER DIALOGUE</span>
                     </div>
-                    
-                    <div class="space-y-5">
+
+                    <div class="space-y-4">
                         <div>
-                            <label class="block font-serif text-xs sm:text-sm font-semibold text-navy-800 mb-2 tracking-wider">發生了什麼事？<span class="inline-block">你正面臨什麼樣的選擇或困境？</span> <span class="text-caramel-600">*</span></label>
-                            <textarea id="input-situation" rows="3" placeholder="例如：在目前公司待了四年，薪水穩定但每天都覺得在消耗自己，最近收到新創公司的邀約，卻害怕跳出舒適圈會失敗..." class="w-full rounded-xl border border-cream-300 bg-cream-50/90 p-4 text-sm text-navy-900 placeholder-navy-300 focus:outline-none focus:border-navy-900 transition leading-[1.85] font-light"></textarea>
+                            <label for="input-situation" class="block font-serif text-xs sm:text-sm font-semibold text-navy-800 mb-2">
+                                目前發生了什麼事，讓你感到卡關或猶豫？ <span class="text-caramel-600">*</span>
+                            </label>
+                            <textarea id="input-situation" rows="3" placeholder="例如：在現在的公司待了四年，薪水穩定但每天都在消耗熱情，想轉職卻不知道自己還能做什麼..." class="w-full rounded-2xl border border-cream-300 bg-cream-50/80 px-4 py-3.5 text-sm text-navy-900 placeholder-navy-300 focus:outline-none focus:border-navy-900 focus:bg-white transition leading-relaxed"></textarea>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
-                                <label class="block font-serif text-xs sm:text-sm font-semibold text-navy-800 mb-2 tracking-wider">你最擔心的後果是什麼？（選填）</label>
-                                <input type="text" id="input-fear" placeholder="例如：怕新環境不適應、怕經濟不穩定..." class="w-full rounded-xl border border-cream-300 bg-cream-50/90 px-4 py-3 text-sm text-navy-900 placeholder-navy-300 focus:outline-none focus:border-navy-900 transition font-light">
+                                <label for="input-fear" class="block font-serif text-xs sm:text-sm font-semibold text-navy-800 mb-2">
+                                    如果做出改變，你最擔心什麼？ <span class="text-navy-400 font-sans font-light text-xs">（選填）</span>
+                                </label>
+                                <textarea id="input-fear" rows="2" placeholder="例如：怕存款不夠、怕讓家人失望、怕選錯後悔..." class="w-full rounded-2xl border border-cream-300 bg-cream-50/80 px-4 py-3 text-sm text-navy-900 placeholder-navy-300 focus:outline-none focus:border-navy-900 focus:bg-white transition leading-relaxed"></textarea>
                             </div>
                             <div>
-                                <label class="block font-serif text-xs sm:text-sm font-semibold text-navy-800 mb-2 tracking-wider">內心深處，真正渴望的是什麼？（選填）</label>
-                                <input type="text" id="input-desire" placeholder="例如：想要有成就感、想要拿回生活主導權..." class="w-full rounded-xl border border-cream-300 bg-cream-50/90 px-4 py-3 text-sm text-navy-900 placeholder-navy-300 focus:outline-none focus:border-navy-900 transition font-light">
+                                <label for="input-desire" class="block font-serif text-xs sm:text-sm font-semibold text-navy-800 mb-2">
+                                    拋開現實限制，你內心真正渴望什麼？ <span class="text-navy-400 font-sans font-light text-xs">（選填）</span>
+                                </label>
+                                <textarea id="input-desire" rows="2" placeholder="例如：希望能擁有自主掌控時間的工作、找回對生活的期待..." class="w-full rounded-2xl border border-cream-300 bg-cream-50/80 px-4 py-3 text-sm text-navy-900 placeholder-navy-300 focus:outline-none focus:border-navy-900 focus:bg-white transition leading-relaxed"></textarea>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- 送出分析按鈕 (SOLES GAUFRETTE 經典深海軍藍精品按鈕) -->
-                <div class="pt-3">
-                    <button id="btn-analyze" onclick="startAIAnalysis()" class="w-full py-4 px-6 rounded-xl bg-navy-900 hover:bg-navy-800 active:scale-[0.99] text-cream-100 font-serif font-semibold text-sm sm:text-base tracking-[0.2em] shadow-md hover:shadow-lg transition duration-300 flex items-center justify-center gap-3 group">
+                <!-- 提交按鈕 -->
+                <div class="pt-2">
+                    <button type="button" onclick="startAIAnalysis()" class="w-full py-4 px-6 rounded-2xl bg-navy-900 hover:bg-navy-800 text-cream-100 font-serif text-sm sm:text-base font-bold tracking-[0.22em] transition duration-300 shadow-lg hover:shadow-xl flex items-center justify-center gap-3 group">
                         <span>啟動 AI 多維度視角分析</span>
                         <i data-lucide="arrow-right" class="w-4 h-4 text-caramel-400 group-hover:translate-x-1 transition-transform"></i>
                     </button>
+                    <p class="text-center text-[11px] text-navy-400 mt-3 font-light tracking-wider">
+                        所有對話內容僅儲存於您的專屬加密空間，絕不公開分享
+                    </p>
                 </div>
             </div>
 
-            <!-- 載入中動畫區塊 (法式手工烘焙與羅盤動態插畫) -->
-            <div id="loading-card" class="hidden editorial-card rounded-2xl p-10 sm:p-14 text-center space-y-6 fade-in relative overflow-hidden">
-                <!-- 精緻法式薄餅鐵模與香氣動態 SVG 插畫 -->
+            <!-- 等待分析畫面：法式薄餅鐵模與羅盤星芒動態 SVG 插畫 -->
+            <div id="loading-card" class="hidden editorial-card rounded-3xl p-8 sm:p-14 text-center space-y-7 fade-in">
                 <div class="relative w-44 h-44 mx-auto flex items-center justify-center">
-                    <!-- 焦糖金烘焙暖光暈 -->
-                    <div class="baking-glow absolute inset-4 rounded-full bg-gradient-to-tr from-caramel-400/30 via-[#F2E3C6]/60 to-caramel-500/20 blur-md"></div>
+                    <!-- 暖焦糖光暈底層 -->
+                    <div class="baking-glow absolute inset-3 rounded-full bg-caramel-400/25 blur-xl"></div>
                     
-                    <svg class="w-40 h-40 relative z-10" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <!-- 外圈極細羅盤刻度環 (慢速旋轉) -->
+                    <!-- 職人法式薄餅鐵模與羅盤星芒 SVG -->
+                    <svg class="w-40 h-40 relative z-10 overflow-visible" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- 嫋嫋上升的奶油香氣 -->
+                        <path class="steam-1" d="M58 42 C54 33, 62 25, 58 16" stroke="#C29356" stroke-width="1.6" stroke-linecap="round"/>
+                        <path class="steam-2" d="M80 36 C76 26, 84 18, 80 8" stroke="#C29356" stroke-width="1.8" stroke-linecap="round"/>
+                        <path class="steam-3" d="M102 42 C98 33, 106 25, 102 16" stroke="#C29356" stroke-width="1.6" stroke-linecap="round"/>
+
+                        <!-- 外圈慢速旋轉羅盤刻度 -->
                         <g class="compass-ring">
-                            <circle cx="90" cy="95" r="68" stroke="#162336" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="2 6"/>
-                            <circle cx="90" cy="27" r="2" fill="#C29356"/>
-                            <circle cx="90" cy="163" r="2" fill="#C29356"/>
-                            <circle cx="22" cy="95" r="2" fill="#162336" fill-opacity="0.4"/>
-                            <circle cx="158" cy="95" r="2" fill="#162336" fill-opacity="0.4"/>
+                            <circle cx="80" cy="88" r="54" stroke="#162336" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="2 5"/>
+                            <circle cx="80" cy="34" r="2.2" fill="#C29356"/>
+                            <circle cx="80" cy="142" r="2.2" fill="#C29356"/>
+                            <circle cx="26" cy="88" r="2.2" fill="#162336" fill-opacity="0.4"/>
+                            <circle cx="134" cy="88" r="2.2" fill="#162336" fill-opacity="0.4"/>
                         </g>
 
-                        <!-- 嫋嫋上升的三道奶油烘焙香氣 -->
-                        <path class="steam-1" d="M72 52 C68 44, 76 36, 72 28" stroke="#C29356" stroke-width="1.6" stroke-linecap="round"/>
-                        <path class="steam-2" d="M90 48 C86 38, 94 30, 90 20" stroke="#C29356" stroke-width="1.8" stroke-linecap="round"/>
-                        <path class="steam-3" d="M108 52 C104 44, 112 36, 108 28" stroke="#C29356" stroke-width="1.6" stroke-linecap="round"/>
+                        <!-- 鐵模把手 -->
+                        <line x1="18" y1="88" x2="34" y2="88" stroke="#162336" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="126" y1="88" x2="142" y2="88" stroke="#162336" stroke-width="3" stroke-linecap="round"/>
 
-                        <!-- 法式薄餅鐵模把手 (左右對稱) -->
-                        <path d="M36 95 L20 95" stroke="#162336" stroke-width="2.2" stroke-linecap="round"/>
-                        <circle cx="17" cy="95" r="3" fill="#FAF7F2" stroke="#162336" stroke-width="1.6"/>
-                        <path d="M144 95 L160 95" stroke="#162336" stroke-width="2.2" stroke-linecap="round"/>
-                        <circle cx="163" cy="95" r="3" fill="#FAF7F2" stroke="#162336" stroke-width="1.6"/>
+                        <!-- 法式薄餅圓形鐵盤主體 -->
+                        <circle cx="80" cy="88" r="44" fill="#FCFBF8" stroke="#162336" stroke-width="2"/>
+                        <circle cx="80" cy="88" r="38" fill="#FAF7F2" stroke="#C29356" stroke-width="1.2"/>
 
-                        <!-- 鐵模外框 (深海軍藍金屬質感) -->
-                        <circle cx="90" cy="95" r="52" fill="#FAF7F2" stroke="#162336" stroke-width="2"/>
-                        <circle cx="90" cy="95" r="46" fill="#F2ECE1" stroke="#C29356" stroke-width="1.2"/>
-
-                        <!-- Gaufrette 經典菱格壓花與羅盤星芒 -->
-                        <g stroke="#C29356" stroke-opacity="0.55" stroke-width="1">
-                            <line x1="62" y1="78" x2="118" y2="112"/>
-                            <line x1="62" y1="112" x2="118" y2="78"/>
-                            <line x1="73" y1="62" x2="107" y2="128"/>
-                            <line x1="107" y1="62" x2="73" y2="128"/>
-                            <line x1="54" y1="95" x2="126" y2="95"/>
-                            <line x1="90" y1="59" x2="90" y2="131"/>
+                        <!-- 經典法式薄餅菱格壓花網格 -->
+                        <g stroke="#C29356" stroke-opacity="0.45" stroke-width="1">
+                            <line x1="56" y1="64" x2="104" y2="112"/>
+                            <line x1="66" y1="56" x2="112" y2="102"/>
+                            <line x1="48" y1="74" x2="94" y2="120"/>
+                            <line x1="104" y1="64" x2="56" y2="112"/>
+                            <line x1="94" y1="56" x2="48" y2="102"/>
+                            <line x1="112" y1="74" x2="66" y2="120"/>
                         </g>
 
-                        <!-- 中央焦糖金四芒星羅盤徽章 -->
-                        <polygon points="90,77 94,91 108,95 94,99 90,113 86,99 72,95 86,91" fill="#162336"/>
-                        <circle cx="90" cy="95" r="3" fill="#C29356"/>
+                        <!-- 中央轉彎羅盤星芒 -->
+                        <polygon points="80,66 85,83 102,88 85,93 80,110 75,93 58,88 75,83" fill="#162336"/>
+                        <circle cx="80" cy="88" r="3.5" fill="#C29356"/>
                     </svg>
                 </div>
 
-                <!-- 三維度烘焙進度小標籤 -->
-                <div class="flex items-center justify-center gap-4 text-[11px] font-serif text-navy-600 tracking-widest">
-                    <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-navy-900 animate-pulse"></span>理性客觀</span>
-                    <span class="text-caramel-400">·</span>
-                    <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-caramel-500 animate-pulse" style="animation-delay: 0.4s;"></span>潛在機會</span>
-                    <span class="text-caramel-400">·</span>
-                    <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-navy-500 animate-pulse" style="animation-delay: 0.8s;"></span>長遠人生</span>
+                <div class="space-y-3 max-w-md mx-auto">
+                    <span class="font-editorial text-[10px] tracking-[0.28em] uppercase text-caramel-600 block font-semibold">CRAFTING YOUR PERSPECTIVE</span>
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-navy-900 tracking-[0.14em]">
+                        正在為你的思緒溫火慢焙
+                    </h3>
+                    <p class="text-xs sm:text-sm text-navy-600 font-light leading-relaxed">
+                        <span class="inline-block">像職人靜候一份剛出爐的法式薄餅，</span><span class="inline-block">我們正從理性、機會與長遠三個維度，</span><span class="inline-block">為你梳理眼前的迷霧與微行動。</span>
+                    </p>
                 </div>
 
-                <div class="space-y-2">
-                    <p class="font-editorial text-xs tracking-[0.25em] uppercase text-caramel-600">BREWING PERSPECTIVES</p>
-                    <h3 class="font-serif text-lg sm:text-xl font-bold text-navy-900 tracking-[0.08em]">正在為你沉澱思緒、慢火烘焙多重視角...</h3>
+                <!-- 三維度火候指示 -->
+                <div class="flex items-center justify-center gap-6 pt-2 text-[11px] font-serif text-navy-500 tracking-widest">
+                    <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-caramel-500 animate-ping"></span>01 理性客觀</span>
+                    <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-caramel-500 animate-pulse"></span>02 潛在機會</span>
+                    <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-caramel-500 animate-pulse"></span>03 長遠人生</span>
                 </div>
-                <p id="loading-tip" class="text-xs sm:text-sm text-navy-500 max-w-md mx-auto font-light leading-[1.9]">
-                    <span class="inline-block">像烘焙一枚需要火候的法式薄餅，</span><span class="inline-block">我們正將眼前的迷霧細細轉化為清晰的指引。</span>
-                </p>
             </div>
 
-            <!-- AI 分析結果卡片 -->
+            <!-- AI 分析結果展示區 -->
             <div id="result-section" class="hidden space-y-8 fade-in">
                 
-                <!-- 1. 暖心共感卡片 (深海軍藍精品禮盒質感) -->
-                <div class="rounded-2xl bg-navy-900 text-cream-100 p-7 sm:p-11 shadow-lg relative overflow-hidden">
-                    <div class="absolute top-0 right-0 w-40 h-40 bg-caramel-500/10 rounded-full blur-2xl -mr-10 -mt-10 pointer-events-none"></div>
-                    <div class="flex flex-col sm:flex-row items-start gap-5 relative z-10">
-                        <div class="w-11 h-11 rounded-full border border-caramel-400/40 bg-navy-800 text-caramel-400 flex items-center justify-center shrink-0">
-                            <i data-lucide="feather" class="w-5 h-5"></i>
-                        </div>
-                        <div class="space-y-3">
-                            <div class="flex items-center gap-2.5">
-                                <span class="font-editorial text-[11px] tracking-[0.26em] uppercase text-caramel-400">WARM EMPATHY</span>
-                                <span class="text-cream-100/30">|</span>
-                                <span class="font-serif text-xs text-cream-200/85 tracking-widest">Jessie 談．暖心共感</span>
-                            </div>
-                            <p id="res-empathy" class="font-serif text-cream-50 text-base sm:text-[18px] leading-[2] tracking-[0.06em]"></p>
-                        </div>
+                <!-- 頂部操作與雲端同步徽章 -->
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <button type="button" onclick="resetForm()" class="px-4 py-2 rounded-full border border-navy-900/20 bg-cream-50 hover:border-navy-900 text-navy-900 text-xs font-medium tracking-wider transition flex items-center gap-2">
+                        <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                        <span>重新探索其他問題</span>
+                    </button>
+
+                    <div class="flex items-center gap-2.5">
+                        <span id="save-status-badge" class="hidden px-3 py-1.5 rounded-full bg-cream-200 text-navy-800 text-[11px] font-medium flex items-center gap-1.5">
+                            <i data-lucide="cloud-check" class="w-3.5 h-3.5 text-caramel-600"></i>
+                            <span>已自動收錄至轉彎軌跡</span>
+                        </span>
+                        <button type="button" onclick="copyResultSummary()" class="px-4 py-2 rounded-full bg-navy-900 hover:bg-navy-800 text-cream-100 text-xs font-medium tracking-wider transition flex items-center gap-1.5">
+                            <i data-lucide="copy" class="w-3.5 h-3.5 text-caramel-400"></i>
+                            <span>複製思緒卡片</span>
+                        </button>
                     </div>
                 </div>
 
-                <!-- 2. 多維度視角拆解 (三欄卡片，參考 SOLES GAUFRETTE 的素材工藝拆解區塊) -->
-                <div class="space-y-4">
-                    <div class="flex items-baseline justify-between px-1">
-                        <h3 class="font-serif text-lg sm:text-xl font-bold text-navy-900 tracking-[0.08em]">AI 多維度視角分析</h3>
-                        <span class="font-editorial text-[11px] tracking-[0.24em] uppercase text-caramel-600">THREE DIMENSIONS</span>
-                    </div>
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        <!-- 理性客觀面 -->
-                        <div class="editorial-card rounded-2xl p-6 space-y-3 border-t-2 border-t-navy-900">
-                            <div class="space-y-1">
-                                <span class="font-editorial text-[10px] tracking-[0.24em] uppercase text-navy-400 block">01 / RATIONAL</span>
-                                <div class="flex items-center gap-2 text-navy-900 font-serif font-bold text-base tracking-wider">
-                                    <span>理性客觀面</span>
-                                </div>
-                            </div>
-                            <div class="w-8 h-[1px] bg-cream-300"></div>
-                            <p id="res-perspective-rational" class="text-xs sm:text-sm text-navy-700 leading-[1.9] font-light tracking-wide"></p>
+                <!-- 暖心共感引言卡 -->
+                <div class="rounded-3xl bg-navy-900 text-cream-100 p-7 sm:p-10 shadow-xl relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-40 h-40 bg-caramel-500/10 rounded-full blur-2xl -mr-10 -mt-10"></div>
+                    <div class="relative z-10 space-y-4">
+                        <div class="flex items-center gap-2 text-caramel-400">
+                            <i data-lucide="heart" class="w-4 h-4"></i>
+                            <span class="font-editorial text-[10px] tracking-[0.26em] uppercase font-semibold">EMPATHETIC RESONANCE · 寫給此刻的你</span>
                         </div>
-
-                        <!-- 潛在機會面 -->
-                        <div class="editorial-card rounded-2xl p-6 space-y-3 border-t-2 border-t-caramel-500">
-                            <div class="space-y-1">
-                                <span class="font-editorial text-[10px] tracking-[0.24em] uppercase text-caramel-600 block">02 / OPPORTUNITY</span>
-                                <div class="flex items-center gap-2 text-navy-900 font-serif font-bold text-base tracking-wider">
-                                    <span>潛在機會面</span>
-                                </div>
-                            </div>
-                            <div class="w-8 h-[1px] bg-cream-300"></div>
-                            <p id="res-perspective-opportunity" class="text-xs sm:text-sm text-navy-700 leading-[1.9] font-light tracking-wide"></p>
-                        </div>
-
-                        <!-- 長遠人生面 -->
-                        <div class="editorial-card rounded-2xl p-6 space-y-3 border-t-2 border-t-navy-500">
-                            <div class="space-y-1">
-                                <span class="font-editorial text-[10px] tracking-[0.24em] uppercase text-navy-400 block">03 / LONG-TERM</span>
-                                <div class="flex items-center gap-2 text-navy-900 font-serif font-bold text-base tracking-wider">
-                                    <span>長遠人生面</span>
-                                </div>
-                            </div>
-                            <div class="w-8 h-[1px] bg-cream-300"></div>
-                            <p id="res-perspective-longterm" class="text-xs sm:text-sm text-navy-700 leading-[1.9] font-light tracking-wide"></p>
-                        </div>
+                        <p id="res-empathy" class="font-serif text-base sm:text-lg leading-loose tracking-wide text-cream-50"></p>
                     </div>
                 </div>
 
-                <!-- 3. 轉化焦慮為具體微行動 -->
-                <div class="editorial-card rounded-2xl p-6 sm:p-9 space-y-5">
+                <!-- 三維度破局視角 -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <!-- 視角 1：理性客觀面 -->
+                    <div class="editorial-card rounded-2xl p-6 space-y-3 border-t-2 border-t-navy-900">
+                        <div class="flex items-center justify-between">
+                            <span class="font-editorial text-[10px] tracking-[0.22em] text-navy-400 uppercase">01 · RATIONAL</span>
+                            <i data-lucide="scale" class="w-4 h-4 text-navy-700"></i>
+                        </div>
+                        <h4 class="font-serif text-base font-bold text-navy-900 tracking-wider">理性客觀面</h4>
+                        <p id="res-perspective-rational" class="text-xs sm:text-sm text-navy-700 font-light leading-relaxed"></p>
+                    </div>
+
+                    <!-- 視角 2：潛在機會面 -->
+                    <div class="editorial-card rounded-2xl p-6 space-y-3 border-t-2 border-t-caramel-500">
+                        <div class="flex items-center justify-between">
+                            <span class="font-editorial text-[10px] tracking-[0.22em] text-caramel-600 uppercase">02 · OPPORTUNITY</span>
+                            <i data-lucide="compass" class="w-4 h-4 text-caramel-600"></i>
+                        </div>
+                        <h4 class="font-serif text-base font-bold text-navy-900 tracking-wider">潛在機會面</h4>
+                        <p id="res-perspective-opportunity" class="text-xs sm:text-sm text-navy-700 font-light leading-relaxed"></p>
+                    </div>
+
+                    <!-- 視角 3：長遠人生面 -->
+                    <div class="editorial-card rounded-2xl p-6 space-y-3 border-t-2 border-t-navy-500">
+                        <div class="flex items-center justify-between">
+                            <span class="font-editorial text-[10px] tracking-[0.22em] text-navy-500 uppercase">03 · HORIZON</span>
+                            <i data-lucide="telescope" class="w-4 h-4 text-navy-600"></i>
+                        </div>
+                        <h4 class="font-serif text-base font-bold text-navy-900 tracking-wider">長遠人生面</h4>
+                        <p id="res-perspective-longterm" class="text-xs sm:text-sm text-navy-700 font-light leading-relaxed"></p>
+                    </div>
+                </div>
+
+                <!-- 今日微行動清單 -->
+                <div class="editorial-card rounded-3xl p-6 sm:p-9 space-y-5">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-cream-300 pb-4">
                         <div>
-                            <span class="font-editorial text-[11px] tracking-[0.22em] uppercase text-caramel-600 block">MICRO ACTIONS</span>
-                            <h3 class="font-serif text-lg font-bold text-navy-900 mt-0.5 tracking-wider">轉化焦慮的「今日微行動」</h3>
-                            <p class="text-xs text-navy-500 mt-1 font-light">不需要一次解決整個人生，只需要完成眼前最小的一步。</p>
+                            <span class="font-editorial text-[10px] tracking-[0.24em] text-caramel-600 uppercase font-semibold block">MICRO-ACTIONS FOR TODAY</span>
+                            <h4 class="font-serif text-lg sm:text-xl font-bold text-navy-900 tracking-wider mt-0.5">今天就能踏出的三個溫柔微行動</h4>
                         </div>
-                        <span id="save-status-badge" class="inline-flex items-center gap-1.5 text-xs font-medium text-navy-800 bg-cream-200 px-3 py-1.5 rounded-full self-start sm:self-center">
-                            <i data-lucide="bookmark-check" class="w-3.5 h-3.5 text-caramel-600"></i> 已私密收錄至轉彎軌跡
-                        </span>
+                        <span class="text-xs text-navy-500 font-light">點擊項目即可打卡記錄進度</span>
                     </div>
 
                     <div id="res-actions-list" class="space-y-3">
-                        <!-- 動態生成微行動 Checkboxes -->
+                        <!-- 動態生成微行動卡片 -->
                     </div>
                 </div>
 
-                <!-- 底部操作列 -->
-                <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
-                    <button onclick="resetForm()" class="px-5 py-3 rounded-xl border border-navy-900/25 bg-cream-50 text-navy-800 hover:border-navy-900 text-xs sm:text-sm font-medium tracking-wider transition flex items-center gap-2">
-                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
-                        <span>探索另一個問題</span>
-                    </button>
-                    <button onclick="copyResultSummary()" class="px-6 py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-cream-100 text-xs sm:text-sm font-medium tracking-wider transition flex items-center gap-2 shadow-sm">
-                        <i data-lucide="copy" class="w-4 h-4 text-caramel-400"></i>
-                        <span>複製這份思緒卡片</span>
-                    </button>
-                </div>
             </div>
-
         </section>
 
-        <!-- 視圖 2：個人私密轉彎軌跡 (Firestore 歷史紀錄) -->
+        <!-- 視圖 2：個人轉彎軌跡歷史紀錄 -->
         <section id="view-history" class="hidden space-y-8 fade-in">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-navy-900/15 pb-6">
-                <div class="space-y-1.5">
-                    <span class="font-editorial text-xs tracking-[0.25em] uppercase text-caramel-600 font-semibold">ARCHIVE OF GROWTH</span>
-                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy-900 tracking-wide">我的私密轉彎軌跡</h2>
-                    <p class="text-xs sm:text-sm text-navy-500 font-light">所有紀錄皆加密儲存於你的專屬空間，見證每一次迷茫後的沉澱與蛻變。</p>
+                <div class="space-y-2">
+                    <span class="font-editorial text-[10px] tracking-[0.26em] uppercase text-caramel-600 font-semibold block">PERSONAL ARCHIVE</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy-900 tracking-[0.14em]">你的專屬轉彎軌跡</h2>
+                    <p class="text-xs sm:text-sm text-navy-500 font-light">每一次誠實面對迷茫，都是未來回首時最珍貴的路標。</p>
                 </div>
-                <button onclick="switchView('explore')" class="px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-cream-100 text-xs font-medium tracking-wider transition flex items-center gap-2 self-start">
-                    <i data-lucide="plus" class="w-4 h-4 text-caramel-400"></i>
-                    <span>新增思緒探索</span>
+                <button type="button" onclick="switchView('explore'); resetForm();" class="px-5 py-2.5 rounded-full bg-navy-900 hover:bg-navy-800 text-cream-100 text-xs font-medium tracking-widest transition flex items-center gap-2 self-start sm:self-auto">
+                    <i data-lucide="plus" class="w-3.5 h-3.5 text-caramel-400"></i>
+                    <span>開啟新的思緒探索</span>
                 </button>
             </div>
 
-            <!-- 歷史紀錄列表容器 -->
-            <div id="history-list" class="space-y-4">
-                <!-- 動態載入卡片 -->
-            </div>
+            <!-- 歷史清單容器 -->
+            <div id="history-list" class="space-y-4"></div>
 
-            <!-- 空狀態提示 -->
-            <div id="history-empty" class="hidden editorial-card rounded-2xl p-14 text-center space-y-4">
-                <div class="w-12 h-12 mx-auto rounded-full border border-navy-900/20 bg-cream-50 text-navy-700 flex items-center justify-center">
-                    <i data-lucide="book-open" class="w-5 h-5 text-caramel-600"></i>
+            <!-- 無紀錄時的空狀態提示 -->
+            <div id="history-empty" class="editorial-card rounded-3xl p-12 text-center space-y-4">
+                <div class="w-12 h-12 rounded-full bg-cream-200 text-caramel-600 flex items-center justify-center mx-auto">
+                    <i data-lucide="compass" class="w-6 h-6"></i>
                 </div>
-                <h3 class="font-serif text-lg font-bold text-navy-900">尚未收錄任何轉彎紀錄</h3>
-                <p class="text-xs sm:text-sm text-navy-500 max-w-md mx-auto font-light leading-relaxed">
-                    當你感到迷茫時，隨時回來這裡寫下你的處境，AI 會為你保留每一份釐清後的洞見。
+                <h3 class="font-serif text-lg font-bold text-navy-900 tracking-wider">目前還沒有留下轉彎軌跡</h3>
+                <p class="text-xs sm:text-sm text-navy-500 font-light max-w-md mx-auto leading-relaxed">
+                    當你完成第一次思緒探索後，系統會自動為你安全保存每一份視角分析與微行動紀錄。
                 </p>
                 <div class="pt-2">
-                    <button onclick="switchView('explore')" class="px-6 py-2.5 rounded-xl bg-navy-900 text-cream-100 text-xs font-medium tracking-wider hover:bg-navy-800 transition">
-                        開始第一次探索
+                    <button type="button" onclick="switchView('explore')" class="px-6 py-2.5 rounded-full border border-navy-900 text-navy-900 hover:bg-navy-900 hover:text-cream-100 text-xs font-medium tracking-widest transition">
+                        前往進行第一次探索
                     </button>
                 </div>
             </div>
@@ -591,69 +579,177 @@
 
     </main>
 
-    <!-- 頁尾版權聲明 (SOLES GAUFRETTE 風格極簡 1px 上框線與雙欄對齊) -->
-    <footer class="mt-16 pb-10">
-        <div class="max-w-5xl mx-auto px-4 sm:px-8">
-            <div class="border-t border-navy-900/15 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-navy-500">
-                <div class="flex items-center gap-2.5 font-serif text-navy-800">
-                    <span class="font-bold">人生急轉彎，人生迷茫時的好幫手</span>
-                    <span class="text-navy-300">|</span>
-                    <span>創作者：Jessie 談</span>
-                </div>
-                <div class="font-editorial tracking-wider text-navy-400">
-                    © 2026 JESSITANStudio . All rights reserved.
-                </div>
+    <!-- 頁尾版權宣告 -->
+    <footer class="border-t border-navy-900/10 py-8 mt-auto bg-cream-100/60">
+        <div class="max-w-5xl mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-navy-400 font-light tracking-wider">
+            <div class="flex items-center gap-2">
+                <span class="font-serif font-semibold text-navy-700">人生急轉彎，人生迷茫時的好幫手</span>
+                <span>·</span>
+                <span>創作者：Jessie 談</span>
+            </div>
+            <div class="font-editorial tracking-widest text-[10px]">
+                © 2026 JESSITANStudio . All rights reserved.
             </div>
         </div>
     </footer>
 
-    <!-- 會員與隱私空間設定 Modal -->
-    <div id="account-modal" class="hidden fixed inset-0 z-50 bg-navy-900/50 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-cream-50 border border-cream-300 rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl space-y-6 fade-in">
+    <!-- 會員與隱私空間設定 Modal (支援 Google 登入、完整註冊欄位與管理者識別) -->
+    <div id="account-modal" class="hidden fixed inset-0 z-50 bg-navy-900/55 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-cream-50 border border-cream-300 rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl space-y-5 fade-in my-auto max-h-[92vh] overflow-y-auto">
+            <!-- Modal 標題列 -->
             <div class="flex items-center justify-between border-b border-cream-300 pb-4">
                 <div>
-                    <span class="font-editorial text-[10px] tracking-[0.22em] uppercase text-caramel-600 block">PRIVATE SANCTUARY</span>
-                    <h3 class="font-serif text-lg font-bold text-navy-900">私密會員空間設定</h3>
+                    <span class="font-editorial text-[10px] tracking-[0.22em] uppercase text-caramel-600 block">MEMBER SANCTUARY</span>
+                    <h3 class="font-serif text-lg sm:text-xl font-bold text-navy-900 flex items-center gap-2">
+                        <span>專屬會員空間</span>
+                        <span id="modal-admin-badge" class="hidden px-2 py-0.5 rounded-full bg-navy-900 text-caramel-400 font-editorial text-[10px] tracking-widest">ADMIN 管理者</span>
+                    </h3>
                 </div>
                 <button onclick="closeAccountModal()" class="p-1.5 rounded-full text-navy-400 hover:bg-cream-200 hover:text-navy-900 transition">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
 
-            <div class="p-4 rounded-xl bg-cream-100 border border-cream-300 space-y-2.5 text-xs">
-                <div class="flex justify-between">
-                    <span class="text-navy-500">目前登入身分：</span>
+            <!-- 目前連線身分摘要 -->
+            <div class="p-3.5 rounded-xl bg-cream-100 border border-cream-300 space-y-1.5 text-xs">
+                <div class="flex items-center justify-between">
+                    <span class="text-navy-500">目前身分狀態：</span>
                     <span id="modal-auth-type" class="font-bold text-navy-900">零門檻私密訪客</span>
                 </div>
-                <div class="space-y-1">
-                    <span class="text-navy-500 block">專屬加密識別碼 (UID)：</span>
-                    <code id="modal-uid" class="block bg-cream-50 p-2 rounded-lg border border-cream-300 text-[11px] text-navy-700 break-all select-all">載入中...</code>
+                <div id="modal-profile-summary" class="hidden text-[11px] text-navy-600 pt-1 border-t border-cream-300/70 flex flex-wrap gap-x-4 gap-y-1">
+                    <!-- 動態顯示會員稱呼、性別、年齡區間 -->
                 </div>
-                <p class="text-[11px] text-navy-500 pt-1 font-light leading-relaxed">
-                    * 系統已為您自動建立專屬加密路徑，您的所有探索紀錄僅限此帳號讀取。
-                </p>
+                <div class="flex items-center justify-between text-[11px] text-navy-400 pt-0.5">
+                    <span>專屬加密識別碼：</span>
+                    <code id="modal-uid" class="font-mono text-[10px] text-navy-600 max-w-[190px] truncate select-all">載入中...</code>
+                </div>
             </div>
 
-            <!-- 綁定 Email / 密碼帳號區塊（跨裝置保存） -->
-            <div id="upgrade-account-box" class="space-y-3 border-t border-cream-300 pt-4">
-                <h4 class="font-serif text-sm font-bold text-navy-900">綁定專屬帳號（跨裝置同步軌跡）</h4>
-                <p class="text-xs text-navy-500 font-light">若希望在手機與電腦間同步您的「轉彎軌跡」，可綁定 Email 與密碼。</p>
-                <div class="space-y-2.5">
-                    <input type="email" id="auth-email" placeholder="輸入你的 Email" class="w-full rounded-xl border border-cream-300 bg-white px-3.5 py-2.5 text-sm text-navy-900 focus:outline-none focus:border-navy-900">
-                    <input type="password" id="auth-password" placeholder="設定密碼（至少 6 位數）" class="w-full rounded-xl border border-cream-300 bg-white px-3.5 py-2.5 text-sm text-navy-900 focus:outline-none focus:border-navy-900">
-                    <div class="grid grid-cols-2 gap-2.5 pt-1">
-                        <button onclick="handleLinkEmailAccount()" class="py-2.5 px-4 rounded-xl bg-navy-900 hover:bg-navy-800 text-cream-100 text-xs font-medium tracking-wider transition">
-                            綁定並保存紀錄
-                        </button>
-                        <button onclick="handleSignInEmail()" class="py-2.5 px-4 rounded-xl border border-navy-900/25 hover:border-navy-900 text-navy-800 text-xs font-medium tracking-wider transition">
-                            登入既有帳號
-                        </button>
+            <!-- 未綁定正式帳號時：顯示 Google 登入與 註冊/登入切換表單 -->
+            <div id="auth-forms-container" class="space-y-4">
+                
+                <!-- Google 帳號一鍵登入/連結 -->
+                <button type="button" onclick="handleGoogleSignIn()" class="w-full py-3 px-4 rounded-xl border border-navy-900/25 bg-white hover:bg-cream-100 hover:border-navy-900 text-navy-900 text-xs sm:text-sm font-medium tracking-wider transition flex items-center justify-center gap-3 shadow-sm">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24">
+                        <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+                        <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+                        <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+                        <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+                    </svg>
+                    <span>使用 Google 帳號繼續</span>
+                </button>
+
+                <!-- 分隔線 -->
+                <div class="relative flex py-1 items-center">
+                    <div class="flex-grow border-t border-cream-300"></div>
+                    <span class="flex-shrink mx-3 font-editorial text-[10px] tracking-[0.22em] text-navy-400 uppercase">OR EMAIL ACCOUNT</span>
+                    <div class="flex-grow border-t border-cream-300"></div>
+                </div>
+
+                <!-- 註冊 / 登入分頁切換鈕 -->
+                <div class="grid grid-cols-2 p-1 rounded-xl bg-cream-200/80 border border-cream-300">
+                    <button type="button" id="tab-register" onclick="switchAuthTab('register')" class="py-2 rounded-lg bg-navy-900 text-cream-100 font-serif text-xs font-bold tracking-wider transition">
+                        註冊專屬會員
+                    </button>
+                    <button type="button" id="tab-login" onclick="switchAuthTab('login')" class="py-2 rounded-lg text-navy-600 hover:text-navy-900 font-serif text-xs font-bold tracking-wider transition">
+                        登入既有帳號
+                    </button>
+                </div>
+
+                <!-- 註冊表單 (包含姓名、網站稱呼、Email、密碼可切換顯示、性別、年齡區間) -->
+                <div id="form-register" class="space-y-3.5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block font-serif text-xs font-semibold text-navy-800 mb-1">姓名 <span class="text-caramel-600">*</span></label>
+                            <input type="text" id="reg-fullname" placeholder="請輸入真實姓名" class="w-full rounded-xl border border-cream-300 bg-white px-3.5 py-2.5 text-sm text-navy-900 placeholder-navy-300 focus:outline-none focus:border-navy-900">
+                        </div>
+                        <div>
+                            <label class="block font-serif text-xs font-semibold text-navy-800 mb-1">想在網站被稱呼的名稱 <span class="text-caramel-600">*</span></label>
+                            <input type="text" id="reg-nickname" placeholder="例如：小太陽、Jessie" class="w-full rounded-xl border border-cream-300 bg-white px-3.5 py-2.5 text-sm text-navy-900 placeholder-navy-300 focus:outline-none focus:border-navy-900">
+                        </div>
                     </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block font-serif text-xs font-semibold text-navy-800 mb-1">性別 <span class="text-caramel-600">*</span></label>
+                            <select id="reg-gender" class="w-full rounded-xl border border-cream-300 bg-white px-3.5 py-2.5 text-sm text-navy-900 focus:outline-none focus:border-navy-900">
+                                <option value="" disabled selected>請選擇性別</option>
+                                <option value="女性">女性</option>
+                                <option value="男性">男性</option>
+                                <option value="非二元／多元性別">非二元／多元性別</option>
+                                <option value="不願透露">不願透露</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block font-serif text-xs font-semibold text-navy-800 mb-1">年齡區間 <span class="text-caramel-600">*</span></label>
+                            <select id="reg-age-range" class="w-full rounded-xl border border-cream-300 bg-white px-3.5 py-2.5 text-sm text-navy-900 focus:outline-none focus:border-navy-900">
+                                <option value="" disabled selected>請選擇年齡區間</option>
+                                <option value="18歲以下">18 歲以下</option>
+                                <option value="18-24歲">18 - 24 歲</option>
+                                <option value="25-34歲">25 - 34 歲</option>
+                                <option value="35-44歲">35 - 44 歲</option>
+                                <option value="45-54歲">45 - 54 歲</option>
+                                <option value="55歲以上">55 歲以上</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block font-serif text-xs font-semibold text-navy-800 mb-1">Email 信箱 <span class="text-caramel-600">*</span></label>
+                        <input type="email" id="reg-email" placeholder="example@email.com" class="w-full rounded-xl border border-cream-300 bg-white px-3.5 py-2.5 text-sm text-navy-900 placeholder-navy-300 focus:outline-none focus:border-navy-900">
+                    </div>
+
+                    <div>
+                        <label class="block font-serif text-xs font-semibold text-navy-800 mb-1">密碼（至少 8 碼，全數字亦可） <span class="text-caramel-600">*</span></label>
+                        <div class="relative">
+                            <input type="password" id="reg-password" placeholder="請輸入至少 8 碼密碼" class="w-full rounded-xl border border-cream-300 bg-white pl-3.5 pr-11 py-2.5 text-sm text-navy-900 placeholder-navy-300 focus:outline-none focus:border-navy-900">
+                            <button type="button" onclick="togglePasswordVisibility('reg-password', 'reg-eye-icon')" class="absolute right-3 top-1/2 -translate-y-1/2 text-navy-400 hover:text-navy-900 p-1 transition" title="顯示或隱藏密碼">
+                                <i id="reg-eye-icon" data-lucide="eye" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="handleRegisterAccount()" class="w-full py-3 px-4 rounded-xl bg-navy-900 hover:bg-navy-800 text-cream-100 font-serif text-xs sm:text-sm font-semibold tracking-[0.18em] transition shadow-sm mt-1">
+                        完成註冊並保存私密軌跡
+                    </button>
+                </div>
+
+                <!-- 登入既有帳號表單 -->
+                <div id="form-login" class="hidden space-y-3.5">
+                    <div>
+                        <label class="block font-serif text-xs font-semibold text-navy-800 mb-1">Email 信箱</label>
+                        <input type="email" id="login-email" placeholder="輸入註冊時的 Email" class="w-full rounded-xl border border-cream-300 bg-white px-3.5 py-2.5 text-sm text-navy-900 placeholder-navy-300 focus:outline-none focus:border-navy-900">
+                    </div>
+
+                    <div>
+                        <label class="block font-serif text-xs font-semibold text-navy-800 mb-1">密碼（至少 8 碼）</label>
+                        <div class="relative">
+                            <input type="password" id="login-password" placeholder="請輸入密碼" class="w-full rounded-xl border border-cream-300 bg-white pl-3.5 pr-11 py-2.5 text-sm text-navy-900 placeholder-navy-300 focus:outline-none focus:border-navy-900">
+                            <button type="button" onclick="togglePasswordVisibility('login-password', 'login-eye-icon')" class="absolute right-3 top-1/2 -translate-y-1/2 text-navy-400 hover:text-navy-900 p-1 transition" title="顯示或隱藏密碼">
+                                <i id="login-eye-icon" data-lucide="eye" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="handleSignInEmail()" class="w-full py-3 px-4 rounded-xl bg-navy-900 hover:bg-navy-800 text-cream-100 font-serif text-xs sm:text-sm font-semibold tracking-[0.18em] transition shadow-sm">
+                        登入專屬會員空間
+                    </button>
                 </div>
             </div>
 
-            <div id="logged-in-actions" class="hidden border-t border-cream-300 pt-4">
-                <button onclick="handleSignOut()" class="w-full py-2.5 px-4 rounded-xl border border-rose-300 text-rose-700 hover:bg-rose-50 text-xs font-medium tracking-wider transition">
+            <!-- 已登入正式會員後的管理與資料檢視區塊 -->
+            <div id="logged-in-actions" class="hidden space-y-4 border-t border-cream-300 pt-4">
+                <div id="admin-panel-notice" class="hidden p-3.5 rounded-xl bg-navy-900 text-cream-100 text-xs space-y-1 border border-caramel-500/40">
+                    <div class="flex items-center gap-2 text-caramel-400 font-serif font-bold">
+                        <i data-lucide="shield-check" class="w-4 h-4"></i>
+                        <span>系統管理者權限已啟用 (jc1010823@gmail.com)</span>
+                    </div>
+                    <p class="text-cream-200/80 font-light leading-relaxed">
+                        您目前以《人生急轉彎》最高管理者身分登入，所有個人探索紀錄與會員設定皆已同步。
+                    </p>
+                </div>
+
+                <button type="button" onclick="handleSignOut()" class="w-full py-2.5 px-4 rounded-xl border border-rose-300 text-rose-700 hover:bg-rose-50 text-xs font-medium tracking-wider transition">
                     登出並切換為新訪客空間
                 </button>
             </div>
@@ -670,156 +766,460 @@
             onAuthStateChanged,
             linkWithCredential,
             EmailAuthProvider,
+            createUserWithEmailAndPassword,
             signInWithEmailAndPassword,
+            GoogleAuthProvider,
+            signInWithPopup,
+            linkWithPopup,
+            updateProfile,
             signOut
         } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { 
             getFirestore, 
             collection, 
             addDoc, 
+            setDoc,
+            getDoc,
             updateDoc,
             deleteDoc,
             doc, 
             onSnapshot 
         } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        // 全域狀態管理
+        // 全域狀態變數
         let app, auth, db;
         let currentUser = null;
+        let userProfile = null;
+        let localAuthSession = null;
         let selectedCategory = '職涯轉換';
         let currentAnalysisData = null;
         let currentDocId = null;
-        let unsubscribeHistory = null;
         let historyRecords = [];
+        let unsubscribeHistory = null;
+        let cloudSyncEnabled = true;
 
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'life-turning-point-app';
+        const ADMIN_EMAIL = 'jc1010823@gmail.com';
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'lighthouse-50b95';
+        const LOCAL_STORAGE_KEY = 'lighthouse_explorations_backup';
+        const LOCAL_USERS_DB_KEY = 'lighthouse_local_users_db';
+        const LOCAL_ACTIVE_USER_KEY = 'lighthouse_local_active_user';
 
-        // 初始化 Firebase 與驗證
-        async function initFirebase() {
+        // 本機備援讀取與寫入（當 Firestore 規則尚未開放時自動啟用）
+        function getLocalRecords() {
             try {
-                if (typeof __firebase_config !== 'undefined') {
-                    const firebaseConfig = JSON.parse(__firebase_config);
-                    app = initializeApp(firebaseConfig);
-                    auth = getAuth(app);
-                    db = getFirestore(app);
-
-                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                        await signInWithCustomToken(auth, __initial_auth_token);
-                    } else {
-                        await signInAnonymously(auth);
-                    }
-
-                    onAuthStateChanged(auth, (user) => {
-                        currentUser = user;
-                        updateAuthUI(user);
-                        if (user) {
-                            subscribeToUserHistory(user.uid);
-                        } else {
-                            if (unsubscribeHistory) unsubscribeHistory();
-                            historyRecords = [];
-                            renderHistoryList();
-                        }
-                    });
-                } else {
-                    updateAuthUI({ uid: 'local-preview-user', isAnonymous: true });
-                }
-            } catch (error) {
-                console.error("Firebase 初始化狀態:", error);
-                showToast("已切換為單機體驗模式", "info");
+                return JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY) || '[]');
+            } catch (e) {
+                return [];
             }
         }
 
-        // 更新會員狀態 UI
+        function saveLocalRecords(records) {
+            try {
+                localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(records));
+            } catch (e) {
+                console.warn("本機儲存空間已滿", e);
+            }
+        }
+
+        // 切換密碼顯示或隱藏
+        window.togglePasswordVisibility = function(inputId, iconId) {
+            const input = document.getElementById(inputId);
+            const icon = document.getElementById(iconId);
+            if (!input || !icon) return;
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.setAttribute('data-lucide', 'eye-off');
+            } else {
+                input.type = 'password';
+                icon.setAttribute('data-lucide', 'eye');
+            }
+            lucide.createIcons();
+        };
+
+        // 切換註冊與登入分頁
+        window.switchAuthTab = function(tab) {
+            const tabReg = document.getElementById('tab-register');
+            const tabLog = document.getElementById('tab-login');
+            const formReg = document.getElementById('form-register');
+            const formLog = document.getElementById('form-login');
+
+            if (tab === 'register') {
+                tabReg.className = "py-2 rounded-lg bg-navy-900 text-cream-100 font-serif text-xs font-bold tracking-wider transition";
+                tabLog.className = "py-2 rounded-lg text-navy-600 hover:text-navy-900 font-serif text-xs font-bold tracking-wider transition";
+                formReg.classList.remove('hidden');
+                formLog.classList.add('hidden');
+            } else {
+                tabLog.className = "py-2 rounded-lg bg-navy-900 text-cream-100 font-serif text-xs font-bold tracking-wider transition";
+                tabReg.className = "py-2 rounded-lg text-navy-600 hover:text-navy-900 font-serif text-xs font-bold tracking-wider transition";
+                formLog.classList.remove('hidden');
+                formReg.classList.add('hidden');
+            }
+        };
+
+        // 讀取會員個人檔案 (包含稱呼、性別、年齡區間與管理者權限)
+        async function loadUserProfile(user) {
+            if (!user || user.isAnonymous) {
+                userProfile = null;
+                return;
+            }
+            const isAdmin = (user.email || '').toLowerCase() === ADMIN_EMAIL.toLowerCase();
+            let loaded = null;
+
+            if (db) {
+                try {
+                    const profileRef = doc(db, 'artifacts', appId, 'users', user.uid, 'profile', 'info');
+                    const snap = await getDoc(profileRef);
+                    if (snap.exists()) {
+                        loaded = snap.data();
+                    }
+                } catch (e) {
+                    const cached = localStorage.getItem(`lighthouse_profile_${user.uid}`);
+                    if (cached) loaded = JSON.parse(cached);
+                }
+            }
+
+            userProfile = {
+                fullName: loaded?.fullName || user.displayName || '',
+                nickname: loaded?.nickname || user.displayName || (user.email ? user.email.split('@')[0] : '旅人'),
+                gender: loaded?.gender || '',
+                ageRange: loaded?.ageRange || '',
+                email: user.email || '',
+                role: isAdmin ? 'admin' : (loaded?.role || 'member')
+            };
+
+            if (isAdmin && db && (!loaded || loaded.role !== 'admin')) {
+                try {
+                    const profileRef = doc(db, 'artifacts', appId, 'users', user.uid, 'profile', 'info');
+                    await setDoc(profileRef, userProfile, { merge: true });
+                } catch (e) { /* 略過權限限制 */ }
+            }
+        }
+
+        // 更新會員介面狀態
         function updateAuthUI(user) {
             const dot = document.getElementById('user-status-dot');
             const nameEl = document.getElementById('user-display-name');
+            const adminNavBadge = document.getElementById('admin-nav-badge');
             const modalType = document.getElementById('modal-auth-type');
             const modalUid = document.getElementById('modal-uid');
-            const upgradeBox = document.getElementById('upgrade-account-box');
+            const modalAdminBadge = document.getElementById('modal-admin-badge');
+            const modalProfileSummary = document.getElementById('modal-profile-summary');
+            const authFormsContainer = document.getElementById('auth-forms-container');
             const loggedInActions = document.getElementById('logged-in-actions');
+            const adminPanelNotice = document.getElementById('admin-panel-notice');
 
-            if (!user) {
-                dot.className = "w-1.5 h-1.5 rounded-full bg-rose-500";
-                nameEl.textContent = "未連線";
+            if (!user) return;
+            modalUid.textContent = user.uid;
+
+            // 優先檢查本機備援登入狀態（當 Firebase Console 尚未開啟 Email/Google 驗證時無縫接管）
+            const activeLocal = localAuthSession || JSON.parse(localStorage.getItem(LOCAL_ACTIVE_USER_KEY) || 'null');
+            if (user.isAnonymous && activeLocal) {
+                localAuthSession = activeLocal;
+                userProfile = activeLocal;
+                const isAdmin = (activeLocal.email || '').toLowerCase() === ADMIN_EMAIL.toLowerCase() || activeLocal.role === 'admin';
+                const displayNick = activeLocal.nickname || activeLocal.email.split('@')[0];
+
+                dot.className = isAdmin ? "w-2 h-2 rounded-full bg-caramel-500" : "w-1.5 h-1.5 rounded-full bg-navy-900";
+                nameEl.textContent = displayNick;
+
+                if (isAdmin) {
+                    adminNavBadge.classList.remove('hidden');
+                    modalAdminBadge.classList.remove('hidden');
+                    adminPanelNotice.classList.remove('hidden');
+                    modalType.textContent = `系統管理者 (${activeLocal.email})`;
+                } else {
+                    adminNavBadge.classList.add('hidden');
+                    modalAdminBadge.classList.add('hidden');
+                    adminPanelNotice.classList.add('hidden');
+                    modalType.textContent = `專屬會員 (${activeLocal.email})`;
+                }
+
+                const details = [];
+                if (activeLocal.fullName) details.push(`姓名：${escapeHTML(activeLocal.fullName)}`);
+                if (displayNick) details.push(`稱呼：${escapeHTML(displayNick)}`);
+                if (activeLocal.gender) details.push(`性別：${escapeHTML(activeLocal.gender)}`);
+                if (activeLocal.ageRange) details.push(`年齡：${escapeHTML(activeLocal.ageRange)}`);
+
+                if (details.length > 0) {
+                    modalProfileSummary.innerHTML = details.map(d => `<span>${d}</span>`).join('');
+                    modalProfileSummary.classList.remove('hidden');
+                } else {
+                    modalProfileSummary.classList.add('hidden');
+                }
+
+                authFormsContainer.classList.add('hidden');
+                loggedInActions.classList.remove('hidden');
                 return;
             }
-
-            modalUid.textContent = user.uid;
 
             if (user.isAnonymous) {
                 dot.className = "w-1.5 h-1.5 rounded-full bg-caramel-500";
                 nameEl.textContent = "私密訪客";
-                modalType.textContent = "零門檻私密訪客（本機自動加密）";
-                upgradeBox.classList.remove('hidden');
+                adminNavBadge.classList.add('hidden');
+                modalAdminBadge.classList.add('hidden');
+                adminPanelNotice.classList.add('hidden');
+                modalProfileSummary.classList.add('hidden');
+                modalType.textContent = "零門檻私密訪客（本機與雲端暫存）";
+                authFormsContainer.classList.remove('hidden');
                 loggedInActions.classList.add('hidden');
             } else {
-                dot.className = "w-1.5 h-1.5 rounded-full bg-navy-900";
-                nameEl.textContent = user.email ? user.email.split('@')[0] : "專屬會員";
-                modalType.textContent = `已認證會員 (${user.email})`;
-                upgradeBox.classList.add('hidden');
+                const isAdmin = (user.email || '').toLowerCase() === ADMIN_EMAIL.toLowerCase() || userProfile?.role === 'admin';
+                const displayNick = userProfile?.nickname || user.displayName || (user.email ? user.email.split('@')[0] : '專屬會員');
+
+                dot.className = isAdmin ? "w-2 h-2 rounded-full bg-caramel-500" : "w-1.5 h-1.5 rounded-full bg-navy-900";
+                nameEl.textContent = displayNick;
+
+                if (isAdmin) {
+                    adminNavBadge.classList.remove('hidden');
+                    modalAdminBadge.classList.remove('hidden');
+                    adminPanelNotice.classList.remove('hidden');
+                    modalType.textContent = `系統管理者 (${user.email})`;
+                } else {
+                    adminNavBadge.classList.add('hidden');
+                    modalAdminBadge.classList.add('hidden');
+                    adminPanelNotice.classList.add('hidden');
+                    modalType.textContent = `專屬會員 (${user.email})`;
+                }
+
+                const details = [];
+                if (userProfile?.fullName) details.push(`姓名：${escapeHTML(userProfile.fullName)}`);
+                if (displayNick) details.push(`稱呼：${escapeHTML(displayNick)}`);
+                if (userProfile?.gender) details.push(`性別：${escapeHTML(userProfile.gender)}`);
+                if (userProfile?.ageRange) details.push(`年齡：${escapeHTML(userProfile.ageRange)}`);
+
+                if (details.length > 0) {
+                    modalProfileSummary.innerHTML = details.map(d => `<span>${d}</span>`).join('');
+                    modalProfileSummary.classList.remove('hidden');
+                } else {
+                    modalProfileSummary.classList.add('hidden');
+                }
+
+                authFormsContainer.classList.add('hidden');
                 loggedInActions.classList.remove('hidden');
             }
         }
 
-        // 監聽 Firestore 私有路徑資料
-        function subscribeToUserHistory(userId) {
-            if (!db || !userId) return;
-            if (unsubscribeHistory) unsubscribeHistory();
-
-            const colRef = collection(db, 'artifacts', appId, 'users', userId, 'explorations');
-            unsubscribeHistory = onSnapshot(colRef, (snapshot) => {
-                const items = [];
-                snapshot.forEach((docSnap) => {
-                    items.push({ id: docSnap.id, ...docSnap.data() });
-                });
-                items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-                historyRecords = items;
-                renderHistoryList();
-            }, (error) => {
-                console.error("讀取歷史軌跡失敗:", error);
-            });
-        }
-
-        // 綁定 Email 升級正式會員
-        window.handleLinkEmailAccount = async function() {
-            const email = document.getElementById('auth-email').value.trim();
-            const password = document.getElementById('auth-password').value;
-            if (!email || password.length < 6) {
-                showToast("請輸入有效的 Email 與至少 6 位數密碼", "error");
-                return;
-            }
-            if (!auth || !auth.currentUser) return;
-
+        // Google 帳號一鍵登入或綁定
+        window.handleGoogleSignIn = async function() {
+            if (!auth) return;
+            const provider = new GoogleAuthProvider();
             try {
-                const credential = EmailAuthProvider.credential(email, password);
-                await linkWithCredential(auth.currentUser, credential);
-                showToast("帳號綁定成功！您之前的探索紀錄已完整保留。", "success");
+                let result;
+                if (auth.currentUser && auth.currentUser.isAnonymous) {
+                    try {
+                        result = await linkWithPopup(auth.currentUser, provider);
+                    } catch (linkErr) {
+                        if (linkErr.code === 'auth/credential-already-in-use' || linkErr.code === 'auth/email-already-in-use') {
+                            result = await signInWithPopup(auth, provider);
+                        } else {
+                            throw linkErr;
+                        }
+                    }
+                } else {
+                    result = await signInWithPopup(auth, provider);
+                }
+
+                const user = result.user;
+                const isAdmin = (user.email || '').toLowerCase() === ADMIN_EMAIL.toLowerCase();
+                await loadUserProfile(user);
+
+                if (db && userProfile) {
+                    try {
+                        const profileRef = doc(db, 'artifacts', appId, 'users', user.uid, 'profile', 'info');
+                        await setDoc(profileRef, {
+                            ...userProfile,
+                            email: user.email,
+                            role: isAdmin ? 'admin' : 'member',
+                            updatedAt: Date.now()
+                        }, { merge: true });
+                    } catch (e) { /* 略過權限限制 */ }
+                }
+
+                updateAuthUI(user);
+                showToast(
+                    isAdmin ? `歡迎回來，管理者 ${userProfile?.nickname || 'Admin'}！` : `已透過 Google 帳號登入，歡迎 ${userProfile?.nickname || ''}！`,
+                    "success"
+                );
                 closeAccountModal();
             } catch (err) {
-                showToast("綁定失敗：" + (err.message || "此信箱可能已被使用"), "error");
+                if (err.code === 'auth/operation-not-allowed' || err.code === 'auth/unauthorized-domain') {
+                    showToast("請先在 Firebase Console 開啟 Google 登入，或直接使用下方 Email 註冊！", "info");
+                } else {
+                    showToast("Google 登入未完成：" + (err.message || "請確認彈出視窗未被阻擋"), "error");
+                }
+            }
+        };
+
+        // 完整會員註冊（姓名、網站稱呼、Email、至少8碼密碼可全數字、性別、年齡區間）
+        window.handleRegisterAccount = async function() {
+            const fullName = document.getElementById('reg-fullname').value.trim();
+            const nickname = document.getElementById('reg-nickname').value.trim();
+            const gender = document.getElementById('reg-gender').value;
+            const ageRange = document.getElementById('reg-age-range').value;
+            const email = document.getElementById('reg-email').value.trim();
+            const password = document.getElementById('reg-password').value;
+
+            if (!fullName) {
+                showToast("請輸入您的姓名", "error");
+                return;
+            }
+            if (!nickname) {
+                showToast("請輸入想在這個網站被稱呼的名稱", "error");
+                return;
+            }
+            if (!gender) {
+                showToast("請選擇性別", "error");
+                return;
+            }
+            if (!ageRange) {
+                showToast("請選擇年齡區間", "error");
+                return;
+            }
+            if (!email || !email.includes('@')) {
+                showToast("請輸入有效的 Email 信箱", "error");
+                return;
+            }
+            if (!password || password.length < 8) {
+                showToast("密碼設定需至少 8 碼（全數字亦可）", "error");
+                return;
+            }
+            if (!auth) return;
+
+            const isAdmin = email.toLowerCase() === ADMIN_EMAIL.toLowerCase();
+            const profileData = {
+                fullName,
+                nickname,
+                email,
+                password,
+                gender,
+                ageRange,
+                role: isAdmin ? 'admin' : 'member',
+                createdAt: Date.now()
+            };
+
+            try {
+                let userCredential;
+                // 若目前為匿名訪客，優先用 linkWithCredential 保留既有探索紀錄
+                if (auth.currentUser && auth.currentUser.isAnonymous) {
+                    const credential = EmailAuthProvider.credential(email, password);
+                    userCredential = await linkWithCredential(auth.currentUser, credential);
+                } else {
+                    userCredential = await createUserWithEmailAndPassword(auth, email, password);
+                }
+
+                const user = userCredential.user;
+                await updateProfile(user, { displayName: nickname });
+
+                const cloudProfile = { ...profileData };
+                delete cloudProfile.password;
+
+                if (db) {
+                    try {
+                        const profileRef = doc(db, 'artifacts', appId, 'users', user.uid, 'profile', 'info');
+                        await setDoc(profileRef, cloudProfile, { merge: true });
+                    } catch (e) {
+                        localStorage.setItem(`lighthouse_profile_${user.uid}`, JSON.stringify(cloudProfile));
+                    }
+                }
+
+                userProfile = cloudProfile;
+                updateAuthUI(user);
+
+                showToast(
+                    isAdmin 
+                        ? `歡迎管理者 ${nickname}！您的最高管理權限與專屬空間已啟用。` 
+                        : `註冊成功！歡迎你，${nickname}，您的探索軌跡已完整保存。`,
+                    "success"
+                );
+                closeAccountModal();
+            } catch (err) {
+                // 若 Firebase Console 尚未開啟 Email/Password 驗證，自動無縫啟用本機安全會員空間
+                if (err.code === 'auth/operation-not-allowed') {
+                    const localUsers = JSON.parse(localStorage.getItem(LOCAL_USERS_DB_KEY) || '{}');
+                    if (localUsers[email.toLowerCase()]) {
+                        showToast("此 Email 已經註冊過囉！請切換至「登入既有帳號」。", "error");
+                        switchAuthTab('login');
+                        document.getElementById('login-email').value = email;
+                        return;
+                    }
+                    localUsers[email.toLowerCase()] = profileData;
+                    localStorage.setItem(LOCAL_USERS_DB_KEY, JSON.stringify(localUsers));
+
+                    const safeSession = { ...profileData };
+                    delete safeSession.password;
+                    localAuthSession = safeSession;
+                    userProfile = safeSession;
+                    localStorage.setItem(LOCAL_ACTIVE_USER_KEY, JSON.stringify(safeSession));
+
+                    updateAuthUI(auth.currentUser);
+                    showToast(
+                        isAdmin 
+                            ? `歡迎管理者 ${nickname}！已啟用專屬管理權限與私密會員空間。` 
+                            : `註冊成功！歡迎你，${nickname}，已為您建立專屬會員空間。`,
+                        "success"
+                    );
+                    closeAccountModal();
+                    return;
+                }
+
+                if (err.code === 'auth/email-already-in-use' || err.code === 'auth/credential-already-in-use') {
+                    showToast("此 Email 已經註冊過囉！請切換至「登入既有帳號」。", "error");
+                    switchAuthTab('login');
+                    document.getElementById('login-email').value = email;
+                } else {
+                    showToast("註冊失敗：" + (err.message || "請確認欄位格式是否正確"), "error");
+                }
             }
         };
 
         // 登入既有 Email 帳號
         window.handleSignInEmail = async function() {
-            const email = document.getElementById('auth-email').value.trim();
-            const password = document.getElementById('auth-password').value;
+            const email = document.getElementById('login-email').value.trim();
+            const password = document.getElementById('login-password').value;
             if (!email || !password) {
                 showToast("請輸入 Email 與密碼", "error");
                 return;
             }
             try {
-                await signInWithEmailAndPassword(auth, email, password);
-                showToast("歡迎回來！已載入您的專屬轉彎軌跡。", "success");
+                const res = await signInWithEmailAndPassword(auth, email, password);
+                await loadUserProfile(res.user);
+                updateAuthUI(res.user);
+                const isAdmin = email.toLowerCase() === ADMIN_EMAIL.toLowerCase();
+                const greetName = userProfile?.nickname || email.split('@')[0];
+                showToast(
+                    isAdmin ? `歡迎回來，管理者 ${greetName}！` : `歡迎回來，${greetName}！已載入您的專屬轉彎軌跡。`,
+                    "success"
+                );
                 closeAccountModal();
             } catch (err) {
-                showToast("登入失敗，請確認帳號密碼是否正確", "error");
+                // 檢查本機備援會員空間
+                const localUsers = JSON.parse(localStorage.getItem(LOCAL_USERS_DB_KEY) || '{}');
+                const matched = localUsers[email.toLowerCase()];
+                if (matched && matched.password === password) {
+                    const safeSession = { ...matched };
+                    delete safeSession.password;
+                    localAuthSession = safeSession;
+                    userProfile = safeSession;
+                    localStorage.setItem(LOCAL_ACTIVE_USER_KEY, JSON.stringify(safeSession));
+                    updateAuthUI(auth.currentUser);
+                    const isAdmin = email.toLowerCase() === ADMIN_EMAIL.toLowerCase();
+                    showToast(
+                        isAdmin ? `歡迎回來，管理者 ${safeSession.nickname}！` : `歡迎回來，${safeSession.nickname}！`,
+                        "success"
+                    );
+                    closeAccountModal();
+                    return;
+                }
+                showToast("登入失敗，請確認 Email 與密碼是否正確", "error");
             }
         };
 
         // 登出並切回匿名模式
         window.handleSignOut = async function() {
             try {
+                userProfile = null;
+                localAuthSession = null;
+                localStorage.removeItem(LOCAL_ACTIVE_USER_KEY);
                 await signOut(auth);
                 await signInAnonymously(auth);
                 showToast("已登出並切換為全新的私密訪客空間", "info");
@@ -829,236 +1229,61 @@
             }
         };
 
-        // 呼叫 Gemini API 進行結構化多維度分析
-        window.startAIAnalysis = async function() {
-            const situation = document.getElementById('input-situation').value.trim();
-            const fear = document.getElementById('input-fear').value.trim();
-            const desire = document.getElementById('input-desire').value.trim();
-            const anxietyLevel = parseInt(document.getElementById('anxiety-slider').value, 10);
-
-            if (!situation) {
-                showToast("請先簡單寫下你目前面臨的處境或迷茫喔！", "error");
-                document.getElementById('input-situation').focus();
-                return;
+        // 監聽歷史紀錄（雲端 Firestore + 本機雙軌無縫備援）
+        function listenToUserHistory(userId) {
+            if (unsubscribeHistory) {
+                unsubscribeHistory();
+                unsubscribeHistory = null;
             }
 
-            document.getElementById('explore-form-card').classList.add('hidden');
-            document.getElementById('result-section').classList.add('hidden');
-            document.getElementById('loading-card').classList.remove('hidden');
+            // 先載入本機紀錄確保畫面立即呈現
+            historyRecords = getLocalRecords();
+            updateHistoryBadge();
+            renderHistoryList();
 
-            // 若背景音樂正在播放，觸發溫暖共鳴和弦過門陪伴思緒沉澱
-            if (isMusicPlaying && window.triggerContemplationChord) {
-                window.triggerContemplationChord();
-            }
-
-            const systemPrompt = `你是「人生急轉彎，人生迷茫時的好幫手」（由 Jessie 談 打造的心靈與職涯轉彎引導師）。
-你的任務是傾聽正面臨職涯轉換、關係抉擇或人生低潮的使用者，用溫暖、優雅、不說教、客觀且具啟發性的繁體中文，幫助他們打破認知盲區，並將焦慮轉化為具體可執行的「微行動」。
-請嚴格依照指定的 JSON Schema 回覆，確保語氣真誠有溫度，分析切中要害。`;
-
-            const userQuery = `
-【迷茫領域】：${selectedCategory}
-【目前焦慮指數】：${anxietyLevel} / 10
-【處境與困境描述】：${situation}
-【最擔心的事】：${fear || "未填寫"}
-【內心真正的渴望】：${desire || "未填寫"}
-
-請為我進行多維度視角分析，並提供 3 個今天就能執行的微行動。`;
-
-            const payload = {
-                contents: [{ parts: [{ text: userQuery }] }],
-                systemInstruction: { parts: [{ text: systemPrompt }] },
-                generationConfig: {
-                    responseMimeType: "application/json",
-                    responseSchema: {
-                        type: "OBJECT",
-                        properties: {
-                            empathyMessage: {
-                                type: "STRING",
-                                description: "約 60-90 字的暖心共感回應，先接住對方的情緒，肯定他願意面對迷茫的勇氣。"
-                            },
-                            rationalPerspective: {
-                                type: "STRING",
-                                description: "【理性客觀面】約 70-100 字，抽離情緒，客觀拆解目前手上的籌碼、現實條件與真正的核心問題。"
-                            },
-                            opportunityPerspective: {
-                                type: "STRING",
-                                description: "【潛在機會面】約 70-100 字，點出這個困境背後隱藏的轉機、能力累積或新的可能性。"
-                            },
-                            longTermPerspective: {
-                                type: "STRING",
-                                description: "【長遠人生面】約 70-100 字，從 3 到 5 年後的人生高度回看現在，什麼才是真正重要的？"
-                            },
-                            microActions: {
-                                type: "ARRAY",
-                                description: "3 個具體、低門檻、不需要花大錢或立刻做重大決定，今天就能花 10-15 分鐘完成的微行動。",
-                                items: {
-                                    type: "OBJECT",
-                                    properties: {
-                                        title: { type: "STRING", description: "微行動標題（簡短有力）" },
-                                        detail: { type: "STRING", description: "具體執行方式說明（一句話）" }
-                                    },
-                                    required: ["title", "detail"]
-                                }
-                            }
-                        },
-                        required: ["empathyMessage", "rationalPerspective", "opportunityPerspective", "longTermPerspective", "microActions"]
-                    }
-                }
-            };
+            if (!db || !userId || !cloudSyncEnabled) return;
 
             try {
-                const aiResult = await fetchGeminiWithRetry(payload);
-                
-                const formattedActions = (aiResult.microActions || []).map(act => ({
-                    title: act.title,
-                    detail: act.detail,
-                    completed: false
-                }));
-
-                const recordPayload = {
-                    category: selectedCategory,
-                    anxietyLevel,
-                    situation,
-                    fear,
-                    desire,
-                    empathyMessage: aiResult.empathyMessage,
-                    rationalPerspective: aiResult.rationalPerspective,
-                    opportunityPerspective: aiResult.opportunityPerspective,
-                    longTermPerspective: aiResult.longTermPerspective,
-                    microActions: formattedActions,
-                    createdAt: Date.now()
-                };
-
-                currentAnalysisData = recordPayload;
-                currentDocId = null;
-
-                if (db && currentUser) {
-                    const colRef = collection(db, 'artifacts', appId, 'users', currentUser.uid, 'explorations');
-                    const docRef = await addDoc(colRef, recordPayload);
-                    currentDocId = docRef.id;
-                    document.getElementById('save-status-badge').classList.remove('hidden');
-                } else {
-                    document.getElementById('save-status-badge').classList.add('hidden');
-                }
-
-                renderResultSection(recordPayload);
-                document.getElementById('loading-card').classList.add('hidden');
-                document.getElementById('result-section').classList.remove('hidden');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-
-            } catch (error) {
-                console.error("AI 分析失敗:", error);
-                document.getElementById('loading-card').classList.add('hidden');
-                document.getElementById('explore-form-card').classList.remove('hidden');
-                showToast("思緒連線稍微塞車了，請再點擊一次試試看！", "error");
-            }
-        };
-
-        // Gemini API 呼叫（含指數退避重試機制）
-        async function fetchGeminiWithRetry(payload, maxRetries = 3) {
-            const apiKey = "";
-            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-            
-            for (let attempt = 0; attempt < maxRetries; attempt++) {
-                try {
-                    const response = await fetch(apiUrl, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(payload)
+                const colRef = collection(db, 'artifacts', appId, 'users', userId, 'explorations');
+                unsubscribeHistory = onSnapshot(colRef, (snapshot) => {
+                    const cloudItems = [];
+                    snapshot.forEach((docSnap) => {
+                        cloudItems.push({ id: docSnap.id, ...docSnap.data() });
                     });
-
-                    if (!response.ok) {
-                        throw new Error(`HTTP error! status: ${response.status}`);
-                    }
-
-                    const data = await response.json();
-                    const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-                    if (!text) throw new Error("Empty response from Gemini");
-                    return JSON.parse(text);
-                } catch (err) {
-                    if (attempt === maxRetries - 1) throw err;
-                    const delay = Math.pow(2, attempt) * 1000;
-                    await new Promise(res => setTimeout(res, delay));
-                }
+                    cloudItems.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                    historyRecords = cloudItems;
+                    saveLocalRecords(cloudItems);
+                    updateHistoryBadge();
+                    renderHistoryList();
+                }, (error) => {
+                    console.warn("Firestore 權限尚未開放，自動切換至本機安全儲存模式：", error.message);
+                    cloudSyncEnabled = false;
+                    historyRecords = getLocalRecords();
+                    updateHistoryBadge();
+                    renderHistoryList();
+                });
+            } catch (e) {
+                cloudSyncEnabled = false;
             }
         }
 
-        // 渲染分析結果畫面
-        function renderResultSection(data) {
-            document.getElementById('res-empathy').textContent = data.empathyMessage;
-            document.getElementById('res-perspective-rational').textContent = data.rationalPerspective;
-            document.getElementById('res-perspective-opportunity').textContent = data.opportunityPerspective;
-            document.getElementById('res-perspective-longterm').textContent = data.longTermPerspective;
-
-            const actionsContainer = document.getElementById('res-actions-list');
-            actionsContainer.innerHTML = '';
-
-            data.microActions.forEach((action, index) => {
-                const itemEl = document.createElement('div');
-                itemEl.className = `p-4 rounded-xl border transition duration-300 cursor-pointer flex items-start gap-4 ${
-                    action.completed 
-                        ? 'bg-cream-200/60 border-cream-300 text-navy-400' 
-                        : 'bg-cream-50/90 border-cream-300 hover:border-navy-900 text-navy-900'
-                }`;
-                itemEl.onclick = () => toggleMicroAction(index);
-
-                itemEl.innerHTML = `
-                    <div class="mt-0.5 w-5 h-5 rounded-full border flex items-center justify-center shrink-0 transition ${
-                        action.completed 
-                            ? 'bg-navy-900 border-navy-900 text-caramel-400' 
-                            : 'border-navy-400 bg-white'
-                    }">
-                        ${action.completed ? '<i data-lucide="check" class="w-3 h-3"></i>' : ''}
-                    </div>
-                    <div class="space-y-1">
-                        <div class="font-serif font-bold text-sm tracking-wide ${action.completed ? 'line-through text-navy-400' : 'text-navy-900'}">
-                            ${escapeHTML(action.title)}
-                        </div>
-                        <div class="text-xs font-light leading-relaxed ${action.completed ? 'text-navy-400' : 'text-navy-600'}">
-                            ${escapeHTML(action.detail)}
-                        </div>
-                    </div>
-                `;
-                actionsContainer.appendChild(itemEl);
-            });
-
-            lucide.createIcons();
-        }
-
-        // 切換微行動完成狀態並同步雲端
-        async function toggleMicroAction(index) {
-            if (!currentAnalysisData) return;
-            currentAnalysisData.microActions[index].completed = !currentAnalysisData.microActions[index].completed;
-            renderResultSection(currentAnalysisData);
-
-            if (currentAnalysisData.microActions[index].completed) {
-                showToast("太棒了！你已經跨出轉彎的第一小步", "success");
-            }
-
-            if (db && currentUser && currentDocId) {
-                try {
-                    const docRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'explorations', currentDocId);
-                    await updateDoc(docRef, {
-                        microActions: currentAnalysisData.microActions
-                    });
-                } catch (err) {
-                    console.error("更新微行動狀態失敗:", err);
-                }
+        // 更新頂部軌跡數量徽章
+        function updateHistoryBadge() {
+            const badge = document.getElementById('history-badge');
+            if (!badge) return;
+            if (historyRecords.length > 0) {
+                badge.textContent = historyRecords.length;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
             }
         }
 
-        // 渲染歷史紀錄列表
+        // 渲染轉彎軌跡歷史列表
         function renderHistoryList() {
             const listEl = document.getElementById('history-list');
             const emptyEl = document.getElementById('history-empty');
-            const badgeEl = document.getElementById('history-badge');
-
-            if (historyRecords.length > 0) {
-                badgeEl.textContent = historyRecords.length;
-                badgeEl.classList.remove('hidden');
-            } else {
-                badgeEl.classList.add('hidden');
-            }
+            if (!listEl || !emptyEl) return;
 
             if (historyRecords.length === 0) {
                 listEl.innerHTML = '';
@@ -1067,128 +1292,439 @@
             }
 
             emptyEl.classList.add('hidden');
-            listEl.innerHTML = '';
-
-            historyRecords.forEach((item) => {
+            listEl.innerHTML = historyRecords.map((item) => {
                 const dateStr = item.createdAt 
-                    ? new Date(item.createdAt).toLocaleDateString('zh-TW', { year: 'numeric', month: '2-digit', day: '2-digit' }).replace(/\//g, '.')
-                    : 'RECENT';
-                
-                const completedCount = (item.microActions || []).filter(a => a.completed).length;
-                const totalCount = (item.microActions || []).length;
+                    ? new Date(item.createdAt).toLocaleDateString('zh-TW', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })
+                    : '近期紀錄';
+                const actions = item.actions || [];
+                const doneCount = actions.filter(a => a.completed).length;
 
-                const card = document.createElement('div');
-                card.className = "editorial-card rounded-2xl p-6 hover:border-navy-900/40 transition duration-300 flex flex-col sm:flex-row sm:items-center justify-between gap-4";
-                card.innerHTML = `
-                    <div class="space-y-2 flex-grow cursor-pointer" onclick="loadHistoryRecord('${item.id}')">
-                        <div class="flex items-center gap-3 flex-wrap">
-                            <span class="font-editorial text-xs tracking-widest text-caramel-600 font-semibold">${dateStr}</span>
-                            <span class="px-2.5 py-0.5 rounded-full bg-navy-900 text-cream-100 text-[11px] font-medium tracking-wider">${escapeHTML(item.category)}</span>
-                            <span class="text-xs px-2.5 py-0.5 rounded-full bg-cream-200 text-navy-800 font-medium">
-                                微行動 ${completedCount}/${totalCount}
-                            </span>
+                return `
+                    <div class="editorial-card rounded-2xl p-6 space-y-4 hover:border-navy-400 transition">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-cream-300 pb-3">
+                            <div class="flex items-center gap-2.5">
+                                <span class="px-3 py-1 rounded-full bg-navy-900 text-cream-100 font-serif text-xs font-semibold tracking-wider">${escapeHTML(item.category || '思緒探索')}</span>
+                                <span class="text-xs text-caramel-700 bg-cream-200 px-2.5 py-0.5 rounded-full">情緒溫度 ${item.anxietyLevel || 5}/10</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="text-[11px] text-navy-400 font-light">${dateStr}</span>
+                                <button type="button" onclick="deleteHistoryItem('${item.id}')" class="text-navy-300 hover:text-rose-600 transition p-1" title="刪除此筆軌跡">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                </button>
+                            </div>
                         </div>
-                        <p class="font-serif text-sm sm:text-base font-bold text-navy-900 line-clamp-1">${escapeHTML(item.situation)}</p>
-                        <p class="text-xs text-navy-500 line-clamp-1 font-light">「${escapeHTML(item.empathyMessage)}」</p>
-                    </div>
-                    <div class="flex items-center gap-2 self-end sm:self-center shrink-0">
-                        <button onclick="loadHistoryRecord('${item.id}')" class="px-4 py-2 rounded-xl border border-navy-900/20 bg-cream-50 hover:bg-navy-900 hover:text-cream-100 text-navy-900 text-xs font-medium tracking-wider transition">
-                            展開檢視
-                        </button>
-                        <button onclick="deleteHistoryRecord('${item.id}')" title="刪除此紀錄" class="p-2 rounded-xl text-navy-400 hover:bg-rose-50 hover:text-rose-600 transition">
-                            <i data-lucide="trash-2" class="w-4 h-4"></i>
-                        </button>
+
+                        <div class="space-y-2">
+                            <p class="font-serif text-sm sm:text-base font-bold text-navy-900 leading-relaxed">${escapeHTML(item.situation || '')}</p>
+                            <p class="text-xs sm:text-sm text-navy-600 font-light leading-relaxed bg-cream-100/80 p-3.5 rounded-xl border border-cream-300/70">
+                                <span class="text-caramel-600 font-serif font-semibold">暖心回響：</span>${escapeHTML(item.empathy || '')}
+                            </p>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                            <span class="text-xs text-navy-500 font-light">
+                                微行動進度：<strong class="text-navy-900">${doneCount} / ${actions.length}</strong> 項已完成
+                            </span>
+                            <button type="button" onclick="viewHistoryDetail('${item.id}')" class="px-4 py-1.5 rounded-full border border-navy-900/25 hover:bg-navy-900 hover:text-cream-100 text-navy-900 text-xs font-medium tracking-wider transition">
+                                檢視完整視角與打卡
+                            </button>
+                        </div>
                     </div>
                 `;
-                listEl.appendChild(card);
-            });
+            }).join('');
 
             lucide.createIcons();
         }
 
-        // 點擊歷史紀錄載入檢視
-        window.loadHistoryRecord = function(docId) {
+        // 檢視單筆歷史紀錄詳情
+        window.viewHistoryDetail = function(docId) {
             const record = historyRecords.find(r => r.id === docId);
             if (!record) return;
 
-            currentAnalysisData = JSON.parse(JSON.stringify(record));
-            currentDocId = docId;
+            currentDocId = record.id;
+            currentAnalysisData = record;
 
             switchView('explore');
             document.getElementById('explore-form-card').classList.add('hidden');
             document.getElementById('loading-card').classList.add('hidden');
-            document.getElementById('result-section').classList.remove('hidden');
-            renderResultSection(currentAnalysisData);
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            renderAnalysisResult(record);
         };
 
-        // 刪除歷史紀錄
-        window.deleteHistoryRecord = async function(docId) {
-            if (!db || !currentUser || !docId) return;
+        // 刪除單筆歷史紀錄
+        window.deleteHistoryItem = async function(docId) {
+            historyRecords = historyRecords.filter(r => r.id !== docId);
+            saveLocalRecords(historyRecords);
+            updateHistoryBadge();
+            renderHistoryList();
+
+            if (db && currentUser && cloudSyncEnabled && !docId.startsWith('local_')) {
+                try {
+                    const docRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'explorations', docId);
+                    await deleteDoc(docRef);
+                } catch (e) { /* 略過權限錯誤 */ }
+            }
+            showToast("已移除該筆轉彎軌跡", "info");
+        };
+
+        // 呼叫 Gemini API 進行結構化多維度分析
+        async function fetchGeminiWithRetry(promptText) {
+            const apiKey = "";
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+
+            const payload = {
+                contents: [{ parts: [{ text: promptText }] }],
+                generationConfig: {
+                    responseMimeType: "application/json",
+                    responseSchema: {
+                        type: "OBJECT",
+                        properties: {
+                            empathy: { type: "STRING" },
+                            rational: { type: "STRING" },
+                            opportunity: { type: "STRING" },
+                            longTerm: { type: "STRING" },
+                            actions: {
+                                type: "ARRAY",
+                                items: {
+                                    type: "OBJECT",
+                                    properties: {
+                                        title: { type: "STRING" },
+                                        detail: { type: "STRING" }
+                                    },
+                                    required: ["title", "detail"]
+                                }
+                            }
+                        },
+                        required: ["empathy", "rational", "opportunity", "longTerm", "actions"]
+                    }
+                }
+            };
+
+            const delays = [1000, 2000, 4000];
+            for (let attempt = 0; attempt <= delays.length; attempt++) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!response.ok) {
+                        throw new Error(`HTTP ${response.status}`);
+                    }
+                    const data = await response.json();
+                    const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (!rawText) throw new Error("Empty response from Gemini");
+                    return JSON.parse(rawText);
+                } catch (err) {
+                    if (attempt === delays.length) throw err;
+                    await new Promise(resolve => setTimeout(resolve, delays[attempt]));
+                }
+            }
+        }
+
+        // 啟動 AI 多維度視角分析
+        window.startAIAnalysis = async function() {
+            const situation = document.getElementById('input-situation').value.trim();
+            const fear = document.getElementById('input-fear').value.trim();
+            const desire = document.getElementById('input-desire').value.trim();
+            const anxietyLevel = parseInt(document.getElementById('anxiety-slider').value, 10);
+
+            if (!situation) {
+                showToast("請先簡單寫下目前讓你感到卡關或迷茫的處境喔！", "error");
+                document.getElementById('input-situation').focus();
+                return;
+            }
+
+            // 切換至法式薄餅鐵模等待插畫
+            document.getElementById('explore-form-card').classList.add('hidden');
+            document.getElementById('result-section').classList.add('hidden');
+            document.getElementById('loading-card').classList.remove('hidden');
+
+            // 若有開啟環境背景音樂，自動彈奏一段溫暖鐘琴過門和弦
+            if (window.playTransitionChord) {
+                window.playTransitionChord();
+            }
+
+            const callerName = userProfile?.nickname ? `「${userProfile.nickname}」` : '旅人';
+            const promptText = `
+你是一位溫柔、沉穩且具備高度洞察力的人生導師與心理陪伴者，正在《人生急轉彎》私密沙龍中陪伴使用者${callerName}。
+請使用繁體中文（台灣慣用語），語氣溫暖、真誠、不說教、不空泛，避免使用陳腔濫調。
+
+使用者目前的探索資訊如下：
+- 迷茫領域：${selectedCategory}
+- 情緒溫度（1平靜 ~ 10焦慮淹沒）：${anxietyLevel} / 10
+- 現況描述：${situation}
+- 最擔心的事：${fear || '未特別填寫'}
+- 內心真正渴望：${desire || '未特別填寫'}
+
+請輸出嚴格符合 JSON Schema 的結構化分析：
+1. empathy：寫給${callerName}的一段暖心共感回應（約 80~120 字），先接住他的情緒與處境，讓他感受到被理解與不孤單。
+2. rational：理性客觀面拆解（約 90~130 字），幫他區分「事實」與「大腦腦補的恐懼」，點出目前握有的籌碼或可控制的變因。
+3. opportunity：潛在機會面視角（約 90~130 字），在這個看似卡關的轉彎處，隱藏了什麼新的可能性、學習契機或重整節奏的禮物。
+4. longTerm：長遠人生面視角（約 90~130 字），把時間軸拉長到三年或五年後回頭看，這段經歷對他的人生主軸有什麼意義。
+5. actions：提供恰好 3 個「今天就能執行、低門檻、具體可完成」的溫柔微行動（每個包含 title 行動標題 與 detail 具體做法說明）。
+            `.trim();
+
             try {
-                const docRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'explorations', docId);
-                await deleteDoc(docRef);
-                showToast("已刪除該筆紀錄", "info");
+                const aiResult = await fetchGeminiWithRetry(promptText);
+                const formattedActions = (aiResult.actions || []).slice(0, 3).map(act => ({
+                    title: act.title,
+                    detail: act.detail,
+                    completed: false
+                }));
+
+                const recordData = {
+                    category: selectedCategory,
+                    anxietyLevel,
+                    situation,
+                    fear,
+                    desire,
+                    empathy: aiResult.empathy,
+                    rational: aiResult.rational,
+                    opportunity: aiResult.opportunity,
+                    longTerm: aiResult.longTerm,
+                    actions: formattedActions,
+                    createdAt: Date.now()
+                };
+
+                // 儲存至 Firestore 與本機備援
+                let savedId = 'local_' + Date.now();
+                if (db && currentUser && cloudSyncEnabled) {
+                    try {
+                        const colRef = collection(db, 'artifacts', appId, 'users', currentUser.uid, 'explorations');
+                        const docRef = await addDoc(colRef, recordData);
+                        savedId = docRef.id;
+                    } catch (e) {
+                        cloudSyncEnabled = false;
+                        const existing = getLocalRecords();
+                        existing.unshift({ id: savedId, ...recordData });
+                        saveLocalRecords(existing);
+                        historyRecords = existing;
+                        updateHistoryBadge();
+                        renderHistoryList();
+                    }
+                } else {
+                    const existing = getLocalRecords();
+                    existing.unshift({ id: savedId, ...recordData });
+                    saveLocalRecords(existing);
+                    historyRecords = existing;
+                    updateHistoryBadge();
+                    renderHistoryList();
+                }
+
+                currentDocId = savedId;
+                currentAnalysisData = { id: savedId, ...recordData };
+
+                document.getElementById('loading-card').classList.add('hidden');
+                renderAnalysisResult(currentAnalysisData);
             } catch (err) {
-                showToast("刪除失敗，請稍後再試", "error");
+                console.error("AI 分析失敗：", err);
+                document.getElementById('loading-card').classList.add('hidden');
+                document.getElementById('explore-form-card').classList.remove('hidden');
+                showToast("思緒連線暫時忙碌中，請稍候再試一次！", "error");
             }
         };
 
-        // UI 互動輔助函式（套用深海軍藍與奶油白切換樣式）
-        const categoryEngMap = {
-            '職涯轉換': 'CAREER',
-            '關係抉擇': 'RELATION',
-            '人生低潮': 'EBB TIDE',
-            '自我價值': 'IDENTITY'
-        };
-        const categoryDescMap = {
-            '職涯轉換': '離職、轉行、瓶頸',
-            '關係抉擇': '感情去留、人際界線',
-            '人生低潮': '失去動力、倦怠無力',
-            '自我價值': '年齡焦慮、尋找熱情'
-        };
-        const categoryIconMap = {
-            '職涯轉換': 'briefcase',
-            '關係抉擇': 'heart-handshake',
-            '人生低潮': 'cloud-rain',
-            '自我價值': 'sparkles'
-        };
+        // 渲染 AI 分析結果卡片
+        function renderAnalysisResult(data) {
+            document.getElementById('res-empathy').textContent = data.empathy || '';
+            document.getElementById('res-perspective-rational').textContent = data.rational || '';
+            document.getElementById('res-perspective-opportunity').textContent = data.opportunity || '';
+            document.getElementById('res-perspective-longterm').textContent = data.longTerm || '';
 
-        window.selectCategory = function(category) {
-            selectedCategory = category;
-            document.querySelectorAll('.cat-btn').forEach(btn => {
-                const cat = btn.dataset.cat;
-                const isSelected = cat === category;
-                btn.className = isSelected
-                    ? "cat-btn p-4 rounded-xl border border-navy-900 bg-navy-900 text-cream-100 text-left transition duration-300 flex flex-col justify-between gap-3.5 shadow-sm"
-                    : "cat-btn p-4 rounded-xl border border-cream-300 bg-cream-50/70 hover:border-navy-400 text-navy-800 text-left transition duration-300 flex flex-col justify-between gap-3.5";
-                
-                btn.innerHTML = `
-                    <div class="flex items-center justify-between w-full">
-                        <i data-lucide="${categoryIconMap[cat]}" class="w-4 h-4 ${isSelected ? 'text-caramel-400' : 'text-caramel-600'}"></i>
-                        <span class="font-editorial text-[9px] tracking-[0.22em] ${isSelected ? 'opacity-65' : 'text-navy-400'}">${categoryEngMap[cat]}</span>
-                    </div>
-                    <div>
-                        <span class="block font-serif font-bold text-sm sm:text-base tracking-[0.08em]">${cat}</span>
-                        <span class="block text-[11px] ${isSelected ? 'opacity-75' : 'text-navy-500'} mt-1 font-light tracking-wider">${categoryDescMap[cat]}</span>
+            const saveBadge = document.getElementById('save-status-badge');
+            if (saveBadge) saveBadge.classList.remove('hidden');
+
+            renderMicroActions(data.actions || []);
+            document.getElementById('result-section').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        // 渲染微行動打卡清單
+        function renderMicroActions(actions) {
+            const container = document.getElementById('res-actions-list');
+            if (!container) return;
+
+            container.innerHTML = actions.map((act, idx) => {
+                const isDone = !!act.completed;
+                return `
+                    <div onclick="toggleMicroAction(${idx})" class="cursor-pointer p-4 rounded-2xl border ${isDone ? 'border-caramel-500 bg-cream-200/70' : 'border-cream-300 bg-cream-50/90 hover:border-navy-900'} transition flex items-start gap-3.5 group">
+                        <div class="mt-0.5 w-5 h-5 rounded-full border ${isDone ? 'bg-navy-900 border-navy-900 text-caramel-400' : 'border-navy-400 group-hover:border-navy-900'} flex items-center justify-center shrink-0 transition">
+                            ${isDone ? '<i data-lucide="check" class="w-3 h-3 stroke-[3]"></i>' : ''}
+                        </div>
+                        <div class="space-y-1 flex-grow">
+                            <h5 class="font-serif text-sm sm:text-base font-bold ${isDone ? 'line-through text-navy-400' : 'text-navy-900'} transition">
+                                ${escapeHTML(act.title || '')}
+                            </h5>
+                            <p class="text-xs sm:text-sm ${isDone ? 'text-navy-400' : 'text-navy-600'} font-light leading-relaxed">
+                                ${escapeHTML(act.detail || '')}
+                            </p>
+                        </div>
                     </div>
                 `;
-            });
+            }).join('');
+
             lucide.createIcons();
+        }
+
+        // 勾選/取消微行動進度
+        window.toggleMicroAction = async function(index) {
+            if (!currentAnalysisData || !currentAnalysisData.actions) return;
+            const actions = currentAnalysisData.actions;
+            if (!actions[index]) return;
+
+            actions[index].completed = !actions[index].completed;
+            renderMicroActions(actions);
+
+            if (actions[index].completed) {
+                showToast("太棒了！你已經為自己踏出溫柔的一小步", "success");
+            }
+
+            // 同步更新本機與雲端紀錄
+            const localList = getLocalRecords();
+            const targetIdx = localList.findIndex(r => r.id === currentDocId);
+            if (targetIdx !== -1) {
+                localList[targetIdx].actions = actions;
+                saveLocalRecords(localList);
+                historyRecords = localList;
+                renderHistoryList();
+            }
+
+            if (db && currentUser && currentDocId && cloudSyncEnabled && !currentDocId.startsWith('local_')) {
+                try {
+                    const docRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'explorations', currentDocId);
+                    await updateDoc(docRef, { actions });
+                } catch (e) { /* 略過權限限制 */ }
+            }
         };
 
-        window.updateAnxietyLabel = function(val) {
-            const label = document.getElementById('anxiety-label');
-            const v = parseInt(val, 10);
-            let desc = "";
-            if (v <= 3) desc = "微幅波動，想找人聊聊";
-            else if (v <= 6) desc = "有些緊繃，需要理清頭緒";
-            else if (v <= 8) desc = "高度焦慮，感到卡關無力";
-            else desc = "情緒快要淹沒，急需出口";
-            label.textContent = `${v} / 10 — ${desc}`;
+        // 複製思緒釐清卡片內容
+        window.copyResultSummary = function() {
+            if (!currentAnalysisData) return;
+            const actionsText = (currentAnalysisData.actions || [])
+                .map((a, i) => `${i + 1}. [${a.completed ? '✓' : ' '}] ${a.title}：${a.detail}`)
+                .join('\n');
+
+            const summary = `【人生急轉彎｜思緒釐清卡片】
+領域：${currentAnalysisData.category}（情緒溫度 ${currentAnalysisData.anxietyLevel}/10）
+困擾處境：${currentAnalysisData.situation}
+
+✦ 寫給此刻的你：
+${currentAnalysisData.empathy}
+
+✦ 三維度視角拆解：
+• 理性客觀面：${currentAnalysisData.rational}
+• 潛在機會面：${currentAnalysisData.opportunity}
+• 長遠人生面：${currentAnalysisData.longTerm}
+
+✦ 今日微行動：
+${actionsText}
+
+— 人生急轉彎，人生迷茫時的好幫手`;
+
+            const textArea = document.createElement("textarea");
+            textArea.value = summary;
+            textArea.style.position = "fixed";
+            textArea.style.opacity = "0";
+            document.body.appendChild(textArea);
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                showToast("已將思緒釐清卡片複製到剪貼簿！", "success");
+            } catch (err) {
+                showToast("複製失敗，請手動選取文字複製", "error");
+            }
+            document.body.removeChild(textArea);
         };
 
-        window.switchView = function(viewName) {
+        // 初始化 Firebase 與身分驗證
+        async function initFirebase() {
+            const defaultFirebaseConfig = {
+                apiKey: "AIzaSyDIeWFJOERijsQEsvaMSTMAOdNUslMnbsc",
+                authDomain: "lighthouse-50b95.firebaseapp.com",
+                projectId: "lighthouse-50b95",
+                storageBucket: "lighthouse-50b95.firebasestorage.app",
+                messagingSenderId: "993887768310",
+                appId: "1:993887768310:web:a97b2f57dc986518e4a6d7",
+                measurementId: "G-EZD73200GY"
+            };
+
+            const config = typeof __firebase_config !== 'undefined' && __firebase_config
+                ? JSON.parse(__firebase_config)
+                : defaultFirebaseConfig;
+
+            try {
+                app = initializeApp(config);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                onAuthStateChanged(auth, async (user) => {
+                    if (user) {
+                        currentUser = user;
+                        await loadUserProfile(user);
+                        updateAuthUI(user);
+                        listenToUserHistory(user.uid);
+                    }
+                });
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else if (!auth.currentUser) {
+                    await signInAnonymously(auth);
+                }
+            } catch (err) {
+                console.error("Firebase 初始化異常：", err);
+            }
+        }
+
+        // 啟動應用程式
+        initFirebase();
+    </script>
+
+    <!-- UI 互動與 Tone.js 新古典環境音景控制腳本 -->
+    <script>
+        // 初始化 Lucide 圖示
+        lucide.createIcons();
+
+        // HTML 跳脫防護
+        function escapeHTML(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        // 全域 Toast 訊息提示
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+
+            const toast = document.createElement('div');
+            const bgClass = type === 'error'
+                ? 'bg-rose-900 text-cream-50 border-rose-700'
+                : type === 'success'
+                    ? 'bg-navy-900 text-cream-50 border-caramel-500/50'
+                    : 'bg-navy-800 text-cream-100 border-navy-600';
+
+            toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl text-xs font-medium tracking-wider flex items-center gap-2.5 fade-in ${bgClass}`;
+            toast.innerHTML = `
+                <span class="w-1.5 h-1.5 rounded-full ${type === 'error' ? 'bg-rose-400' : 'bg-caramel-400'} shrink-0"></span>
+                <span>${escapeHTML(message)}</span>
+            `;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(8px)';
+                toast.style.transition = 'all 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        // 切換主視圖（思緒探索 / 轉彎軌跡）
+        function switchView(viewName) {
             const exploreView = document.getElementById('view-explore');
             const historyView = document.getElementById('view-history');
             const navExplore = document.getElementById('nav-explore');
@@ -1205,222 +1741,173 @@
                 navHistory.className = "py-1.5 font-serif text-xs sm:text-sm font-semibold text-navy-900 border-b-2 border-navy-900 transition flex items-center gap-1.5 tracking-[0.14em] relative";
                 navExplore.className = "py-1.5 font-serif text-xs sm:text-sm font-semibold text-navy-500 hover:text-navy-900 border-b-2 border-transparent transition flex items-center gap-1.5 tracking-[0.14em]";
             }
-        };
+        }
 
-        window.resetForm = function() {
+        // 選擇迷茫領域卡片
+        function selectCategory(category) {
+            window.selectedCategory = category;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                const isSelected = btn.getAttribute('data-cat') === category;
+                const icon = btn.querySelector('svg');
+                const subTag = btn.querySelector('.font-editorial');
+                const desc = btn.querySelectorAll('span')[2];
+
+                if (isSelected) {
+                    btn.className = "cat-btn p-4 rounded-xl border border-navy-900 bg-navy-900 text-cream-100 text-left transition duration-300 flex flex-col justify-between gap-3.5 shadow-sm";
+                    if (icon) icon.classList.replace('text-caramel-600', 'text-caramel-400');
+                    if (subTag) {
+                        subTag.classList.remove('text-navy-400');
+                        subTag.classList.add('opacity-65');
+                    }
+                    if (desc) {
+                        desc.classList.remove('text-navy-500');
+                        desc.classList.add('opacity-75');
+                    }
+                } else {
+                    btn.className = "cat-btn p-4 rounded-xl border border-cream-300 bg-cream-50/70 hover:border-navy-400 text-navy-800 text-left transition duration-300 flex flex-col justify-between gap-3.5";
+                    if (icon) icon.classList.replace('text-caramel-400', 'text-caramel-600');
+                    if (subTag) {
+                        subTag.classList.add('text-navy-400');
+                        subTag.classList.remove('opacity-65');
+                    }
+                    if (desc) {
+                        desc.classList.add('text-navy-500');
+                        desc.classList.remove('opacity-75');
+                    }
+                }
+            });
+        }
+
+        // 更新情緒溫度計標籤
+        function updateAnxietyLabel(val) {
+            const label = document.getElementById('anxiety-label');
+            const num = parseInt(val, 10);
+            let desc = "有些緊繃，需要理清頭緒";
+            if (num <= 3) desc = "微風輕拂，適合靜心沉澱";
+            else if (num <= 6) desc = "有些緊繃，需要理清頭緒";
+            else if (num <= 8) desc = "焦慮升高，渴望找到出口";
+            else desc = "思緒超載，先深呼吸讓自己著陸";
+            label.textContent = `${num} / 10 — ${desc}`;
+        }
+
+        // 重設探索表單
+        function resetForm() {
             document.getElementById('input-situation').value = '';
             document.getElementById('input-fear').value = '';
             document.getElementById('input-desire').value = '';
             document.getElementById('result-section').classList.add('hidden');
+            document.getElementById('loading-card').classList.add('hidden');
             document.getElementById('explore-form-card').classList.remove('hidden');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        };
-
-        window.copyResultSummary = function() {
-            if (!currentAnalysisData) return;
-            const actionsText = currentAnalysisData.microActions
-                .map((a, i) => `${i + 1}. [${a.completed ? '✓' : ' '}] ${a.title}：${a.detail}`)
-                .join('\n');
-
-            const textToCopy = `【人生急轉彎．思緒釐清卡片】
-領域：${currentAnalysisData.category}
-
-◆ 暖心共感：
-${currentAnalysisData.empathyMessage}
-
-◆ 多維度視角：
-• 理性客觀面：${currentAnalysisData.rationalPerspective}
-• 潛在機會面：${currentAnalysisData.opportunityPerspective}
-• 長遠人生面：${currentAnalysisData.longTermPerspective}
-
-◆ 今日微行動：
-${actionsText}
-
-— 人生急轉彎，人生迷茫時的好幫手 (Jessie 談)`;
-
-            const textarea = document.createElement('textarea');
-            textarea.value = textToCopy;
-            document.body.appendChild(textarea);
-            textarea.select();
-            document.execCommand('copy');
-            document.body.removeChild(textarea);
-            showToast("思緒釐清卡片已複製到剪貼簿", "success");
-        };
-
-        window.openAccountModal = function() {
-            document.getElementById('account-modal').classList.remove('hidden');
-        };
-
-        window.closeAccountModal = function() {
-            document.getElementById('account-modal').classList.add('hidden');
-        };
-
-        // 自訂 Toast 提示元件
-        function showToast(message, type = 'info') {
-            const container = document.getElementById('toast-container');
-            const toast = document.createElement('div');
-            
-            let bgClass = "bg-navy-900 text-cream-100 border border-navy-700";
-            if (type === 'success') bgClass = "bg-navy-900 text-cream-100 border border-caramel-500/50";
-            if (type === 'error') bgClass = "bg-rose-900 text-cream-50 border border-rose-700";
-
-            toast.className = `${bgClass} px-5 py-3.5 rounded-xl shadow-xl text-xs sm:text-sm font-light tracking-wide flex items-center gap-2.5 fade-in pointer-events-auto`;
-            toast.textContent = message;
-            container.appendChild(toast);
-
-            setTimeout(() => {
-                toast.style.opacity = '0';
-                toast.style.transition = 'opacity 0.35s ease';
-                setTimeout(() => toast.remove(), 350);
-            }, 3200);
         }
 
-        function escapeHTML(str) {
-            if (!str) return '';
-            return str.replace(/[&<>'"]/g, tag => ({
-                '&': '&amp;',
-                '<': '&lt;',
-                '>': '&gt;',
-                "'": '&#39;',
-                '"': '&quot;'
-            }[tag] || tag));
+        // 開啟 / 關閉會員設定 Modal
+        function openAccountModal() {
+            document.getElementById('account-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+        function closeAccountModal() {
+            document.getElementById('account-modal').classList.add('hidden');
         }
 
         // ==========================================
-        // 新古典環境音景引擎 (Tone.js - Vellum & Sky 氛圍)
+        // Tone.js 新古典環境音景引擎 (Vellum & Sky 氛圍)
         // ==========================================
         let isMusicPlaying = false;
-        let isAudioInitialized = false;
-        let padSynth, celestaSynth, subBassSynth, masterGain, ambientLoop, sparkleLoop;
+        let ambientInitialized = false;
+        let padSynth, celestaSynth, ambientLoop, masterReverb;
 
-        function initAmbientAudioEngine() {
-            if (isAudioInitialized || typeof Tone === 'undefined') return;
+        async function initAmbientEngine() {
+            if (ambientInitialized) return;
+            await Tone.start();
 
-            masterGain = new Tone.Volume(-14).toDestination();
+            masterReverb = new Tone.Reverb({ decay: 8, wet: 0.65 }).toDestination();
+            await masterReverb.generate();
 
-            // 寬廣的教堂空間殘響與柔和延遲，營造藝文沙龍包覆感
-            const hallReverb = new Tone.Reverb({ decay: 8.5, wet: 0.65 }).connect(masterGain);
-            const stereoDelay = new Tone.PingPongDelay({ delayTime: "4n.", feedback: 0.32, wet: 0.28 }).connect(hallReverb);
-            const warmFilter = new Tone.Filter({ frequency: 1100, type: "lowpass", rolloff: -24 }).connect(hallReverb);
-
-            // 1. 溫暖鋪墊和弦 (Analog-style Warm Pad)
             padSynth = new Tone.PolySynth(Tone.Synth, {
                 oscillator: { type: "sine" },
-                envelope: { attack: 3.2, decay: 2.0, sustain: 0.85, release: 4.5 }
-            }).connect(warmFilter);
-            padSynth.volume.value = -10;
+                envelope: { attack: 3.5, decay: 2, sustain: 0.7, release: 5 }
+            }).connect(masterReverb);
+            padSynth.volume.value = -14;
 
-            // 2. 深沉低頻共鳴 (Grounding Sub-bass)
-            subBassSynth = new Tone.Synth({
-                oscillator: { type: "triangle" },
-                envelope: { attack: 2.5, decay: 1.5, sustain: 0.8, release: 4.0 }
-            }).connect(warmFilter);
-            subBassSynth.volume.value = -12;
-
-            // 3. 晶瑩稀疏的電鋼琴/鐘琴泛音 (Crystalline Celesta Notes)
             celestaSynth = new Tone.PolySynth(Tone.AMSynth, {
                 harmonicity: 2,
                 oscillator: { type: "sine" },
-                envelope: { attack: 0.08, decay: 1.8, sustain: 0.1, release: 3.5 },
-                modulation: { type: "sine" },
-                modulationEnvelope: { attack: 0.5, decay: 1.0, sustain: 0.2, release: 2.0 }
-            }).connect(stereoDelay);
-            celestaSynth.volume.value = -15;
+                envelope: { attack: 0.08, decay: 1.8, sustain: 0.1, release: 3.5 }
+            }).connect(masterReverb);
+            celestaSynth.volume.value = -18;
 
-            Tone.Transport.bpm.value = 75;
-
-            // 新古典循環和弦進行 (Fmaj9 -> Em7 -> Dm9 -> Cmaj9)
             const chords = [
-                { pad: ["F3", "A3", "C4", "E4", "G4"], bass: "F2" },
-                { pad: ["E3", "G3", "B3", "D4", "G4"], bass: "E2" },
-                { pad: ["D3", "F3", "A3", "C4", "E4"], bass: "D2" },
-                { pad: ["C3", "E3", "G3", "B3", "D4"], bass: "C2" }
+                ["F3", "C4", "A4", "E5"],
+                ["D3", "A3", "F4", "C5"],
+                ["Bb2", "F3", "D4", "A4"],
+                ["C3", "G3", "E4", "B4"]
             ];
-            let chordStep = 0;
+            const sparkleNotes = ["A5", "G5", "E5", "C5", "D5", "F5"];
+            let step = 0;
 
             ambientLoop = new Tone.Loop((time) => {
-                const current = chords[chordStep % chords.length];
-                padSynth.triggerAttackRelease(current.pad, "2m", time);
-                subBassSynth.triggerAttackRelease(current.bass, "2m", time);
-                chordStep++;
-            }, "2m");
+                const chord = chords[step % chords.length];
+                padSynth.triggerAttackRelease(chord, "4m", time);
 
-            // 稀疏如水波反光的鐘琴音符
-            const notes = ["E5", "G5", "B5", "C6", "D6", "A5", "G5"];
-            let noteIdx = 0;
-            sparkleLoop = new Tone.Loop((time) => {
-                if (Math.random() > 0.35) {
-                    const note = notes[noteIdx % notes.length];
-                    celestaSynth.triggerAttackRelease(note, "2n", time);
-                    noteIdx += Math.floor(Math.random() * 2) + 1;
-                }
-            }, "2n");
+                const note1 = sparkleNotes[(step * 2) % sparkleNotes.length];
+                const note2 = sparkleNotes[(step * 2 + 3) % sparkleNotes.length];
+                celestaSynth.triggerAttackRelease(note1, "2n", time + 1.2);
+                celestaSynth.triggerAttackRelease(note2, "2n", time + 2.8);
+                step++;
+            }, "4m");
 
-            isAudioInitialized = true;
+            Tone.Transport.bpm.value = 75;
+            ambientInitialized = true;
         }
 
-        window.toggleAmbientMusic = async function() {
-            if (typeof Tone === 'undefined') {
-                showToast("音效模組載入中，請稍候再試", "info");
-                return;
-            }
-
-            if (!isMusicPlaying) {
-                await Tone.start();
-                initAmbientAudioEngine();
-                Tone.Transport.start();
-                ambientLoop.start(0);
-                sparkleLoop.start("1n");
-                isMusicPlaying = true;
-                updateMusicPlayerUI(true);
-            } else {
-                Tone.Transport.pause();
-                if (padSynth) padSynth.releaseAll();
-                if (celestaSynth) celestaSynth.releaseAll();
-                isMusicPlaying = false;
-                updateMusicPlayerUI(false);
-            }
-        };
-
-        window.updateAmbientVolume = function(dbVal) {
-            if (masterGain) {
-                masterGain.volume.rampTo(parseFloat(dbVal), 0.1);
-            }
-        };
-
-        // AI 分析時的溫暖共鳴過門和弦
-        window.triggerContemplationChord = function() {
-            if (!isAudioInitialized || !celestaSynth) return;
-            const now = Tone.now();
-            celestaSynth.triggerAttackRelease("C5", "2n", now);
-            celestaSynth.triggerAttackRelease("G5", "2n", now + 0.35);
-            celestaSynth.triggerAttackRelease("B5", "1n", now + 0.7);
-        };
-
-        function updateMusicPlayerUI(playing) {
+        async function toggleAmbientMusic() {
             const playIcon = document.getElementById('music-play-icon');
             const pauseIcon = document.getElementById('music-pause-icon');
             const eq = document.getElementById('music-eq');
             const statusText = document.getElementById('music-status-text');
 
-            if (playing) {
-                playIcon.classList.add('hidden');
-                pauseIcon.classList.remove('hidden');
-                eq.classList.add('eq-playing');
-                statusText.textContent = "Vellum & Sky · 靜謐播放中";
-            } else {
-                playIcon.classList.remove('hidden');
-                pauseIcon.classList.add('hidden');
-                eq.classList.remove('eq-playing');
-                statusText.textContent = "點擊聆聽靜謐環境音";
+            try {
+                if (!ambientInitialized) {
+                    await initAmbientEngine();
+                }
+
+                if (!isMusicPlaying) {
+                    Tone.Transport.start();
+                    ambientLoop.start(0);
+                    isMusicPlaying = true;
+                    playIcon.classList.add('hidden');
+                    pauseIcon.classList.remove('hidden');
+                    eq.classList.add('eq-playing');
+                    statusText.textContent = "Vellum & Sky · 靜謐播放中";
+                } else {
+                    ambientLoop.stop();
+                    Tone.Transport.pause();
+                    isMusicPlaying = false;
+                    playIcon.classList.remove('hidden');
+                    pauseIcon.classList.add('hidden');
+                    eq.classList.remove('eq-playing');
+                    statusText.textContent = "點擊聆聽靜謐環境音";
+                }
+            } catch (err) {
+                console.warn("音訊啟動需使用者互動：", err);
             }
         }
 
-        // 啟動應用程式
-        window.addEventListener('DOMContentLoaded', () => {
-            lucide.createIcons();
-            initFirebase();
-        });
+        function updateAmbientVolume(dbVal) {
+            const val = parseFloat(dbVal);
+            if (padSynth) padSynth.volume.value = val;
+            if (celestaSynth) celestaSynth.volume.value = val - 4;
+        }
+
+        window.playTransitionChord = function() {
+            if (isMusicPlaying && celestaSynth) {
+                const now = Tone.now();
+                celestaSynth.triggerAttackRelease("C5", "1n", now);
+                celestaSynth.triggerAttackRelease("E5", "1n", now + 0.25);
+                celestaSynth.triggerAttackRelease("G5", "1n", now + 0.5);
+                celestaSynth.triggerAttackRelease("B5", "1n", now + 0.75);
+            }
+        };
     </script>
 </body>
 </html>
